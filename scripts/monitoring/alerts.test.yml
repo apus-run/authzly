@@ -1,0 +1,60 @@
+rule_files: [alerts.yml]
+evaluation_interval: 1m
+tests:
+  - interval: 1m
+    input_series:
+      - series: 'up{job="authzly",instance="a"}'
+        values: '1 0 0 0 1+0x7'
+      - series: 'authz_audit_dropped_total{job="authzly",instance="a"}'
+        values: '0 0 1+0x9'
+      - series: 'authz_audit_blocked_total{job="authzly",instance="b"}'
+        values: '0 0 1+0x9'
+      - series: 'authz_policy_publish_errors_total{job="authzly",instance="a"}'
+        values: '0 0 1+0x9'
+      - series: 'authz_policy_reload_total{job="authzly",instance="a",tenant="t",status="error"}'
+        values: '0 0 1+0x9'
+      - series: 'authz_policy_reload_total{job="authzly",instance="b",tenant="t",status="ok"}'
+        values: '0+10x11'
+      - series: 'authz_slow_stage_total{job="authzly",instance="a",stage="attributes"}'
+        values: '0+6x11'
+      - series: 'authz_db_wait_seconds_total{job="authzly",instance="a"}'
+        values: '0+15x11'
+    alert_rule_test:
+      - eval_time: 2m
+        alertname: AuthzlyScrapeFailed
+        exp_alerts: []
+      - eval_time: 3m
+        alertname: AuthzlyScrapeFailed
+        exp_alerts:
+          - exp_labels: {job: authzly, instance: a, severity: critical}
+            exp_annotations: {summary: Authzly metrics unreachable or all targets missing}
+      - eval_time: 3m
+        alertname: AuthzlyAuditFailure
+        exp_alerts:
+          - exp_labels: {job: authzly, instance: a, severity: critical}
+            exp_annotations: {summary: Audit lost or unconfirmed on a}
+          - exp_labels: {job: authzly, instance: b, severity: critical}
+            exp_annotations: {summary: Audit lost or unconfirmed on b}
+      - eval_time: 8m
+        alertname: AuthzlyAuditFailure
+        exp_alerts: []
+      - eval_time: 3m
+        alertname: AuthzlyReloadFailed
+        exp_alerts:
+          - exp_labels: {job: authzly, instance: a, severity: warning}
+            exp_annotations: {summary: Policy reload failed on a}
+      - eval_time: 3m
+        alertname: AuthzlyPublishFailed
+        exp_alerts:
+          - exp_labels: {job: authzly, instance: a, severity: warning}
+            exp_annotations: {summary: Policy invalidation notification failed on a}
+      - eval_time: 5m
+        alertname: AuthzlySlowStage
+        exp_alerts:
+          - exp_labels: {job: authzly, instance: a, stage: attributes, severity: warning}
+            exp_annotations: {summary: Repeated slow attributes operations on a}
+      - eval_time: 10m
+        alertname: AuthzlyPoolWaiting
+        exp_alerts:
+          - exp_labels: {job: authzly, instance: a, severity: warning}
+            exp_annotations: {summary: Sustained database connection waits on a}

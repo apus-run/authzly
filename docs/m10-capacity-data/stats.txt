@@ -1,0 +1,30 @@
+goos: darwin
+goarch: arm64
+pkg: github.com/apus-run/authzly/core
+cpu: Apple M4 Pro
+                  │    before.txt    │                graph.txt                │              after.txt               │
+                  │      sec/op      │     sec/op       vs base                │   sec/op     vs base                 │
+Engine_Check_RBAC       1393.5n ± 4%      965.6n ± 10%  -30.71% (p=0.000 n=10)   954.9n ± 2%   -31.47% (p=0.000 n=10)
+Wildcard/role         1396.005µ ± 2%   1396.100µ ±  2%        ~ (p=0.971 n=10)   1.412µ ± 2%   -99.90% (p=0.000 n=10)
+Wildcard/mixed        1501.178µ ± 1%   1526.293µ ±  1%        ~ (p=0.075 n=10)   1.423µ ± 1%   -99.91% (p=0.000 n=10)
+Wildcard/all          1247.559µ ± 2%   1441.854µ ±  1%  +15.57% (p=0.000 n=10)   1.425µ ± 2%   -99.89% (p=0.000 n=10)
+RBACWildcard        59241441.5n ± 3%   260544.0n ±  2%  -99.56% (p=0.000 n=10)   339.4n ± 2%  -100.00% (p=0.000 n=10)
+geomean                  735.9µ           238.6µ        -67.58%                  985.1n        -99.87%
+
+                  │    before.txt    │               graph.txt               │               after.txt               │
+                  │       B/op       │     B/op      vs base                 │     B/op      vs base                 │
+Engine_Check_RBAC       1.203Ki ± 0%   1.250Ki ± 0%    +3.90% (p=0.000 n=10)   1.250Ki ± 0%    +3.90% (p=0.000 n=10)
+Wildcard/role           1.314Ki ± 0%   1.346Ki ± 0%    +2.41% (p=0.000 n=10)   1.344Ki ± 0%    +2.23% (p=0.000 n=10)
+Wildcard/mixed          1.315Ki ± 0%   1.347Ki ± 0%    +2.38% (p=0.000 n=10)   1.344Ki ± 0%    +2.15% (p=0.000 n=10)
+Wildcard/all            1.314Ki ± 0%   1.347Ki ± 0%    +2.45% (p=0.000 n=10)   1.344Ki ± 0%    +2.23% (p=0.000 n=10)
+RBACWildcard        75199648.00 ± 0%     96.00 ± 0%  -100.00% (p=0.000 n=10)     96.00 ± 0%  -100.00% (p=0.000 n=10)
+geomean                 11.50Ki          797.3        -93.23%                    796.3        -93.24%
+
+                  │    before.txt    │              graph.txt              │              after.txt              │
+                  │    allocs/op     │ allocs/op   vs base                 │ allocs/op   vs base                 │
+Engine_Check_RBAC         16.00 ± 0%   18.00 ± 0%   +12.50% (p=0.000 n=10)   18.00 ± 0%   +12.50% (p=0.000 n=10)
+Wildcard/role             21.00 ± 0%   22.00 ± 0%    +4.76% (p=0.000 n=10)   22.00 ± 0%    +4.76% (p=0.000 n=10)
+Wildcard/mixed            21.00 ± 0%   22.00 ± 0%    +4.76% (p=0.000 n=10)   22.00 ± 0%    +4.76% (p=0.000 n=10)
+Wildcard/all              21.00 ± 0%   22.00 ± 0%    +4.76% (p=0.000 n=10)   22.00 ± 0%    +4.76% (p=0.000 n=10)
+RBACWildcard        1199991.000 ± 0%   5.000 ± 0%  -100.00% (p=0.000 n=10)   5.000 ± 0%  -100.00% (p=0.000 n=10)
+geomean                   177.8        15.71        -91.16%                  15.71        -91.16%

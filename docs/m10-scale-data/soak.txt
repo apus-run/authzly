@@ -1,0 +1,193 @@
+AUTHZLY_SCALE_DURATION="6m" /Applications/Xcode.app/Contents/Developer/usr/bin/make cluster-test CLUSTER_TEST_FLAGS="-timeout=26h -run ^TestScaleCluster"
+=== RUN   TestScaleCluster
+    scale_test.go:204: scale0 rules=100000 publish=850.582833ms pid=61289 first_check=511.663166ms
+    scale_test.go:204: scale0 rules=100000 publish=850.582833ms pid=61293 first_check=453.698333ms
+    scale_test.go:204: scale0 rules=100000 publish=850.582833ms pid=61295 first_check=762.603333ms
+    scale_test.go:204: scale1 rules=10000 publish=128.528834ms pid=61289 first_check=73.768209ms
+    scale_test.go:204: scale1 rules=10000 publish=128.528834ms pid=61293 first_check=59.040667ms
+    scale_test.go:204: scale1 rules=10000 publish=128.528834ms pid=61295 first_check=63.610917ms
+    scale_test.go:207: pg_clients=4 pid/rss_KiB/cpu_time
+        61289 280816   0:00.75
+        61293 230176   0:00.37
+        61295 229728   0:00.37
+    scale_test.go:208: r2 observed after commit response in 47.97425ms
+    scale_test.go:208: r3 observed after commit response in 26.965833ms
+    scale_test.go:208: r4 observed after commit response in 35.744292ms
+    scale_test.go:208: r5 observed after commit response in 10.360792ms
+    scale_test.go:208: r6 observed after commit response in 9.743584ms
+    scale_test.go:208: r7 observed after commit response in 20.260292ms
+    scale_test.go:208: r8 observed after commit response in 14.66ms
+    scale_test.go:208: r9 observed after commit response in 18.808209ms
+    scale_test.go:208: elapsed=1.3085715s requests=4800 decisions=7859 rps=3668.1 p95=10.688416ms p99=35.838834ms errors=0 writes=8 write_max=30.160125ms
+    scale_test.go:209: pg_clients=21 pid/rss_KiB/cpu_time
+        61289 282800   0:01.36
+        61293 245168   0:00.86
+        61295 245760   0:01.10
+    scale_test.go:216: r10 observed after commit response in 13.296458ms
+    scale_test.go:216: r11 observed after commit response in 10.285042ms
+    scale_test.go:216: r12 observed after commit response in 5.644666ms
+    scale_test.go:216: r13 observed after commit response in 10.30475ms
+    scale_test.go:216: r14 observed after commit response in 9.033ms
+    scale_test.go:216: r15 observed after commit response in 2.561792ms
+    scale_test.go:216: r16 observed after commit response in 1.836209ms
+    scale_test.go:216: r17 observed after commit response in 4.48925ms
+    scale_test.go:216: elapsed=30.001589417s requests=4780 decisions=7825 rps=159.3 p95=33.9395ms p99=61.34ms errors=0 writes=8 write_max=8.456708ms
+    scale_test.go:217: pg_clients=21 pid/rss_KiB/cpu_time
+        61289 283104   0:02.33
+        61293 245952   0:01.75
+        61295 246208   0:02.20
+    scale_test.go:216: r18 observed after commit response in 14.886666ms
+    scale_test.go:216: r19 observed after commit response in 52.293458ms
+    scale_test.go:216: r20 observed after commit response in 145.100125ms
+    scale_test.go:216: r21 observed after commit response in 15.783584ms
+    scale_test.go:216: r22 observed after commit response in 42.150292ms
+    scale_test.go:216: r23 observed after commit response in 16.491625ms
+    scale_test.go:216: r24 observed after commit response in 23.479542ms
+    scale_test.go:216: r25 observed after commit response in 5.99875ms
+    scale_test.go:216: elapsed=30.00152875s requests=4771 decisions=7809 rps=159.0 p95=32.435ms p99=65.54225ms errors=0 writes=8 write_max=30.031375ms
+    scale_test.go:217: pg_clients=21 pid/rss_KiB/cpu_time
+        61289 283344   0:03.35
+        61293 246144   0:02.67
+        61295 246288   0:03.32
+    scale_test.go:216: r26 observed after commit response in 2.58275ms
+    scale_test.go:216: r27 observed after commit response in 1.652458ms
+    scale_test.go:216: r28 observed after commit response in 1.408875ms
+    scale_test.go:216: r29 observed after commit response in 2.287584ms
+    scale_test.go:216: r30 observed after commit response in 1.8835ms
+    scale_test.go:216: r31 observed after commit response in 1.5615ms
+    scale_test.go:216: r32 observed after commit response in 1.406833ms
+    scale_test.go:216: r33 observed after commit response in 2.655209ms
+    scale_test.go:216: elapsed=30.001908917s requests=4768 decisions=7806 rps=158.9 p95=8.05975ms p99=14.999833ms errors=0 writes=8 write_max=3.812333ms
+    scale_test.go:217: pg_clients=21 pid/rss_KiB/cpu_time
+        61289 283440   0:04.39
+        61293 246208   0:03.57
+        61295 246288   0:04.39
+    scale_test.go:216: r34 observed after commit response in 4.518417ms
+    scale_test.go:216: r35 observed after commit response in 2.903792ms
+    scale_test.go:216: r36 observed after commit response in 2.0485ms
+    scale_test.go:216: r37 observed after commit response in 2.219125ms
+    scale_test.go:216: r38 observed after commit response in 3.122958ms
+    scale_test.go:216: r39 observed after commit response in 1.816542ms
+    scale_test.go:216: r40 observed after commit response in 6.525083ms
+    scale_test.go:216: r41 observed after commit response in 3.062042ms
+    scale_test.go:216: elapsed=30.001061042s requests=4770 decisions=7808 rps=159.0 p95=23.108375ms p99=38.530667ms errors=0 writes=8 write_max=4.839458ms
+    scale_test.go:217: pg_clients=21 pid/rss_KiB/cpu_time
+        61289 283472   0:05.40
+        61293 246288   0:04.47
+        61295 246336   0:05.39
+    scale_test.go:216: r42 observed after commit response in 2.894042ms
+    scale_test.go:216: r43 observed after commit response in 7.119292ms
+    scale_test.go:216: r44 observed after commit response in 3.101333ms
+    scale_test.go:216: r45 observed after commit response in 6.8145ms
+    scale_test.go:216: r46 observed after commit response in 3.634334ms
+    scale_test.go:216: r47 observed after commit response in 5.224375ms
+    scale_test.go:216: r48 observed after commit response in 2.850834ms
+    scale_test.go:216: r49 observed after commit response in 6.311042ms
+    scale_test.go:216: elapsed=30.0022535s requests=4784 decisions=7829 rps=159.5 p95=25.262584ms p99=37.384875ms errors=0 writes=8 write_max=10.586625ms
+    scale_test.go:217: pg_clients=21 pid/rss_KiB/cpu_time
+        61289 283552   0:06.33
+        61293 246288   0:05.36
+        61295 246368   0:06.51
+    scale_test.go:216: r50 observed after commit response in 3.901833ms
+    scale_test.go:216: r51 observed after commit response in 5.8315ms
+    scale_test.go:216: r52 observed after commit response in 5.611709ms
+    scale_test.go:216: r53 observed after commit response in 4.46375ms
+    scale_test.go:216: r54 observed after commit response in 9.472666ms
+    scale_test.go:216: r55 observed after commit response in 7.6375ms
+    scale_test.go:216: r56 observed after commit response in 2.501583ms
+    scale_test.go:216: r57 observed after commit response in 3.786208ms
+    scale_test.go:216: elapsed=30.012828792s requests=4774 decisions=7812 rps=159.1 p95=23.58775ms p99=38.706ms errors=0 writes=8 write_max=6.053375ms
+    scale_test.go:217: pg_clients=21 pid/rss_KiB/cpu_time
+        61289 283680   0:07.24
+        61293 246448   0:06.18
+        61295 246384   0:07.62
+    scale_test.go:216: r58 observed after commit response in 10.916291ms
+    scale_test.go:216: r59 observed after commit response in 11.40275ms
+    scale_test.go:216: r60 observed after commit response in 3.1815ms
+    scale_test.go:216: r61 observed after commit response in 18.870042ms
+    scale_test.go:216: r62 observed after commit response in 19.4175ms
+    scale_test.go:216: r63 observed after commit response in 4.698333ms
+    scale_test.go:216: r64 observed after commit response in 6.693125ms
+    scale_test.go:216: r65 observed after commit response in 6.425417ms
+    scale_test.go:216: elapsed=30.001646916s requests=4784 decisions=7829 rps=159.5 p95=37.973041ms p99=65.122875ms errors=0 writes=8 write_max=20.251708ms
+    scale_test.go:217: pg_clients=21 pid/rss_KiB/cpu_time
+        61289 283696   0:08.18
+        61293 246480   0:07.03
+        61295 246496   0:08.67
+    scale_test.go:216: r66 observed after commit response in 3.97275ms
+    scale_test.go:216: r67 observed after commit response in 4.220416ms
+    scale_test.go:216: r68 observed after commit response in 3.855166ms
+    scale_test.go:216: r69 observed after commit response in 3.086375ms
+    scale_test.go:216: r70 observed after commit response in 6.195625ms
+    scale_test.go:216: r71 observed after commit response in 3.1885ms
+    scale_test.go:216: r72 observed after commit response in 4.494208ms
+    scale_test.go:216: r73 observed after commit response in 3.78025ms
+    scale_test.go:216: elapsed=30.001211917s requests=4784 decisions=7829 rps=159.5 p95=7.683541ms p99=18.1905ms errors=0 writes=8 write_max=5.51775ms
+    scale_test.go:217: pg_clients=21 pid/rss_KiB/cpu_time
+        61289 283776   0:09.03
+        61293 246480   0:07.78
+        61295 246528   0:09.57
+    scale_test.go:216: r74 observed after commit response in 3.354292ms
+    scale_test.go:216: r75 observed after commit response in 2.000042ms
+    scale_test.go:216: r76 observed after commit response in 1.790542ms
+    scale_test.go:216: r77 observed after commit response in 1.447166ms
+    scale_test.go:216: r78 observed after commit response in 1.774208ms
+    scale_test.go:216: r79 observed after commit response in 2.274125ms
+    scale_test.go:216: r80 observed after commit response in 1.799709ms
+    scale_test.go:216: r81 observed after commit response in 1.758458ms
+    scale_test.go:216: elapsed=30.002082958s requests=4784 decisions=7829 rps=159.5 p95=11.741583ms p99=18.68575ms errors=0 writes=8 write_max=3.014291ms
+    scale_test.go:217: pg_clients=21 pid/rss_KiB/cpu_time
+        61289 283792   0:09.84
+        61293 246480   0:08.45
+        61295 246576   0:10.30
+    scale_test.go:216: r82 observed after commit response in 2.768958ms
+    scale_test.go:216: r83 observed after commit response in 1.763291ms
+    scale_test.go:216: r84 observed after commit response in 2.436042ms
+    scale_test.go:216: r85 observed after commit response in 2.291375ms
+    scale_test.go:216: r86 observed after commit response in 2.595625ms
+    scale_test.go:216: r87 observed after commit response in 2.645333ms
+    scale_test.go:216: r88 observed after commit response in 2.480792ms
+    scale_test.go:216: r89 observed after commit response in 2.737458ms
+    scale_test.go:216: elapsed=30.000536041s requests=4784 decisions=7829 rps=159.5 p95=20.78625ms p99=38.183ms errors=0 writes=8 write_max=2.2215ms
+    scale_test.go:217: pg_clients=19 pid/rss_KiB/cpu_time
+        61289 283840   0:10.70
+        61293 246560   0:09.23
+        61295 246608   0:11.27
+    scale_test.go:216: r90 observed after commit response in 6.60025ms
+    scale_test.go:216: r91 observed after commit response in 2.342833ms
+    scale_test.go:216: r92 observed after commit response in 1.994875ms
+    scale_test.go:216: r93 observed after commit response in 2.020542ms
+    scale_test.go:216: r94 observed after commit response in 2.700958ms
+    scale_test.go:216: r95 observed after commit response in 2.099542ms
+    scale_test.go:216: r96 observed after commit response in 1.647542ms
+    scale_test.go:216: r97 observed after commit response in 1.861917ms
+    scale_test.go:216: elapsed=30.004161583s requests=4784 decisions=7829 rps=159.4 p95=16.508583ms p99=39.342833ms errors=0 writes=8 write_max=3.036041ms
+    scale_test.go:217: pg_clients=19 pid/rss_KiB/cpu_time
+        61289 283856   0:11.66
+        61293 246560   0:10.09
+        61295 246608   0:12.33
+    scale_test.go:216: r98 observed after commit response in 9.568083ms
+    scale_test.go:216: r99 observed after commit response in 9.639042ms
+    scale_test.go:216: r100 observed after commit response in 8.947459ms
+    scale_test.go:216: r101 observed after commit response in 8.743ms
+    scale_test.go:216: r102 observed after commit response in 24.378959ms
+    scale_test.go:216: r103 observed after commit response in 14.548667ms
+    scale_test.go:216: r104 observed after commit response in 9.139083ms
+    scale_test.go:216: r105 observed after commit response in 20.103667ms
+    scale_test.go:216: elapsed=30.010277708s requests=4784 decisions=7829 rps=159.4 p95=15.426791ms p99=23.508041ms errors=0 writes=8 write_max=35.016458ms
+    scale_test.go:217: pg_clients=19 pid/rss_KiB/cpu_time
+        61289 284016   0:12.52
+        61293 246720   0:10.90
+        61295 246640   0:13.35
+    scale_test.go:225: confirmed 76261 rows at /api/v1/admin/audit-logs?tenant_id=scale0&limit=2&offset=76260
+    scale_test.go:225: confirmed 3683 rows at /api/v1/admin/audit-logs?tenant_id=scale1&limit=2&offset=3682
+    scale_test.go:225: confirmed 3683 rows at /api/v1/admin/audit-logs?tenant_id=scale2&limit=2&offset=3682
+    scale_test.go:225: confirmed 3596 rows at /api/v1/admin/audit-logs?tenant_id=scale3&limit=2&offset=3595
+    scale_test.go:225: confirmed 3587 rows at /api/v1/admin/audit-logs?tenant_id=scale4&limit=2&offset=3586
+    scale_test.go:225: confirmed 3679 rows at /api/v1/admin/audit-logs?tenant_id=scale5&limit=2&offset=3678
+    scale_test.go:225: confirmed 3678 rows at /api/v1/admin/audit-logs?tenant_id=scale6&limit=2&offset=3677
+    scale_test.go:225: confirmed 3579 rows at /api/v1/admin/audit-logs?tenant_id=scale7&limit=2&offset=3578
+    scale_test.go:227: confirmed 104 rows at /api/v1/admin/audit-logs/operations?tenant_id=default&limit=2&offset=103
+--- PASS: TestScaleCluster (370.39s)
+PASS
+ok  	github.com/apus-run/authzly/scripts/cluster	371.557s

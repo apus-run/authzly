@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Authzly · M9.1 授权架构与管理控制台 — 设计文档</title>
+<style>
+  :root{
+    --old:#b45309; --old-bg:#fef3c7; --old-line:#f59e0b;   /* 复用/老服务 */
+    --new:#1d4ed8; --new-bg:#dbeafe; --new-line:#3b82f6;   /* 本次新增 */
+    --infra:#047857; --infra-bg:#d1fae5;                    /* 存储 */
+    --ext:#475569; --ext-bg:#e2e8f0;                        /* 外部依赖 */
+    --mq:#7c3aed; --mq-bg:#f3e8ff;                          /* 消息队列 */
+    --ink:#0f172a; --muted:#64748b; --border:#e2e8f0; --bg:#f8fafc; --accent:#4f46e5;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;color:var(--ink);background:var(--bg);line-height:1.65;font-size:15px}
+  code{font-family:"SF Mono",ui-monospace,"JetBrains Mono",Menlo,Consolas,monospace;background:#eef2ff;color:#3730a3;padding:1px 6px;border-radius:4px;font-size:13px}
+  a{color:var(--accent);text-decoration:none} a:hover{text-decoration:underline}
+  main{max-width:1040px;margin:0 auto;padding:36px 40px 120px}
+  header.top{border-bottom:2px solid var(--border);padding-bottom:16px;margin-bottom:8px}
+  header.top h1{font-size:25px;margin:0 0 6px}
+  header.top .sub{color:var(--muted);font-size:13.5px}
+  section{margin-bottom:48px;scroll-margin-top:20px}
+  h2{font-size:22px;margin:34px 0 6px;padding-bottom:9px;border-bottom:2px solid var(--border)}
+  h3{font-size:17px;margin:26px 0 8px}
+  .lead{color:var(--muted);font-size:14px;margin:0 0 16px;border-left:3px solid var(--accent);padding:6px 14px;background:#fff}
+  p{margin:10px 0}
+  nav.toc{background:#fff;border:1px solid var(--border);border-radius:10px;padding:12px 18px;margin:14px 0;font-size:13.5px;columns:2}
+  nav.toc a{display:block;padding:2px 0}
+  table{border-collapse:collapse;width:100%;margin:14px 0;font-size:13.5px;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+  th,td{border:1px solid var(--border);padding:7px 10px;text-align:left;vertical-align:top}
+  th{background:#f1f5f9;font-weight:600}
+  tr:nth-child(even) td{background:#fbfcfe}
+  td code,th code{background:#f1f5f9;padding:1px 5px;border-radius:4px;font-size:12.5px}
+  .note{background:#fff7ed;border:1px solid #fed7aa;border-left:4px solid var(--old);padding:10px 14px;border-radius:6px;margin:14px 0;font-size:13.5px}
+  .tip{background:#eff6ff;border:1px solid #bfdbfe;border-left:4px solid var(--new);padding:10px 14px;border-radius:6px;margin:14px 0;font-size:13.5px}
+  .warn{background:#fef2f2;border:1px solid #fecaca;border-left:4px solid #dc2626;padding:10px 14px;border-radius:6px;margin:14px 0;font-size:13.5px}
+  figure{margin:18px 0;background:#fff;border:1px solid var(--border);border-radius:10px;padding:16px}
+  figure svg{display:block;width:100%;height:auto}
+  figcaption{font-size:12.5px;color:var(--muted);margin-top:8px;text-align:center}
+  .legend{display:flex;gap:16px;flex-wrap:wrap;font-size:12px;margin:8px 0 0}
+  .legend span{display:inline-flex;align-items:center;gap:6px}
+  .legend i{width:13px;height:13px;border-radius:3px;display:inline-block;border:1px solid rgba(0,0,0,.15)}
+  .pill{display:inline-block;font-size:11px;font-weight:600;padding:1px 8px;border-radius:999px}
+  .pill.old{background:var(--old-bg);color:var(--old)} .pill.new{background:var(--new-bg);color:var(--new)}
+  .pill.infra{background:var(--infra-bg);color:var(--infra)} .pill.mq{background:var(--mq-bg);color:var(--mq)}
+  .pill.todo{background:#fef2f2;color:#dc2626;border:1px solid #fecaca}
+  .pill.prod{background:#faf5ff;color:#7c3aed;border:1px solid #e9d5ff}
+  .pill.tech{background:#ecfeff;color:#0e7490;border:1px solid #a5f3fc}
+  .pill.done{background:#dcfce7;color:#15803d;border:1px solid #86efac}
+  /* 待确认清单容器（可选：橙色）*/
+  .todo-box{background:#fff7ed;border:2px solid #fdba74;border-radius:10px;padding:4px 18px 14px;margin:16px 0}
+  .todo-box h2{border:none;color:#c2410c}
+  tr.q-prod td:first-child{border-left:3px solid #7c3aed}
+  tr.q-tech td:first-child{border-left:3px solid #0e7490}
+  /* 已对齐结论容器（可选：绿色）*/
+  .done-box{background:#f0fdf4;border:2px solid #86efac;border-radius:10px;padding:4px 18px 14px;margin:16px 0}
+  .done-box h2{border:none;color:#15803d}
+  tr.a-prod td:first-child{border-left:3px solid #7c3aed}
+  tr.a-tech td:first-child{border-left:3px solid #0e7490}
+  svg text{font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
+  .svg-t{font-size:12.5px;fill:var(--ink)} .svg-s{font-size:11px;fill:var(--muted)}
+  .svg-title{font-size:13px;font-weight:700}
+  /* ↓↓↓ 可选：产品视觉稿 mock（如 UI 弹窗）。不需要就整段删除。 */
+</style>
+</head>
+<body>
+<main>
+
+<header class="top"><h1>Authzly · M9.1 授权架构与管理控制台</h1><div class="sub"><strong>从策略声明到实际决策</strong>　·　架构与交互设计　·　基于 M9.0　·　2026-12-20</div></header>
+<nav class="toc"><a href="#aligned">设计结论</a>
+<a href="#basis">1 · 参考项目与取舍</a>
+<a href="#overview">2 · 组件架构与信任边界</a>
+<a href="#workspace">3 · 操作路径与权限矩阵</a>
+<a href="#model">4 · 声明投影与输入模型</a>
+<a href="#decision">5 · 授权调试与决策语义</a>
+<a href="#flow">6 · 编辑、发布与回滚</a>
+<a href="#contract">7 · REST 契约与授权范围</a>
+<a href="#failure">8 · 异常处理与版本兼容</a>
+<a href="#changes">9 · 实施边界与发布顺序</a>
+<a href="#testcases">10 · 验收样例与验证方法</a>
+<a href="#codeindex">11 · 源码索引</a>
+<a href="#changelog">12 · 设计记录</a></nav>
+<div class="legend">
+  <span><i style="background:var(--new-bg);border-color:var(--new)"></i> 控制台</span>
+  <span><i style="background:var(--old-bg);border-color:var(--old)"></i> 现有组件</span>
+  <span><i style="background:var(--infra-bg);border-color:var(--infra)"></i> 存储</span>
+  <span><i style="background:var(--ext-bg);border-color:var(--ext)"></i> 外部依赖</span>
+</div>
+
+<section id="aligned" class="done-box">
+<h2>设计结论</h2>
+<p class="lead">沿用 M9.0 的授权内核。M9.1 让维护者能从一条权限声明出发，查明一次决策、修改策略、验证发布结果并找到变更记录。</p>
+<div style="overflow-x:auto"><table>
+<tr><th>问题</th><th>决定</th><th>保留的边界</th></tr>
+<tr><td>谁拥有事实</td><td>上游管理身份和业务实例，Authzly 管理租户授权策略与托管属性。</td><td>不复制用户库，不枚举所有业务对象。M2M 调用应用与被检查的主体是两个概念。</td></tr>
+<tr><td>如何部署</td><td>保持模块化单体。独立服务通过 Gin 同源提供控制台，嵌入模式只使用 Go 授权包。</td><td>复用 REST、gRPC 共用的服务层。浏览器走 REST，嵌入应用自行加载策略。</td></tr>
+<tr><td>怎样管理</td><td>按租户工作。统一策略集整体发布，传统 RBAC 规则单列展示。</td><td>首版唯一的策略写入口是整集发布与历史回滚。矩阵、角色、主体、审计只读。</td></tr>
+<tr><td>怎样判断</td><td>查声明看矩阵，问实际结果用 Check，验证单条条件用 Simulate。</td><td>前端不求值 CEL、不展开继承图、不计算最终允许，也不保存授权结果供业务复用。</td></tr>
+</table></div><div class="tip"><strong>从空白部署开始</strong>　先用现有迁移和离线命令初始化管理应用，再按最小权限配置日常使用的凭证。控制台不要求启用新的数据库、消息系统或登录服务。</div>
+</section>
+<section id="basis">
+<h2>1 · 参考项目与取舍</h2>
+<p class="lead">每项引入的能力都对应一个具体操作。已有机制能完成的任务，继续使用原路径。</p>
+<div style="overflow-x:auto"><table style="min-width:640px">
+<tr><th>代码依据</th><th>保留什么</th><th>Authzly 的取舍</th></tr>
+<tr><td><strong>authz-master</strong><br>策略表单与 Check 页</td><td>从主体、资源、动作进入检查，资源和动作可选择，条件可编辑。</td><td>从当前策略目录提供动作与类型建议，主体和实例仍可直接输入。没有主体目录权限也能排查。</td></tr>
+<tr><td><strong>authz-master</strong><br>Compiler、CompiledPolicyManager</td><td>把策略准备成本移出常规决策请求，记录检查结果。</td><td>继续用每租户不可变快照、RBAC 索引与 CEL 预编译。快照按需重建，避免把主体与实例的组合持久化。发布成功与新快照已被使用分别验证。</td></tr>
+<tr><td><strong>permission-platform-master</strong><br>BatchCheckPermission</td><td>从可信上下文校验业务范围，按输入位置关联批量结果。</td><td>沿用 tenant_id 与调用方绑定。一个控制台批次只选一个租户。调用一次 BatchCheck，避免拆成多次 Check 读到多个版本。</td></tr>
+<tr><td><strong>permission-platform-master</strong><br>Hybrid、RoleAsAttribute</td><td>解释角色门槛、角色属性和拒绝来源。</td><td>角色由引擎注入 subject.roles。调试器只展示服务端返回的轨迹，不允许模拟角色隶属关系。</td></tr>
+<tr><td><strong>permission-platform-master</strong><br>ABAC 属性定义与属性值</td><td>按主体、资源、环境区分输入来源。</td><td>沿用资源类型 Schema 的字段级来源。请求值仅按字段定义使用。类型化检查没有匹配允许时拒绝。</td></tr>
+</table></div><h3>同一条规则在三种设计中的差异</h3><p>以“读者只能读自己的文档”为例。<strong>authz-master</strong> 的普通策略按资源和动作展开为持久化记录，属性规则走单独的编译路径。Authzly 保留策略原文，快照保存可复用的索引与 CEL 程序。文档所有者可能变化，检查时仍须读取实际属性。矩阵可以列出 <code>role:reader</code> 和 <code>doc:*</code>，无需枚举读者与文档的全部组合。</p><p><strong>permission-platform-master</strong> 的串联模式先要求 RBAC 通过，之后的 ABAC 在策略列表为空时返回允许。Authzly 保留传统请求的组合模式。若请求明确指定类型，即使角色已有旧授权，删除唯一的 <code>read-own</code> 允许规则后也必须拒绝。这个差异直接决定了矩阵该显示什么，以及迁移时必须验证什么。</p><div class="note"><strong>消融检查</strong>　移除整套页面后，现有 SDK、CLI、REST 和 gRPC 的功能保持不变。移除服务端版本校验、可信属性或租户检查会改变授权结果，这三处必须保留。</div>
+</section>
+<section id="overview">
+<h2>2 · 组件架构与信任边界</h2>
+<p class="lead">管理请求改变策略，决策请求读取已发布的环境。图中虚线表示提交后的失效通知，调用方不可绕过服务层直接读取数据库。</p>
+<figure><svg viewBox="0 0 900 305" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="控制台经 REST 访问服务，独立部署和嵌入应用共用授权内核"><defs><marker id="arch" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="var(--ext)"/></marker></defs><rect x="12" y="15" width="194" height="58" rx="7" fill="var(--new-bg)" stroke="var(--new)"/><text x="109" y="38" text-anchor="middle" class="svg-title">浏览器控制台</text><text x="109" y="57" text-anchor="middle" class="svg-s">矩阵 · 草稿 · 调试</text><rect x="263" y="15" width="176" height="58" rx="7" fill="var(--old-bg)" stroke="var(--old)"/><text x="351" y="38" text-anchor="middle" class="svg-title">Gin / REST</text><text x="351" y="57" text-anchor="middle" class="svg-s">已有管理与决策 API</text><rect x="494" y="15" width="177" height="58" rx="7" fill="var(--old-bg)" stroke="var(--old)"/><text x="582.5" y="38" text-anchor="middle" class="svg-title">Go SDK / gRPC</text><text x="582.5" y="57" text-anchor="middle" class="svg-s">同一服务层</text><rect x="705" y="15" width="181" height="58" rx="7" fill="var(--ext-bg)" stroke="var(--ext)"/><text x="795.5" y="38" text-anchor="middle" class="svg-title">嵌入应用</text><text x="795.5" y="57" text-anchor="middle" class="svg-s">自行加载、替换策略</text><rect x="155" y="117" width="245" height="58" rx="7" fill="var(--old-bg)" stroke="var(--old)"/><text x="277.5" y="140" text-anchor="middle" class="svg-title">ControlService</text><text x="277.5" y="159" text-anchor="middle" class="svg-s">目标租户 · 校验 · 条件发布 · 历史</text><rect x="477" y="117" width="230" height="58" rx="7" fill="var(--old-bg)" stroke="var(--old)"/><text x="592" y="140" text-anchor="middle" class="svg-title">Service</text><text x="592" y="159" text-anchor="middle" class="svg-s">目标租户 · 属性读取 · 决策审计</text><rect x="13" y="230" width="206" height="58" rx="7" fill="var(--infra-bg)" stroke="var(--infra)"/><text x="116" y="253" text-anchor="middle" class="svg-title">策略与版本仓储</text><text x="116" y="272" text-anchor="middle" class="svg-s">PostgreSQL 或内存</text><rect x="302" y="230" width="215" height="58" rx="7" fill="var(--old-bg)" stroke="var(--old)"/><text x="409.5" y="253" text-anchor="middle" class="svg-title">TenantManager</text><text x="409.5" y="272" text-anchor="middle" class="svg-s">版本 · 时间边界 · 批内固定</text><rect x="605" y="230" width="277" height="58" rx="7" fill="var(--old-bg)" stroke="var(--old)"/><text x="743.5" y="253" text-anchor="middle" class="svg-title">core.Engine</text><text x="743.5" y="272" text-anchor="middle" class="svg-s">RBAC · 旧 ABAC · 类型化策略 · CEL</text><path d="M206 44H263" stroke="var(--ext)" stroke-width="1.45" fill="none" marker-end="url(#arch)"/><path d="M310 73V96H250V117" stroke="var(--ext)" stroke-width="1.45" fill="none" marker-end="url(#arch)"/><path d="M386 73V87H532V117" stroke="var(--ext)" stroke-width="1.45" fill="none" marker-end="url(#arch)"/><path d="M544 73V96H375V117" stroke="var(--ext)" stroke-width="1.45" fill="none" marker-end="url(#arch)"/><path d="M622 73V117" stroke="var(--ext)" stroke-width="1.45" fill="none" marker-end="url(#arch)"/><path d="M796 73V230" stroke="var(--ext)" stroke-width="1.45" fill="none" marker-end="url(#arch)"/><path d="M204 175V202H116V230" stroke="var(--ext)" stroke-width="1.45" fill="none" marker-end="url(#arch)"/><path d="M348 175V230" stroke="var(--ext)" stroke-width="1.45" fill="none" stroke-dasharray="5 4" marker-end="url(#arch)"/><path d="M560 175V207H480V230" stroke="var(--ext)" stroke-width="1.45" fill="none" marker-end="url(#arch)"/><path d="M302 257H219" stroke="var(--ext)" stroke-width="1.45" fill="none" marker-end="url(#arch)"/><path d="M517 257H605" stroke="var(--ext)" stroke-width="1.45" fill="none" marker-end="url(#arch)"/><text x="112" y="197" text-anchor="middle" class="svg-s">写入</text><text x="357" y="205" text-anchor="start" class="svg-s">提交后失效</text><text x="260" y="249" text-anchor="middle" class="svg-s">读取快照</text><text x="560" y="249" text-anchor="middle" class="svg-s">求值</text><text x="715" y="196" text-anchor="middle" class="svg-s">本地调用</text></svg><figcaption>图 1　独立部署可选 Redis 广播。失去订阅后通过仓储严格校验，图中省略审计写入与基础设施探针。</figcaption></figure><h3>浏览器和服务器各自负责什么</h3>
+<p>控制台由 Go 静态嵌入的 HTML、CSS 和原生 ES 模块组成。入口负责视图、请求及取消，纯函数模块负责输入转换、矩阵索引和差异比较。页面通过片段导航切换视图，片段仅含视图名，刷新后回到未连接状态。无需前端构建服务。</p>
+<p>生产入口使用受控 HTTPS 同源地址。上游限制访问管理入口，已有 M2M 中间件验证应用凭证。页面不得附带平台管理员密钥或使用通用代理为所有人注入同一管理员身份。按连接输入的凭证只存在于页面内存，不能进入 URL、持久存储、日志、请求示例或导出文件。切换凭证、断开或收到 401 时清除凭证和租户数据。</p>
+<p>已启用鉴权时，管理请求先按 system 租户检查应用的管理权限，随后服务层核对实际操作租户。数据面沿用应用认证与目标租户校验。控制台没有独立的调试特权。限制谁能发起调试须约束 API 入口，隐藏按钮不能约束直接调用。</p>
+</section>
+<section id="workspace">
+<h2>3 · 操作路径与权限矩阵</h2>
+<p class="lead">首次连接要求明确填写租户。默认进入矩阵，按需读取当前页面所需数据。没有策略读取权限时，仍可从空白表单进入调试。</p>
+<figure><svg viewBox="0 0 900 360" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="权限矩阵选择角色 reader 的 read 声明，右侧展开 read-own 规则"><defs><marker id="wire" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="var(--ext)"/></marker></defs><rect x="8" y="10" width="884" height="44" rx="7" fill="var(--ext-bg)" stroke="var(--ext)"/><text x="25" y="37" text-anchor="start" class="svg-title">Authzly     /     default     /     权限矩阵</text><text x="872" y="37" text-anchor="end" class="svg-t">已发布  ·  r17       刷新       断开</text><text x="16" y="86" text-anchor="start" class="svg-title">统一策略     /     角色直接授权</text><text x="514" y="86" text-anchor="end" class="svg-t">资源类型  doc     ▾</text><rect x="10" y="102" width="510" height="38" rx="4" fill="var(--ext-bg)" stroke="var(--ext)"/><text x="76" y="126" text-anchor="middle" class="svg-title">主体选择器</text><text x="219" y="126" text-anchor="middle" class="svg-title">read</text><text x="338" y="126" text-anchor="middle" class="svg-title">write</text><text x="458" y="126" text-anchor="middle" class="svg-title">delete</text><rect x="159" y="147" width="120" height="40" rx="4" fill="var(--new-bg)" stroke="var(--new)"/><text x="76" y="172" text-anchor="middle" class="svg-t">role:reader</text><text x="219" y="172" text-anchor="middle" class="svg-title">允许 · 条件</text><text x="338" y="172" text-anchor="middle" class="svg-t">—</text><text x="458" y="172" text-anchor="middle" class="svg-t">—</text><path d="M10 192H520" stroke="var(--border)"/><text x="76" y="221" text-anchor="middle" class="svg-t">role:editor</text><text x="219" y="221" text-anchor="middle" class="svg-t">允许</text><text x="338" y="221" text-anchor="middle" class="svg-t">两种效果</text><text x="458" y="221" text-anchor="middle" class="svg-t">拒绝</text><path d="M10 241H520" stroke="var(--border)"/><text x="76" y="270" text-anchor="middle" class="svg-t">user:*</text><text x="219" y="270" text-anchor="middle" class="svg-t">—</text><text x="338" y="270" text-anchor="middle" class="svg-t">—</text><text x="458" y="270" text-anchor="middle" class="svg-t">拒绝 · 实例</text><path d="M10 290H520" stroke="var(--border)"/><text x="16" y="315" text-anchor="start" class="svg-s">—  当前筛选下未声明。点击单元格查看原始规则。</text><rect x="548" y="69" width="343" height="277" rx="7" fill="var(--new-bg)" stroke="var(--new)"/><text x="569" y="98" text-anchor="start" class="svg-title">read-own    /    允许 · 有条件</text><text x="569" y="129" text-anchor="start" class="svg-t">主体       role:reader</text><text x="569" y="160" text-anchor="start" class="svg-t">资源       doc:*      ·      动作   read</text><text x="569" y="191" text-anchor="start" class="svg-t">条件       subject.id == resource.owner</text><text x="569" y="222" text-anchor="start" class="svg-t">属性       owner 由服务端提供</text><text x="569" y="253" text-anchor="start" class="svg-t">检查时请填写真实主体和文档 ID</text><rect x="568" y="282" width="138" height="42" rx="6" fill="var(--ext-bg)" stroke="var(--ext)"/><text x="637" y="308" text-anchor="middle" class="svg-t">查看策略</text><rect x="720" y="282" width="150" height="42" rx="6" fill="var(--new)"/><text x="795" y="308" text-anchor="middle" fill="var(--bg)" class="svg-title">带入调试 →</text></svg><figcaption>图 2　桌面布局示意。r17、其余角色和动作是演示数据。read-own 来自仓库的可执行样例。</figcaption></figure><div style="overflow-x:auto"><table>
+<tr><th>工作区</th><th>首要问题</th><th>交互与限制</th></tr>
+<tr><td>租户概览</td><td>现在正在操作哪一个环境？</td><td>固定显示目标租户、数据来源、最后读取时间和可见的当前版本。租户目录只对有相应权限的系统应用开放，允许手填。概览不汇总跨租户指标。</td></tr>
+<tr><td>主体与角色</td><td>某人直接或间接拥有何种角色？</td><td>输入主体 ID 获取角色及静态 RBAC 权限。按需查看绑定、有效期、继承边和主体覆盖。缺少权限的来源独立标明，禁止推导完整授权。</td></tr>
+<tr><td>权限矩阵</td><td>哪些规则涉及这个主体和动作？</td><td>分开查看统一策略与传统角色直接授权。选中单元格后查看来源、条件和时间窗。只能从来源进入编辑或调试。</td></tr>
+<tr><td>策略与版本</td><td>改动影响哪些声明？</td><td>左侧规则列表，中间表单与整集 JSON 切换，右侧差异和校验反馈。版本详情支持与当前集比较及确认回滚。旧 ABAC 只读。</td></tr>
+<tr><td>授权调试</td><td>为何允许、拒绝或求值出错？</td><td>输入与结果分栏。支持单次、批量、CEL 试算。用实际返回的 revision、命中 ID、reason、trace 解释。编辑后旧结果标为过期。</td></tr>
+<tr><td>决策审计</td><td>当时记录了什么？</td><td>按主体、时间、效果检索，区分记录与当前状态。复制可用字段创建新检查，补齐缺失输入后由人执行。</td></tr>
+</table></div><p>桌面固定表头和主体列，详情可通过键盘打开并关闭后回到原格。窄屏按主体展示动作列表和独立详情。结果同时使用文字、图标和颜色。初始、加载、确实为空、无权读取、错误与数据已过期分别显示。</p>
+</section>
+<section id="model">
+<h2>4 · 声明投影与输入模型</h2>
+<p class="lead">矩阵只回答哪些规则被声明。它不遍历实际用户与资源实例，也不会为每个格子发起授权请求。</p>
+<h3>统一策略</h3>
+<ol><li>选定资源类型。列取该类型注册的动作，行按主体选择器的 <code>(kind, id)</code> 分组。保留 <code>user:*</code>、<code>role:*</code> 等独立行，后者只匹配至少有一个角色的主体。</li>
+<li>只索引包含选定类型的策略。动作通配保留为通配规则，展示可见列时合并。对同一格按策略 ID 去重，来源详情保留全部适用的资源实例选择器。按 priority 升序、ID 升序展示，不把排序当成最终效果。</li>
+<li>不同规则同时声明允许与拒绝时显示“两种效果”，条件可能互斥。无规则用“未声明”，停用规则默认排除、可单独查看。时间窗按起点包含、终点不含标注。浏览器时间仅用于提示。实例限定和 CEL 条件始终可见。</li>
+<li>矩阵只索引筛选范围与可见行列，避免构造主体 × 实例 × 动作的稠密表。每个来源只加载一次，手动刷新或版本变化时重建。未保存草稿可查看声明差异，但调试仍使用已发布环境。</li></ol>
+<h3>传统授权</h3>
+<p>按资源过滤，行取角色代码，列取声明过的动作。通配资源与动作保留原始范围，详情标明直接策略。继承、主体覆盖、旧 ABAC 与类型化策略独立呈现，相关数据无法确认是同一版本时分别标注读取时间。</p><div style="overflow-x:auto"><table>
+<tr><th>输入来源</th><th>界面规则</th><th>服务端语义</th></tr>
+<tr><td>主体与资源</td><td>传统 ID 按原字符串提交。类型化请求同时提供两种 kind 和两个实例 ID。</td><td>角色查询、旧规则和托管属性使用 kind:id。CEL 中 id 仍为裸实例 ID。禁止按冒号猜测请求类型。</td></tr>
+<tr><td>source = managed</td><td>展示字段名与托管标记，禁止手工覆盖。</td><td>只读托管值，缺失必填字段时显示输入错误。</td></tr>
+<tr><td>source = request</td><td>按 Schema 类型录入，保留 false、0 与字段缺失的区别。</td><td>仅使用请求值。字符串可使用 enum，其他支持 int、number、bool。</td></tr>
+<tr><td>省略 source</td><td>展示托管优先或可覆盖提示。</td><td>默认托管优先，缺失才使用请求值。overridable 仅可用于未指定来源的字段。</td></tr>
+<tr><td>可信字段</td><td>不可填写 subject.roles、env.time 以及主体和资源属性中的 id、kind。</td><td>角色和时间由引擎生成。env 不允许托管来源。旧 ABAC Schema 与类型化 Schema 保持独立。</td></tr>
+</table></div><div class="tip"><strong>规模约束</strong>　首版沿用整集读取和条件替换。按页显示只减少渲染量，不减少首次传输量。性能验收分别记录下载大小、解析、索引、首次可操作时间与峰值内存。若整集成为瓶颈，再评估只读分页接口。</div>
+</section>
+<section id="decision">
+<h2>5 · 授权调试与决策语义</h2>
+<p class="lead">用同一个请求区分角色、属性和条件的作用。只有成功的 Check 或 BatchCheck 结果可以回答访问问题。</p>
+<p>示例取自 <a href="../examples/policies/policy.json">policy.json</a> 和 <a href="../examples/policies/tests.json">tests.json</a>。从 <code>role:reader</code> 的 read 格进入，输入用户 alice 和文档 42。应用凭证只用于调用 API，不能替代 alice。托管字段 owner 由服务端读取。</p>
+<h3>POST /api/v1/authz/check</h3><pre style="background:#f8fafc;border:1px solid var(--border);border-radius:8px;padding:14px 16px;overflow-x:auto;font-size:12.5px;line-height:1.6;white-space:pre">{
+  "tenant_id": "default",
+  "subject_kind": "user",
+  "subject": "alice",
+  "resource_kind": "doc",
+  "resource": "42",
+  "action": "read",
+  "explain": true
+}</pre><div style="overflow-x:auto"><table>
+<tr><th>前置条件</th><th>预期结果</th><th>排查线索</th></tr>
+<tr><td>alice 是 reader，文档属于 alice</td><td>允许</td><td>命中 read-own，核对实际决策版本。</td></tr>
+<tr><td>alice 是 reader，文档属于 bob</td><td>拒绝</td><td>条件未满足，不显示为显式拒绝。</td></tr>
+<tr><td>bob 是所有者但缺少 reader 角色</td><td>拒绝</td><td>条件即使单独试算为真，也不代表策略命中。</td></tr>
+<tr><td>缺少必填的托管 owner</td><td>输入错误</td><td>修复托管属性。页面不替用户伪造属性，也不回退到传统请求。</td></tr>
+</table></div><p>前三行使用默认混合模式和样例策略，排除额外拒绝。离线样例给出的绑定与托管值只是测试输入，上传策略集不会创建它们。</p>
+<h3>服务端解释顺序</h3><div style="overflow-x:auto"><table>
+<tr><th>阶段</th><th>应如何理解结果</th></tr>
+<tr><td>RBAC</td><td>按主体拒绝、主体允许、角色拒绝、角色允许的优先顺序取值。直接覆盖优先于角色规则。最终 RBAC 显式拒绝会提前结束。</td></tr>
+<tr><td>旧 ABAC</td><td>显式拒绝优先。传统混合模式下任一允许可放行。rbac_then_abac 要求 RBAC 先允许，有范围内规则时还需 ABAC 命中允许。</td></tr>
+<tr><td>类型化策略</td><td>旧允许不能代替统一策略的明确允许。满足选择器、动作、时间和条件的拒绝优先。无允许时默认拒绝。求值错误关闭访问。</td></tr>
+<tr><td>证据</td><td>展示服务端返回的 effect、reason、evaluated_rules、matched_policy_id 和原始 trace。轨迹可能截断，ID 可能缺失或属于旧策略。仅在可核实来源及版本时跳转到相应规则。</td></tr>
+</table></div>
+</section>
+<section id="flow">
+<h2>6 · 编辑、发布与回滚</h2>
+<p class="lead">一次发布替换租户的整个统一策略集。编辑器只维护一份草稿，服务端校验与事务中的版本比较共同防止覆盖其他人的变更。</p>
+<figure><svg viewBox="0 0 900 412" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="成功发布的读取、校验、提交与实际决策复核时序"><defs><marker id="seq" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="var(--ext)"/></marker></defs><rect x="22" y="9" width="156" height="35" rx="7" fill="var(--new-bg)" stroke="var(--new)"/><text x="100" y="31" text-anchor="middle" class="svg-title">控制台</text><path d="M100 44V403" stroke="var(--muted)" stroke-dasharray="3 5"/><rect x="284" y="9" width="156" height="35" rx="7" fill="var(--old-bg)" stroke="var(--old)"/><text x="362" y="31" text-anchor="middle" class="svg-title">ControlService</text><path d="M362 44V403" stroke="var(--muted)" stroke-dasharray="3 5"/><rect x="551" y="9" width="156" height="35" rx="7" fill="var(--infra-bg)" stroke="var(--infra)"/><text x="629" y="31" text-anchor="middle" class="svg-title">策略仓储</text><path d="M629 44V403" stroke="var(--muted)" stroke-dasharray="3 5"/><rect x="737" y="9" width="156" height="35" rx="7" fill="var(--old-bg)" stroke="var(--old)"/><text x="815" y="31" text-anchor="middle" class="svg-title">决策服务</text><path d="M815 44V403" stroke="var(--muted)" stroke-dasharray="3 5"/><path d="M100 79H362" stroke="var(--ext)" stroke-width="1.45" fill="none" marker-end="url(#seq)"/><text x="231" y="72" text-anchor="middle" class="svg-t">1   读取当前策略</text><path d="M362 79H629" stroke="var(--ext)" stroke-width="1.45" fill="none" marker-end="url(#seq)"/><text x="495.5" y="72" text-anchor="middle" class="svg-t">读取文档和租户版本</text><path d="M629 113H100" stroke="var(--ext)" stroke-width="1.45" fill="none" stroke-dasharray="5 4" marker-end="url(#seq)"/><text x="364.5" y="106" text-anchor="middle" class="svg-t">2   返回基线 r17 与完整策略集</text><path d="M100 151H362" stroke="var(--ext)" stroke-width="1.45" fill="none" marker-end="url(#seq)"/><text x="231" y="144" text-anchor="middle" class="svg-t">3   校验草稿与 r17</text><path d="M362 151H629" stroke="var(--ext)" stroke-width="1.45" fill="none" marker-end="url(#seq)"/><text x="495.5" y="144" text-anchor="middle" class="svg-t">只读核对版本</text><path d="M362 187H100" stroke="var(--ext)" stroke-width="1.45" fill="none" stroke-dasharray="5 4" marker-end="url(#seq)"/><text x="231" y="180" text-anchor="middle" class="svg-t">校验通过，仍为 r17</text><path d="M100 225H362" stroke="var(--ext)" stroke-width="1.45" fill="none" marker-end="url(#seq)"/><text x="231" y="218" text-anchor="middle" class="svg-t">4   人工确认后 PUT</text><path d="M362 225H629" stroke="var(--ext)" stroke-width="1.45" fill="none" marker-end="url(#seq)"/><text x="495.5" y="218" text-anchor="middle" class="svg-t">复验，按 r17 条件写入</text><path d="M629 260H362" stroke="var(--ext)" stroke-width="1.45" fill="none" stroke-dasharray="5 4" marker-end="url(#seq)"/><text x="495.5" y="253" text-anchor="middle" class="svg-t">事务提交，返回 r18</text><path d="M362 293H815" stroke="var(--ext)" stroke-width="1.45" fill="none" stroke-dasharray="5 4" marker-end="url(#seq)"/><text x="588.5" y="286" text-anchor="middle" class="svg-t">本地失效，按配置广播</text><path d="M362 293H100" stroke="var(--ext)" stroke-width="1.45" fill="none" stroke-dasharray="5 4" marker-end="url(#seq)"/><text x="231" y="286" text-anchor="middle" class="svg-t">5   已发布 r18</text><path d="M100 339H815" stroke="var(--ext)" stroke-width="1.45" fill="none" marker-end="url(#seq)"/><text x="457.5" y="332" text-anchor="middle" class="svg-t">6   用同一租户执行 Check，核对决策实际使用的版本</text><path d="M815 380H100" stroke="var(--ext)" stroke-width="1.45" fill="none" stroke-dasharray="5 4" marker-end="url(#seq)"/><text x="457.5" y="373" text-anchor="middle" class="svg-t">7   返回 revision、决策与解释</text></svg><figcaption>图 3　r17 → r18 为成功示例，实际版本使用服务端返回值。校验不加锁，其他写入仍可造成冲突。</figcaption></figure><div style="overflow-x:auto"><table>
+<tr><th>编辑状态</th><th>允许的操作</th><th>离开条件</th></tr>
+<tr><td>已加载</td><td>基线保留 tenant_id、revision 和原始 policy_set。新建和复制策略要求唯一 ID。</td><td>第一次修改进入草稿状态。仅刷新未修改的基线。</td></tr>
+<tr><td>草稿</td><td>表单与 JSON 共享同一对象。修改资源目录、Schema、条件或有效期时重新计算差异。</td><td>按资源 kind 和策略 ID 显示增删改，改名显示为删除与新增。任何编辑都会使旧校验失效。</td></tr>
+<tr><td>已校验</td><td>将校验结果绑定到连接、租户、基线版本与草稿序号。只允许确认刚校验过的内容。</td><td>确认页突出通配扩大、删除拒绝、停用、清空集合及被移除的动作。权限不足时允许查看与复制草稿。</td></tr>
+<tr><td>提交中</td><td>冻结提交内容，禁用重复提交与切换。</td><td>成功后按新版本重新读取。冲突保留草稿。超时进入待核实状态。</td></tr>
+<tr><td>冲突或结果未知</td><td>同时展示基线、本地草稿和新读取的服务端版本。</td><td>必须人工合并或放弃并重新校验。结果未知时先核对当前文档与历史，禁止自动重试写入。</td></tr>
+<tr><td>回滚</td><td>先读取目标版本详情和当前策略，展示差异。要求目标版本早于当前版本。</td><td>携带当前 revision 和 target_revision，成功会产生新的发布记录。存在草稿时先处理草稿。</td></tr>
+</table></div><div class="warn"><strong>回滚范围仅含统一策略集。</strong> 角色、主体绑定、旧 ABAC 与托管属性不会随之恢复。租户 revision 也会因其他权限变更前进，版本列表可能有空档。决策版本缺失或为零时标为未知。若 Check 使用了更早的版本，提示“尚未观察到新版本”。若版本更新，重新读取后再归因。</div>
+</section>
+<section id="contract">
+<h2>7 · REST 契约与授权范围</h2>
+<p class="lead">下表列出 M9.0 已有能力。管理接口以 /api/v1/admin 为前缀，决策接口以 /api/v1/authz 为前缀。成功时从响应的 data 取负载。</p>
+<div style="overflow-x:auto"><table style="min-width:640px">
+<tr><th>管理调用</th><th>数据与用途</th><th>unified 权限</th></tr>
+<tr><td>GET /policy-set</td><td>返回 policy_set 和当前 revision。客户端用请求上下文关联租户。</td><td>control.policy / read</td></tr>
+<tr><td>GET /policy-set/versions<br>GET /policy-set/versions/{revision}</td><td>列表按版本倒序，以最后一条 revision 作为下一页 before，limit 取 1–100。详情返回 version 和 policy_set。</td><td>control.policy / read</td></tr>
+<tr><td>POST /policy-set/validate</td><td>与 PUT 共用 tenant_id、revision、policy_set。成功只返回核对的 revision，不写历史。</td><td>control.policy / validate</td></tr>
+<tr><td>PUT /policy-set</td><td>完整替换，resources 和 policies 都要保留，成功读取新 revision。</td><td>control.policy / publish</td></tr>
+<tr><td>POST /policy-set/rollback</td><td>传 tenant_id、revision、target_revision。服务端复验所选内容。</td><td>control.policy / rollback</td></tr>
+<tr><td>GET /roles/policies</td><td>取当前租户全部直接角色规则，单角色路径 /roles/{code}/policies 继续可用。</td><td>control.grant / read</td></tr>
+<tr><td>GET /roles<br>GET /role-inclusions</td><td>按需呈现角色说明、继承关系。父角色继承子角色。</td><td>control.role、control.inclusion / read</td></tr>
+<tr><td>GET /subject-roles<br>GET /subject-overrides</td><td>按 subject_id 查询绑定、有效期与主体覆盖。</td><td>control.assignment、control.override / read</td></tr>
+<tr><td>GET /tenants<br>GET /abac-policies</td><td>前者仅供 system 应用浏览租户，后者只读查看传统 ABAC。</td><td>control.tenant、control.abac / read</td></tr>
+<tr><td>GET /audit-logs</td><td>subject_id、effect、from、to、limit、offset。时间用 RFC 3339，request_id 可查看，当前接口不能按它做服务端过滤。</td><td>control.audit / read</td></tr>
+</table></div><div style="overflow-x:auto"><table style="min-width:640px">
+<tr><th>决策调用</th><th>负载</th><th>结果处理</th></tr>
+<tr><td>POST /check</td><td>明确 tenant_id，按请求开关 explain。</td><td>成功与允许分开判断。类型化请求必须确认 typed 为 true。</td></tr>
+<tr><td>POST /batch-check</td><td>items 每项带同一目标租户，1–100 条，保留原序号。</td><td>results 数量与逐项类型标记必须匹配。单项拒绝是正常结果。整批出错不展示上次成功的结果。</td></tr>
+<tr><td>POST /simulate</td><td>expression 与 input。input 使用当前租户、具体实例和已发布的属性定义。</td><td>只展示 matched。类型化输入核对 typed。不能将草稿集传给 Simulate。</td></tr>
+<tr><td>GET /subjects/{id}/permissions</td><td>传统主体传原 ID，类型化主体传完整 kind:id。动态路径段按 URL 规则编码。</td><td>展示角色与权限来源，不标为最终决策。</td></tr>
+</table></div><div class="note"><strong>兼容要求</strong>　legacy 仍按首段资源和 HTTP 动词鉴权，校验沿用 control.policy_set / put，角色规则列表沿用 control.roles / get。页面不自动换权限重试。旧的角色规则响应由 Go 结构体直接序列化，读取 data.policies 中的 RoleCode、Resource、Action、Effect。统一策略集字段使用 snake_case。两种响应分开适配。</div>
+</section>
+<section id="failure">
+<h2>8 · 异常处理与版本兼容</h2>
+<p class="lead">操作是否成功、调用者是否有权限、被检查主体是否获准访问是三个问题，页面分别表达。</p>
+<div style="overflow-x:auto"><table>
+<tr><th>触发条件</th><th>状态与恢复动作</th></tr>
+<tr><td>切换租户、替换凭证、重复查询</td><td>未保存草稿先确认处理。清空旧输入、缓存和结果，取消旧请求，提交响应前再核对连接代次与请求序号。忽略迟到的成功和失败。</td></tr>
+<tr><td>HTTP 200，allowed=false</td><td>显示“访问被拒绝”，保留 reason、命中规则、实际版本和已返回的解释信息。</td></tr>
+<tr><td>400 或 CEL 求值异常</td><td>区分输入校验、表达式编译、求值错误。保留可编辑的字段和定位信息，不能显示“没有策略”。</td></tr>
+<tr><td>401 / 403</td><td>401 断开连接。403 表示调用应用缺少相应操作权限，隐藏该来源的旧数据。禁止尝试其他租户或旧鉴权模式。</td></tr>
+<tr><td>404 / 不支持的能力</td><td>单个资源不存在与节点缺少接口分别提示。不能确认能力时只禁用依赖它的操作。缺少草稿校验接口时禁止直接发布。</td></tr>
+<tr><td>409 / 429 / 超时或 5xx</td><td>409 进入冲突处理。429 提示稍后重试。读失败允许人工刷新。任何可能已提交的写请求都先核实结果。</td></tr>
+<tr><td>精度或结构不兼容</td><td>revision、target_revision 等 int64 超出 JS 安全整数范围时阻止提交，避免舍入写错版本。未知字段或无法无损编辑的内容保留原文并停止表单写回。</td></tr>
+<tr><td>审计缺失或历史版本不连续</td><td>审计异步批量写入，写入延迟、关闭和丢弃均可能造成缺口。发布记录中的调用应用不能直接证明人工操作人身份。审计未保存完整属性和角色快照，按当前状态复查不能当作历史重放。</td></tr>
+</table></div><div class="warn">动态值、CEL、追踪文本和错误消息只作文本显示。使用同源固定路径，不向外部地址转发凭证。每次读写都明确传目标租户，查询、正文、批次项与可选的 X-Tenant-ID 保持一致。系统应用尤其不能依赖服务端省略租户的默认行为。</div>
+</section>
+<section id="changes">
+<h2>9 · 实施边界与发布顺序</h2>
+<p class="lead">控制台已由 InitHTTP 注册在 /console/。M9.1 不新增业务 RPC、业务表、缓存层或独立服务。</p>
+<div style="overflow-x:auto"><table style="min-width:640px">
+<tr><th>交付顺序</th><th>具体改动</th><th>验收边界</th></tr>
+<tr><td>1　同源入口</td><td>在 web 管理嵌入资源，由 InitHTTP 显式注册 GET /console/、/console/app.js、/console/model.js、/console/styles.css。只允许固定路径，不暴露目录。</td><td>静态资源随路由和 OpenAPI 同批交付。HTML 和固定名资源需重新验证缓存，返回正确 MIME 类型。脚本与样式仅加载同源文件。页面不内嵌数据。</td></tr>
+<tr><td>2　只读浏览与调试</td><td>先支持目标租户和请求生命周期，再接入传统与类型化查询、只读矩阵和授权调试。</td><td>没有管理读取权限时可独立调试。逐页处理部分失败，不在首屏预取所有租户和审计记录。</td></tr>
+<tr><td>3　策略变更</td><td>复用策略集读取、只读校验、发布、版本查询、回滚。</td><td>页面默认只读，显式进入编辑。旧节点拒绝新能力时保留读取和已有工具路径。切换到只读可在上游限制写方法。</td></tr>
+<tr><td>4　审计与交付</td><td>关联版本、请求和决策证据。既有 CLI、SDK、HTTP 和 gRPC 调用保持独立。</td><td>升级时先部署支持 M9.0 的 API，再发布页面。出现页面故障可单独移除静态入口，不回退数据库。</td></tr>
+</table></div><div class="note"><strong>明确延后</strong>　在线执行草稿、服务端草稿存储、全租户仪表盘、用户身份管理、角色授权批量改写、精确历史重放。需要评估草稿时，用显式测试数据运行 authzctl policy test。</div>
+</section>
+<section id="testcases">
+<h2>10 · 验收样例与验证方法</h2>
+<p class="lead">判定标准同时覆盖业务语义、交互安全和兼容性。下表为验收场景。实测范围见架构规格的 M9.1 章节。</p>
+<div style="overflow-x:auto"><table style="min-width:640px">
+<tr><th>用例</th><th>输入或动作</th><th>预期</th></tr>
+<tr><td>01　来源隔离</td><td>A 租户慢查询期间切到 B，再让 A 的 200 或 401 最后返回。</td><td>B 的表格、凭证、版本及错误状态都不受影响。</td></tr>
+<tr><td>02　部分可见</td><td>允许访问 Check，拒绝读取策略集、角色与审计。</td><td>调试可用，其他区块为无权限，绝不展示为空租户。</td></tr>
+<tr><td>03　重叠规则</td><td>同一主体同时命中动作通配、具体动作、实例拒绝和条件允许。</td><td>按规则 ID 去重，保留来源。矩阵显示两种效果，只有实际检查显示决策。</td></tr>
+<tr><td>04　覆盖和拒绝</td><td>角色拒绝与主体直接允许并存，再添加匹配的旧 ABAC 拒绝。</td><td>检查传统请求的首个场景得到主体覆盖允许，新增拒绝后为拒绝。无其他策略干扰。</td></tr>
+<tr><td>05　类型化兼容</td><td>旧 RBAC 通配允许，没有有效的类型化允许。另模拟旧节点缺 typed。</td><td>前者拒绝，后者显示协议不兼容，禁止自动去掉 kind 重试。</td></tr>
+<tr><td>06　属性来源</td><td>尝试用请求 owner 覆盖托管 owner，再测试必填字段缺失与 false。</td><td>托管值仍优先。缺失显示输入错误。布尔 false 保持原值。</td></tr>
+<tr><td>07　批量和试算</td><td>批次长度 0、1、100、101，混合允许和拒绝，模拟短响应。再试算恒真表达式。</td><td>只接受 1–100 条，逐项对应，短响应整批报错。试算结果不显示为授权通过。</td></tr>
+<tr><td>08　并发发布</td><td>两个编辑者读取同一基线。甲发布，乙提交旧版。同时模拟修改后旧校验成功返回。</td><td>乙保留草稿并收到冲突提示，过期校验不解锁发布。无隐式覆盖。</td></tr>
+<tr><td>09　写结果未知</td><td>服务端已提交但网络断开，再次进入历史。</td><td>首次不自动重发。重新读取策略和版本确定当前状态。核对请求 ID 和内容后由人处理。</td></tr>
+<tr><td>10　回滚与审计</td><td>发布后单独修改角色，再回滚统一集。查询只有租户 revision 的审计。</td><td>新版本保留独立角色变更。按不大于决策版本的最近策略集解释，缺证据就注明未知。</td></tr>
+<tr><td>11　规模与可用性</td><td>分别加载 10 条与 1 万条策略，切换动作列、键盘打开详情、窄屏查看。</td><td>不发起逐格请求，渲染行列有界。焦点可恢复，状态可通过文字识别。记录同机多次测量中位数。</td></tr>
+<tr><td>12　契约与回退</td><td>对照 legacy 与 unified，分别使用校验者、发布者和回滚者凭证。关闭页面入口。</td><td>统一模式三种操作独立，兼容模式遵循历史权限。页面不可用时 CLI 和 SDK 仍工作。</td></tr>
+</table></div><h3>现在可复测的内核样例</h3><pre style="background:#f8fafc;border:1px solid var(--border);border-radius:8px;padding:14px 16px;overflow-x:auto;font-size:12.5px;line-height:1.6;white-space:pre">go run ./cmd/authzctl policy validate ./examples/policies
+go run ./cmd/authzctl policy test ./examples/policies</pre><p>样例校验通过，三项场景通过。后续任何路由修改均先更新契约并生成代码，再运行 make api-check、make lint 和 make test。除 Go 测试外，页面需独立执行纯函数、跨租户迟到响应和浏览器键盘交互测试。</p>
+</section>
+<section id="codeindex">
+<h2>11 · 源码索引</h2>
+<p class="lead">Authzly 路径相对仓库根目录。参考实现路径相对各自的仓库，链接按当前本地相邻目录组织。</p>
+<div style="overflow-x:auto"><table style="min-width:640px">
+<tr><th>项目</th><th>文件与行号</th><th>核对内容</th></tr>
+<tr><td>Authzly</td><td><a href="../internal/bootstrap/ioc/http.go#L15"><code>internal/bootstrap/ioc/http.go:15</code></a></td><td>HTTP 服务的装配入口</td></tr>
+<tr><td>Authzly</td><td><a href="../internal/transport/controlperm/permissions.go#L98"><code>internal/transport/controlperm/permissions.go:98</code></a></td><td>兼容模式与共享操作表</td></tr>
+<tr><td>Authzly</td><td><a href="../internal/svc/tenant.go#L30"><code>internal/svc/tenant.go:30</code></a></td><td>目标租户核对</td></tr>
+<tr><td>Authzly</td><td><a href="../internal/transport/rest/handler.go#L22"><code>internal/transport/rest/handler.go:22</code></a></td><td>检查、批量、试算和主体权限</td></tr>
+<tr><td>Authzly</td><td><a href="../internal/transport/rest/control.go#L248"><code>internal/transport/rest/control.go:248</code></a></td><td>传统角色策略读取</td></tr>
+<tr><td>Authzly</td><td><a href="../internal/svc/policy_set.go#L32"><code>internal/svc/policy_set.go:32</code></a></td><td>只读校验、发布和历史查询</td></tr>
+<tr><td>Authzly</td><td><a href="../internal/repo/dao/policy_state.go#L59"><code>internal/repo/dao/policy_state.go:59</code></a></td><td>按版本条件写入</td></tr>
+<tr><td>Authzly</td><td><a href="../internal/repo/cache/manager.go#L174"><code>internal/repo/cache/manager.go:174</code></a></td><td>批内固定快照</td></tr>
+<tr><td>Authzly</td><td><a href="../core/policy/set.go#L162"><code>core/policy/set.go:162</code></a></td><td>选择器与时间窗</td></tr>
+<tr><td>Authzly</td><td><a href="../core/policy/schema.go#L62"><code>core/policy/schema.go:62</code></a></td><td>按字段选择可信输入</td></tr>
+<tr><td>Authzly</td><td><a href="../core/engine.go#L201"><code>core/engine.go:201</code></a></td><td>RBAC 与旧 ABAC 组合</td></tr>
+<tr><td>Authzly</td><td><a href="../core/typed.go#L230"><code>core/typed.go:230</code></a></td><td>类型化策略求值</td></tr>
+<tr><td>Authzly</td><td><a href="../internal/svc/service.go#L218"><code>internal/svc/service.go:218</code></a></td><td>决策指标与审计记录</td></tr>
+<tr><td>authz-master</td><td><a href="../../dengming-go/authz-master/frontend/src/page/policies/component/PolicyCreateOrEdit.tsx#L185"><code>frontend/src/page/policies/component/PolicyCreateOrEdit.tsx:185</code></a></td><td>资源、动作、条件表单</td></tr>
+<tr><td>authz-master</td><td><a href="../../dengming-go/authz-master/frontend/src/page/check/component/Check.tsx#L29"><code>frontend/src/page/check/component/Check.tsx:29</code></a></td><td>按主体、资源和动作检查</td></tr>
+<tr><td>authz-master</td><td><a href="../../dengming-go/authz-master/backend/internal/compile/compiler.go#L62"><code>backend/internal/compile/compiler.go:62</code></a></td><td>资源与动作的预编译</td></tr>
+<tr><td>authz-master</td><td><a href="../../dengming-go/authz-master/backend/internal/entity/manager/compiled.go#L56"><code>backend/internal/entity/manager/compiled.go:56</code></a></td><td>从角色和主体查询已编译策略</td></tr>
+<tr><td>permission-platform-master</td><td><a href="../../dengming-go/permission-platform-master/internal/service/hybrid/permission.go#L36"><code>internal/service/hybrid/permission.go:36</code></a></td><td>先 RBAC 后 ABAC，角色作为属性</td></tr>
+<tr><td>permission-platform-master</td><td><a href="../../dengming-go/permission-platform-master/internal/service/abac/permission.go#L92"><code>internal/service/abac/permission.go:92</code></a></td><td>实时属性优先、空策略与拒绝处理</td></tr>
+<tr><td>permission-platform-master</td><td><a href="../../dengming-go/permission-platform-master/internal/api/grpc/batch_check.go#L19"><code>internal/api/grpc/batch_check.go:19</code></a></td><td>上下文业务范围与批量结果顺序</td></tr>
+</table></div>
+</section>
+<section id="changelog">
+<h2>12 · 设计记录</h2>
+<p class="lead">本页是 M9.1 的交互和技术设计，现有接口的权威定义在仓库的 OpenAPI、Proto 和授权内核。</p>
+<div class="tip"><strong>2026-12-20 · M9.1</strong>　基于 M9.0 约束确定同源部署、双矩阵、整集条件发布和实际决策复核。静态路由和页面实现见 web。</div>
+</section><footer style="color:var(--muted);font-size:12.5px;margin-top:24px;border-top:1px solid var(--border);padding-top:14px">
+  Authzly · M9.1　/　声明用于查看，决策由引擎生成，发布由版本约束。
+</footer>
+
+</main>
+</body>
+</html>

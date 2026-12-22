@@ -1,0 +1,1632 @@
+openapi: 3.0.3
+info:
+  title: authzly API
+  version: 0.3.0
+  description: Authorization decision and control-plane API supporting multi-tenant RBAC and ABAC (CEL).
+servers:
+  - url: /
+paths:
+  /console/:
+    get:
+      tags: [console]
+      operationId: getConsole
+      responses:
+        "200":
+          description: Embedded management console asset
+          content:
+            text/html:
+              schema: {type: string}
+  /console/views/{page}:
+    get:
+      tags: [console]
+      operationId: getConsoleView
+      parameters:
+        - {in: path, name: page, required: true, schema: {type: string}}
+      responses:
+        "200":
+          description: Page frame without tenant data
+          content:
+            text/html:
+              schema: {type: string}
+        "404":
+          description: Unknown console page
+  /console/basecoat-1.4.9.min.css:
+    get:
+      tags: [console]
+      operationId: getConsoleBasecoat
+      responses:
+        "200":
+          description: Embedded console stylesheet
+          content:
+            text/css:
+              schema: {type: string}
+  /console/htmx-2.0.11.min.js:
+    get:
+      tags: [console]
+      operationId: getConsoleHTMX
+      responses:
+        "200":
+          description: Embedded console navigation script
+          content:
+            text/javascript:
+              schema: {type: string}
+  /console/app.js:
+    get:
+      tags: [console]
+      operationId: getConsoleApp
+      responses:
+        "200":
+          description: Embedded management console asset
+          content:
+            text/javascript:
+              schema: {type: string}
+  /console/model.js:
+    get:
+      tags: [console]
+      operationId: getConsoleModel
+      responses:
+        "200":
+          description: Embedded management console asset
+          content:
+            text/javascript:
+              schema: {type: string}
+  /console/ui.js:
+    get:
+      tags: [console]
+      operationId: getConsoleUI
+      responses:
+        "200":
+          description: Embedded management console asset
+          content:
+            text/javascript:
+              schema: {type: string}
+  /console/management.js:
+    get:
+      tags: [console]
+      operationId: getConsoleManagement
+      responses:
+        "200":
+          description: Embedded management console asset
+          content:
+            text/javascript:
+              schema: {type: string}
+  /console/review.js:
+    get:
+      tags: [console]
+      operationId: getConsoleReview
+      responses:
+        "200":
+          description: Embedded management console asset
+          content:
+            text/javascript:
+              schema: {type: string}
+  /console/styles.css:
+    get:
+      tags: [console]
+      operationId: getConsoleStyles
+      responses:
+        "200":
+          description: Embedded management console asset
+          content:
+            text/css:
+              schema: {type: string}
+  /api/v1/authz/control-access:
+    get:
+      tags: [console]
+      operationId: getControlAccess
+      description: Reports this caller's current HTTP management capabilities. Every operation is authorized again on use.
+      parameters:
+        - {in: query, name: tenant_id, schema: {type: string}}
+      responses:
+        "200":
+          description: Available operations keyed by control operation name
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [code, msg, data]
+                properties:
+                  code: {type: integer}
+                  msg: {type: string}
+                  data:
+                    type: object
+                    required: [tenant_id, auth_enabled, operations]
+                    properties:
+                      tenant_id: {type: string}
+                      key_id: {type: string}
+                      auth_enabled: {type: boolean}
+                      operations:
+                        type: object
+                        additionalProperties: {type: boolean}
+        "401":
+          description: Missing or invalid credential
+        "403":
+          description: Tenant mismatch
+        "429":
+          description: Caller rate limit exceeded
+  /api/v1/admin/roles/policies:
+    get:
+      operationId: listTenantRolePolicies
+      parameters:
+        - {in: query, name: tenant_id, schema: {type: string}}
+      responses:
+        "200":
+          description: All direct RBAC grants and denials in this tenant
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GenericEnvelope"
+  /api/v1/admin/policy-set/validate:
+    post:
+      operationId: validatePolicySet
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/PolicySetUpdate"
+      responses:
+        "200":
+          description: Checked revision, no publication
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/RevisionEnvelope"
+        "400":
+          description: Invalid policy document or mandatory regression failure
+        "409":
+          description: Stale tenant revision
+  /api/v1/admin/policy-set/review:
+    post:
+      operationId: reviewPolicySet
+      summary: Compare an isolated scenario suite against a revision and candidate without publishing
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/PolicyReview"
+      responses:
+        "200":
+          description: Complete report in input order, including unchanged outcomes and failed expectations
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PolicyReviewEnvelope"
+        "400":
+          description: Invalid policy, malformed suite or body larger than 4 MiB
+        "403":
+          description: Missing read or validation permission or tenant mismatch
+        "409":
+          description: Stale tenant revision
+  /healthz:
+    get:
+      operationId: getHealthz
+      summary: Liveness probe
+      responses:
+        "200":
+          description: Service is alive
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/HealthEnvelope"
+  /readyz:
+    get:
+      operationId: getReadyz
+      summary: Readiness probe
+      responses:
+        "200":
+          description: Service dependencies are ready
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/HealthEnvelope"
+        "503":
+          description: One or more dependencies are unavailable
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorEnvelope"
+  /metrics:
+    get:
+      operationId: getMetrics
+      summary: Prometheus text exposition metrics endpoint
+      responses:
+        "200":
+          description: Prometheus metrics payload
+          content:
+            text/plain:
+              schema:
+                type: string
+  /api/v1/authz/check:
+    post:
+      operationId: checkAuthorization
+      summary: Evaluate a single RBAC + ABAC (CEL) authorization request
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CheckRequest"
+      responses:
+        "200":
+          description: Decision evaluated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CheckEnvelope"
+        "400":
+          description: Invalid request payload
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorEnvelope"
+        "503":
+          $ref: "#/components/responses/AuditUnavailable"
+  /api/v1/authz/batch-check:
+    post:
+      operationId: batchCheckAuthorization
+      summary: Evaluate multiple authorization requests in order
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/BatchCheckRequest"
+      responses:
+        "200":
+          description: Batch decisions evaluated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/BatchCheckEnvelope"
+        "400":
+          description: Invalid batch payload
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorEnvelope"
+        "503":
+          $ref: "#/components/responses/AuditUnavailable"
+  /api/v1/authz/simulate:
+    post:
+      operationId: simulateExpression
+      summary: Compile and evaluate a candidate CEL expression without persisting it
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/SimulateRequest"
+      responses:
+        "200":
+          description: Expression evaluated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SimulateEnvelope"
+        "400":
+          description: Invalid expression or payload
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorEnvelope"
+  /api/v1/authz/subjects/{id}/permissions:
+    get:
+      operationId: listSubjectPermissions
+      summary: List expanded roles and effective RBAC permissions for a subject
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+        - name: tenant_id
+          in: query
+          required: false
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Subject permissions retrieved
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GenericEnvelope"
+        "400":
+          description: Invalid request
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorEnvelope"
+  /api/v1/admin/tenants:
+    post:
+      operationId: createTenant
+      summary: Create a tenant
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/GenericObject"
+      responses:
+        "200":
+          description: Tenant created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GenericEnvelope"
+        "503":
+          $ref: "#/components/responses/AuditUnavailable"
+    get:
+      operationId: listTenants
+      summary: List all tenants
+      responses:
+        "200":
+          description: Tenants listed
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GenericEnvelope"
+  /api/v1/admin/tenants/{id}:
+    patch:
+      operationId: updateTenant
+      summary: Update tenant metadata, decision mode, or status
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/GenericObject"
+      responses:
+        "200":
+          description: Tenant updated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GenericEnvelope"
+        "503":
+          $ref: "#/components/responses/AuditUnavailable"
+  /api/v1/admin/roles:
+    post:
+      operationId: createRole
+      summary: Create an RBAC role
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/GenericObject"
+      responses:
+        "200":
+          description: Role created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GenericEnvelope"
+        "503":
+          $ref: "#/components/responses/AuditUnavailable"
+    get:
+      operationId: listRoles
+      summary: List RBAC roles for a tenant
+      parameters:
+        - name: tenant_id
+          in: query
+          required: false
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Roles listed
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GenericEnvelope"
+  /api/v1/admin/roles/{code}:
+    delete:
+      operationId: deleteRole
+      summary: Delete an RBAC role
+      parameters:
+        - name: code
+          in: path
+          required: true
+          schema:
+            type: string
+        - name: tenant_id
+          in: query
+          required: false
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Role deleted
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GenericEnvelope"
+        "503":
+          $ref: "#/components/responses/AuditUnavailable"
+  /api/v1/admin/role-inclusions:
+    post:
+      operationId: addRoleInclusion
+      summary: Add a role inheritance link (rejects cycles with 409)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/GenericObject"
+      responses:
+        "200":
+          description: Role inclusion added
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GenericEnvelope"
+        "409":
+          description: Role inclusion cycle detected
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorEnvelope"
+        "503":
+          $ref: "#/components/responses/AuditUnavailable"
+    get:
+      operationId: listRoleInclusions
+      summary: List role inheritance links for a tenant
+      parameters:
+        - name: tenant_id
+          in: query
+          required: false
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Role inclusions listed
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GenericEnvelope"
+    delete:
+      operationId: removeRoleInclusion
+      summary: Remove a role inheritance link
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/GenericObject"
+      responses:
+        "200":
+          description: Role inclusion removed
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GenericEnvelope"
+        "503":
+          $ref: "#/components/responses/AuditUnavailable"
+  /api/v1/admin/roles/{code}/policies:
+    post:
+      operationId: addRolePolicy
+      summary: Add a permission policy to a role
+      parameters:
+        - name: code
+          in: path
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/GenericObject"
+      responses:
+        "200":
+          description: Role policy added
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GenericEnvelope"
+        "503":
+          $ref: "#/components/responses/AuditUnavailable"
+    get:
+      operationId: listRolePolicies
+      summary: List permission policies for a role
+      parameters:
+        - name: code
+          in: path
+          required: true
+          schema:
+            type: string
+        - name: tenant_id
+          in: query
+          required: false
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Role policies listed
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GenericEnvelope"
+    delete:
+      operationId: removeRolePolicy
+      summary: Remove a permission policy from a role
+      parameters:
+        - name: code
+          in: path
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/GenericObject"
+      responses:
+        "200":
+          description: Role policy removed
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GenericEnvelope"
+        "503":
+          $ref: "#/components/responses/AuditUnavailable"
+  /api/v1/admin/subject-roles:
+    post:
+      operationId: assignSubjectRole
+      summary: Assign a role to a subject (with optional validity window)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/GenericObject"
+      responses:
+        "200":
+          description: Subject role assigned
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GenericEnvelope"
+        "503":
+          $ref: "#/components/responses/AuditUnavailable"
+    get:
+      operationId: listSubjectRoles
+      summary: List subject-role bindings
+      parameters:
+        - name: tenant_id
+          in: query
+          required: false
+          schema:
+            type: string
+        - name: subject_id
+          in: query
+          required: false
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Subject roles listed
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GenericEnvelope"
+    delete:
+      operationId: revokeSubjectRole
+      summary: Revoke a role from a subject
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/GenericObject"
+      responses:
+        "200":
+          description: Subject role revoked
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GenericEnvelope"
+        "503":
+          $ref: "#/components/responses/AuditUnavailable"
+  /api/v1/admin/subject-overrides:
+    post:
+      operationId: setSubjectOverride
+      summary: Set a direct allow/deny permission override for a subject
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/GenericObject"
+      responses:
+        "200":
+          description: Subject override set
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GenericEnvelope"
+        "503":
+          $ref: "#/components/responses/AuditUnavailable"
+    get:
+      operationId: listSubjectOverrides
+      summary: List direct permission overrides for subjects
+      parameters:
+        - name: tenant_id
+          in: query
+          required: false
+          schema:
+            type: string
+        - name: subject_id
+          in: query
+          required: false
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Subject overrides listed
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GenericEnvelope"
+    delete:
+      operationId: removeSubjectOverride
+      summary: Remove a direct permission override
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/GenericObject"
+      responses:
+        "200":
+          description: Subject override removed
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GenericEnvelope"
+        "503":
+          $ref: "#/components/responses/AuditUnavailable"
+  /api/v1/admin/abac-policies:
+    post:
+      operationId: createABACPolicy
+      summary: Create a CEL-validated ABAC policy
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/GenericObject"
+      responses:
+        "200":
+          description: ABAC policy created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GenericEnvelope"
+        "400":
+          description: Invalid CEL expression or policy payload
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorEnvelope"
+        "503":
+          $ref: "#/components/responses/AuditUnavailable"
+    get:
+      operationId: listABACPolicies
+      summary: List ABAC policies for a tenant
+      parameters:
+        - name: tenant_id
+          in: query
+          required: false
+          schema:
+            type: string
+      responses:
+        "200":
+          description: ABAC policies listed
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GenericEnvelope"
+  /api/v1/admin/abac-policies/{id}:
+    patch:
+      operationId: updateABACPolicy
+      summary: Update an ABAC policy (CEL validated before save)
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/GenericObject"
+      responses:
+        "200":
+          description: ABAC policy updated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GenericEnvelope"
+        "400":
+          description: Invalid CEL expression or policy payload
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorEnvelope"
+        "503":
+          $ref: "#/components/responses/AuditUnavailable"
+    delete:
+      operationId: deleteABACPolicy
+      summary: Delete an ABAC policy
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+        - name: tenant_id
+          in: query
+          required: false
+          schema:
+            type: string
+      responses:
+        "200":
+          description: ABAC policy deleted
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GenericEnvelope"
+        "503":
+          $ref: "#/components/responses/AuditUnavailable"
+  /api/v1/admin/tenants/{tid}/apps:
+    post:
+      operationId: createApp
+      summary: Create an M2M application credential (returns raw API key once)
+      parameters:
+        - name: tid
+          in: path
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/GenericObject"
+      responses:
+        "200":
+          description: Application created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GenericEnvelope"
+        "503":
+          $ref: "#/components/responses/AuditUnavailable"
+    get:
+      operationId: listApps
+      summary: List M2M applications for a tenant
+      parameters:
+        - name: tid
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Applications listed
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GenericEnvelope"
+  /api/v1/admin/tenants/{tid}/apps/{key_id}:
+    delete:
+      operationId: revokeApp
+      summary: Revoke an M2M application credential
+      parameters:
+        - name: tid
+          in: path
+          required: true
+          schema:
+            type: string
+        - name: key_id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Application revoked
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GenericEnvelope"
+        "503":
+          $ref: "#/components/responses/AuditUnavailable"
+  /api/v1/admin/audit-logs:
+    get:
+      operationId: listAuditLogs
+      summary: Query authorization decisions by tenant
+      parameters:
+        - {in: query, name: tenant_id, schema: {type: string}}
+        - {in: query, name: subject_id, schema: {type: string}}
+        - {in: query, name: request_mode, schema: {type: string, enum: [legacy, typed]}}
+        - {in: query, name: effect, schema: {type: string}}
+        - {in: query, name: request_id, schema: {type: string}}
+        - {in: query, name: from, schema: {type: string, format: date-time}}
+        - {in: query, name: to, schema: {type: string, format: date-time}}
+        - {in: query, name: limit, schema: {type: integer}}
+        - {in: query, name: offset, schema: {type: integer}}
+      responses:
+        "200":
+          description: Newest entries first
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AuditLogsEnvelope"
+  /api/v1/admin/audit-logs/operations:
+    get:
+      operationId: listOperationLogs
+      summary: Query control-plane writes by tenant
+      parameters:
+        - {in: query, name: tenant_id, schema: {type: string}}
+        - {in: query, name: actor, schema: {type: string}}
+        - {in: query, name: target, schema: {type: string}}
+        - {in: query, name: operation, schema: {type: string}}
+        - {in: query, name: request_id, schema: {type: string}}
+        - {in: query, name: from, schema: {type: string, format: date-time}}
+        - {in: query, name: to, schema: {type: string, format: date-time}}
+        - {in: query, name: limit, schema: {type: integer}}
+        - {in: query, name: offset, schema: {type: integer}}
+      responses:
+        "200":
+          description: Newest entries first
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/OperationLogsEnvelope"
+  /api/v1/admin/attributes/{entity_type}/{entity_id}:
+    put:
+      operationId: upsertAttributes
+      summary: Create or replace managed attributes for a subject or resource
+      parameters:
+        - name: entity_type
+          in: path
+          required: true
+          schema:
+            type: string
+            enum: [subject, resource]
+        - name: entity_id
+          in: path
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/GenericObject"
+      responses:
+        "200":
+          description: Attributes saved
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GenericEnvelope"
+        "503":
+          $ref: "#/components/responses/AuditUnavailable"
+    get:
+      operationId: getAttributes
+      summary: Get managed attributes for a subject or resource
+      parameters:
+        - name: entity_type
+          in: path
+          required: true
+          schema:
+            type: string
+            enum: [subject, resource]
+        - name: entity_id
+          in: path
+          required: true
+          schema:
+            type: string
+        - name: tenant_id
+          in: query
+          required: false
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Attributes retrieved
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GenericEnvelope"
+    delete:
+      operationId: deleteAttributes
+      summary: Delete managed attributes for a subject or resource
+      parameters:
+        - name: entity_type
+          in: path
+          required: true
+          schema:
+            type: string
+            enum: [subject, resource]
+        - name: entity_id
+          in: path
+          required: true
+          schema:
+            type: string
+        - name: tenant_id
+          in: query
+          required: false
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Attributes deleted
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GenericEnvelope"
+        "503":
+          $ref: "#/components/responses/AuditUnavailable"
+  /api/v1/admin/abac-schemas:
+    get:
+      operationId: listABACSchemas
+      summary: List registered ABAC attribute schemas for a tenant
+      parameters:
+        - name: tenant_id
+          in: query
+          required: false
+          schema:
+            type: string
+      responses:
+        "200":
+          description: ABAC schemas listed
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GenericEnvelope"
+  /api/v1/admin/abac-schemas/{resource_type}:
+    put:
+      operationId: upsertABACSchema
+      summary: Create or update the ABAC attribute schema for a resource type
+      parameters:
+        - name: resource_type
+          in: path
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/GenericObject"
+      responses:
+        "200":
+          description: ABAC schema saved
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GenericEnvelope"
+        "503":
+          $ref: "#/components/responses/AuditUnavailable"
+    get:
+      operationId: getABACSchema
+      summary: Get the ABAC attribute schema for a resource type
+      parameters:
+        - name: resource_type
+          in: path
+          required: true
+          schema:
+            type: string
+        - name: tenant_id
+          in: query
+          required: false
+          schema:
+            type: string
+      responses:
+        "200":
+          description: ABAC schema retrieved
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GenericEnvelope"
+  /api/v1/admin/policy-set:
+    get:
+      operationId: getPolicySet
+      parameters:
+        - in: query
+          name: tenant_id
+          schema: {type: string}
+      responses:
+        "200":
+          description: Current policy set and tenant revision
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PolicySetEnvelope"
+    put:
+      operationId: replacePolicySet
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/PolicySetUpdate"
+      responses:
+        "200":
+          description: Published revision
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/RevisionEnvelope"
+        "400":
+          description: Invalid policy set or mandatory regression failure
+        "409":
+          description: Stale tenant revision
+        "503":
+          $ref: "#/components/responses/AuditUnavailable"
+  /api/v1/admin/policy-set/versions:
+    get:
+      operationId: listPolicyVersions
+      parameters:
+        - {in: query, name: tenant_id, schema: {type: string}}
+        - {in: query, name: before, schema: {type: integer, format: int64, minimum: 0}, description: Exclusive revision cursor. Zero starts at newest.}
+        - {in: query, name: limit, schema: {type: integer, minimum: 1, maximum: 100, default: 20}}
+      responses:
+        "200":
+          description: Version metadata in descending order
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PolicyVersionsEnvelope"
+  /api/v1/admin/policy-set/versions/{revision}:
+    get:
+      operationId: getPolicyVersion
+      parameters:
+        - {in: query, name: tenant_id, schema: {type: string}}
+        - {in: path, name: revision, required: true, schema: {type: integer, format: int64, minimum: 1}}
+      responses:
+        "200":
+          description: Archived policy set
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PolicyVersionEnvelope"
+        "404":
+          description: Unknown revision
+  /api/v1/admin/policy-set/rollback:
+    post:
+      operationId: rollbackPolicySet
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/PolicyRollback"
+      responses:
+        "200":
+          description: Newly published revision
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/RevisionEnvelope"
+        "400":
+          description: Invalid rollback request or mandatory regression failure
+        "404":
+          description: Unknown revision
+        "409":
+          description: Stale tenant revision
+        "503":
+          $ref: "#/components/responses/AuditUnavailable"
+components:
+  responses:
+    AuditUnavailable:
+      description: Mandatory audit write was not confirmed. No authorization result or partial batch is returned.
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/ErrorEnvelope"
+  schemas:
+    PolicyRollback:
+      type: object
+      additionalProperties: false
+      required: [revision, target_revision]
+      properties:
+        tenant_id: {type: string}
+        revision: {type: integer, format: int64, minimum: 1}
+        target_revision: {type: integer, format: int64, minimum: 1}
+    PolicyVersion:
+      type: object
+      required: [tenant_id, revision, operation, created_at]
+      properties:
+        tenant_id: {type: string}
+        revision: {type: integer, format: int64}
+        operation: {type: string, enum: [baseline, publish, rollback]}
+        source_revision: {type: integer, format: int64}
+        actor: {type: string}
+        request_id: {type: string}
+        created_at: {type: string, format: date-time}
+    PolicyVersionsEnvelope:
+      type: object
+      required: [code, msg, data]
+      properties:
+        code: {type: integer}
+        msg: {type: string}
+        data:
+          type: object
+          required: [versions]
+          properties:
+            versions:
+              type: array
+              items:
+                $ref: "#/components/schemas/PolicyVersion"
+    PolicyVersionEnvelope:
+      type: object
+      required: [code, msg, data]
+      properties:
+        code: {type: integer}
+        msg: {type: string}
+        data:
+          type: object
+          required: [version, policy_set]
+          properties:
+            version:
+              $ref: "#/components/schemas/PolicyVersion"
+            policy_set:
+              $ref: "#/components/schemas/PolicySet"
+    GenericObject:
+      type: object
+      additionalProperties: true
+    GenericEnvelope:
+      type: object
+      required: [code, msg, data]
+      properties:
+        code:
+          type: integer
+        msg:
+          type: string
+        data:
+          type: object
+          additionalProperties: true
+    HealthStatus:
+      type: object
+      required: [status]
+      properties:
+        status:
+          type: string
+    HealthEnvelope:
+      type: object
+      required: [code, msg, data]
+      properties:
+        code:
+          type: integer
+        msg:
+          type: string
+        data:
+          $ref: "#/components/schemas/HealthStatus"
+    ErrorEnvelope:
+      type: object
+      required: [code, msg, data]
+      properties:
+        code:
+          type: integer
+        msg:
+          type: string
+        data:
+          type: object
+          additionalProperties: true
+    AttributeField:
+      type: object
+      additionalProperties: false
+      required: [type]
+      properties:
+        type: {type: string, enum: [string, int, number, bool]}
+        source: {type: string, enum: [managed, request]}
+        required: {type: boolean}
+        overridable: {type: boolean}
+        enum: {type: array, items: {type: string}}
+    FieldSchema:
+      type: object
+      additionalProperties:
+        $ref: "#/components/schemas/AttributeField"
+    ResourceType:
+      type: object
+      additionalProperties: false
+      required: [kind, actions]
+      properties:
+        kind: {type: string}
+        actions: {type: array, minItems: 1, items: {type: string}}
+        subject_schema:
+          $ref: "#/components/schemas/FieldSchema"
+        resource_schema:
+          $ref: "#/components/schemas/FieldSchema"
+        env_schema:
+          $ref: "#/components/schemas/FieldSchema"
+    Selector:
+      type: object
+      additionalProperties: false
+      required: [kind, id]
+      properties:
+        kind: {type: string}
+        id: {type: string}
+    Policy:
+      type: object
+      additionalProperties: false
+      required: [id, effect, subjects, resources, actions, enabled]
+      properties:
+        id: {type: string}
+        name: {type: string}
+        description: {type: string}
+        effect: {type: string, enum: [allow, deny]}
+        subjects:
+          type: array
+          minItems: 1
+          items:
+            $ref: "#/components/schemas/Selector"
+        resources:
+          type: array
+          minItems: 1
+          items:
+            $ref: "#/components/schemas/Selector"
+        actions: {type: array, minItems: 1, items: {type: string}}
+        condition: {type: string}
+        priority: {type: integer, format: int32}
+        enabled: {type: boolean}
+        valid_from: {type: string, format: date-time}
+        expires_at: {type: string, format: date-time}
+    PolicySet:
+      type: object
+      additionalProperties: false
+      required: [resources, policies]
+      properties:
+        resources:
+          type: array
+          items:
+            $ref: "#/components/schemas/ResourceType"
+        policies:
+          type: array
+          items:
+            $ref: "#/components/schemas/Policy"
+    PolicyReview:
+      type: object
+      additionalProperties: false
+      required: [revision, policy_set, scenarios]
+      properties:
+        tenant_id: {type: string}
+        revision: {type: integer, format: int64, minimum: 1}
+        policy_set:
+          $ref: "#/components/schemas/PolicySet"
+        scenarios:
+          $ref: "#/components/schemas/ScenarioSuite"
+    ScenarioSuite:
+      type: object
+      additionalProperties: false
+      required: [cases]
+      properties:
+        bindings:
+          type: array
+          maxItems: 500
+          items:
+            type: object
+            additionalProperties: false
+            required: [subject, role]
+            properties:
+              subject:
+                $ref: "#/components/schemas/Selector"
+              role: {type: string}
+        cases:
+          type: array
+          minItems: 1
+          maxItems: 100
+          items:
+            $ref: "#/components/schemas/PolicyScenario"
+    PolicyScenario:
+      type: object
+      additionalProperties: false
+      required: [name, subject, resource, action, allow]
+      properties:
+        name: {type: string}
+        subject:
+          $ref: "#/components/schemas/Selector"
+        resource:
+          $ref: "#/components/schemas/Selector"
+        action: {type: string}
+        allow: {type: boolean}
+        matched_policy_id: {type: string}
+        subject_attrs:
+          $ref: "#/components/schemas/GenericObject"
+        resource_attrs:
+          $ref: "#/components/schemas/GenericObject"
+        context_attrs:
+          $ref: "#/components/schemas/GenericObject"
+        managed_subject:
+          $ref: "#/components/schemas/GenericObject"
+        managed_resource:
+          $ref: "#/components/schemas/GenericObject"
+    ScenarioOutcome:
+      type: object
+      required: [effect]
+      properties:
+        effect: {type: string, enum: [allow, deny, error]}
+        matched_policy_id: {type: string}
+    ScenarioResult:
+      type: object
+      required: [name, before, after, changed, passed]
+      properties:
+        name: {type: string}
+        changed: {type: boolean}
+        passed: {type: boolean}
+        before:
+          $ref: "#/components/schemas/ScenarioOutcome"
+        after:
+          $ref: "#/components/schemas/ScenarioOutcome"
+    PolicyReviewEnvelope:
+      type: object
+      required: [code, msg, data]
+      properties:
+        code: {type: integer}
+        msg: {type: string}
+        data:
+          type: object
+          required: [tenant_id, revision, evaluated_at, scenario_count, changed, failed, results]
+          properties:
+            tenant_id: {type: string}
+            revision: {type: integer, format: int64}
+            evaluated_at: {type: string, format: date-time}
+            scenario_count: {type: integer}
+            changed: {type: integer}
+            failed: {type: integer}
+            results:
+              type: array
+              items:
+                $ref: "#/components/schemas/ScenarioResult"
+    PolicySetUpdate:
+      type: object
+      additionalProperties: false
+      required: [revision, policy_set]
+      properties:
+        tenant_id: {type: string}
+        revision: {type: integer, format: int64, minimum: 1}
+        policy_set:
+          $ref: "#/components/schemas/PolicySet"
+    PolicySetEnvelope:
+      type: object
+      required: [code, msg, data]
+      properties:
+        code: {type: integer}
+        msg: {type: string}
+        data:
+          $ref: "#/components/schemas/PolicySetUpdate"
+    RevisionEnvelope:
+      type: object
+      required: [code, msg, data]
+      properties:
+        code: {type: integer}
+        msg: {type: string}
+        data:
+          type: object
+          required: [revision]
+          properties:
+            revision: {type: integer, format: int64}
+    CheckRequest:
+      type: object
+      required: [subject, resource, action]
+      description: Supply both kinds to check instance IDs against the tenant policy set.
+      properties:
+        subject_kind:
+          type: string
+        resource_kind:
+          type: string
+        tenant_id:
+          type: string
+        subject:
+          type: string
+        resource:
+          type: string
+        action:
+          type: string
+        subject_attrs:
+          type: object
+          additionalProperties: true
+        resource_attrs:
+          type: object
+          additionalProperties: true
+        context_attrs:
+          type: object
+          additionalProperties: true
+        explain:
+          type: boolean
+    AuditLog:
+      type: object
+      required: [id, tenant_id, request_id, created_at, subject_id, resource, action, allowed, effect, reason, latency_us]
+      properties:
+        id: {type: integer, format: int64}
+        tenant_id: {type: string}
+        request_id: {type: string}
+        revision: {type: integer, format: int64}
+        resource: {type: string}
+        action: {type: string}
+        effect: {type: string}
+        created_at: {type: string, format: date-time}
+        request_mode: {type: string, enum: [typed, legacy], description: Missing when the original mode is unknown}
+        subject_kind: {type: string}
+        subject_raw_id: {type: string}
+        resource_kind: {type: string}
+        resource_raw_id: {type: string}
+        subject_id: {type: string}
+        allowed: {type: boolean}
+        reason: {type: string}
+        matched_policy_id: {type: string}
+        latency_us: {type: integer}
+        sources:
+          type: array
+          items:
+            $ref: "#/components/schemas/DecisionSource"
+    AuditLogsEnvelope:
+      x-go-type: GenericEnvelope
+      type: object
+      required: [code, msg, data]
+      properties:
+        code: {type: integer}
+        msg: {type: string}
+        data:
+          type: object
+          required: [logs]
+          properties:
+            logs:
+              type: array
+              items:
+                $ref: "#/components/schemas/AuditLog"
+    OperationLog:
+      type: object
+      required: [id, tenant_id, request_id, created_at, actor, operation, target, result]
+      properties:
+        id: {type: integer, format: int64}
+        tenant_id: {type: string}
+        request_id: {type: string}
+        revision: {type: integer, format: int64}
+        resource: {type: string}
+        action: {type: string}
+        effect: {type: string}
+        created_at: {type: string, format: date-time}
+        actor: {type: string}
+        operation: {type: string}
+        target: {type: string}
+        role_code: {type: string}
+        result: {type: string, enum: [success, failure, conflict]}
+        source_revision: {type: integer, format: int64}
+    OperationLogsEnvelope:
+      type: object
+      required: [code, msg, data]
+      properties:
+        code: {type: integer}
+        msg: {type: string}
+        data:
+          type: object
+          required: [logs]
+          properties:
+            logs:
+              type: array
+              items:
+                $ref: "#/components/schemas/OperationLog"
+    DecisionSource:
+      type: object
+      description: Evidence collected only when explain is enabled
+      required: [layer, outcome]
+      properties:
+        layer: {type: string}
+        outcome: {type: string}
+        kind: {type: string}
+        effect: {type: string}
+        policy_id: {type: string}
+        principal: {type: string}
+        role_path: {type: array, items: {type: string}}
+        resource: {type: string}
+        action: {type: string}
+    CheckDecision:
+      type: object
+      required: [allowed, effect, reason, evaluated_rules]
+      properties:
+        typed: {type: boolean, description: Confirms typed authorization was applied}
+        allowed:
+          type: boolean
+        effect:
+          type: string
+          enum: [allow, deny]
+        reason:
+          type: string
+        matched_policy_id:
+          type: string
+        revision: {type: integer, format: int64, description: Tenant snapshot revision when known}
+        evaluated_rules:
+          type: integer
+        trace:
+          type: array
+          items:
+            type: string
+        sources:
+          type: array
+          items:
+            $ref: "#/components/schemas/DecisionSource"
+    CheckEnvelope:
+      type: object
+      required: [code, msg, data]
+      properties:
+        code:
+          type: integer
+        msg:
+          type: string
+        data:
+          $ref: "#/components/schemas/CheckDecision"
+    BatchCheckRequest:
+      type: object
+      required: [items]
+      properties:
+        items:
+          type: array
+          items:
+            $ref: "#/components/schemas/CheckRequest"
+    BatchCheckData:
+      type: object
+      required: [results]
+      properties:
+        results:
+          type: array
+          items:
+            $ref: "#/components/schemas/CheckDecision"
+    BatchCheckEnvelope:
+      type: object
+      required: [code, msg, data]
+      properties:
+        code:
+          type: integer
+        msg:
+          type: string
+        data:
+          $ref: "#/components/schemas/BatchCheckData"
+    SimulateRequest:
+      type: object
+      required: [expression, input]
+      properties:
+        expression:
+          type: string
+        input:
+          $ref: "#/components/schemas/CheckRequest"
+    SimulateResult:
+      type: object
+      required: [matched]
+      properties:
+        typed: {type: boolean}
+        matched:
+          type: boolean
+        error:
+          type: string
+    SimulateEnvelope:
+      type: object
+      required: [code, msg, data]
+      properties:
+        code:
+          type: integer
+        msg:
+          type: string
+        data:
+          $ref: "#/components/schemas/SimulateResult"

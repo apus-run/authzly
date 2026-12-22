@@ -1,0 +1,57 @@
+--- authz ---
+goos: darwin
+goarch: arm64
+pkg: github.com/eko/authz/backend/internal
+cpu: Apple M4 Pro
+BenchmarkGrants/10000         	  216710	      1545 ns/op	    2124 B/op	      25 allocs/op
+BenchmarkGrants/10000         	  169688	      1775 ns/op	    2124 B/op	      25 allocs/op
+BenchmarkGrants/10000         	  171805	      1888 ns/op	    2123 B/op	      24 allocs/op
+BenchmarkGrants/10000         	  168060	      1664 ns/op	    2124 B/op	      25 allocs/op
+BenchmarkGrants/10000         	  197791	      1578 ns/op	    2123 B/op	      24 allocs/op
+BenchmarkGrants/10000         	  193849	      1494 ns/op	    2123 B/op	      24 allocs/op
+BenchmarkGrants/100000        	  213019	      1630 ns/op	    2123 B/op	      24 allocs/op
+BenchmarkGrants/100000        	  212923	      1576 ns/op	    2123 B/op	      24 allocs/op
+BenchmarkGrants/100000        	  165409	      1705 ns/op	    2123 B/op	      24 allocs/op
+BenchmarkGrants/100000        	  286891	      1652 ns/op	    2123 B/op	      24 allocs/op
+BenchmarkGrants/100000        	  180510	      1692 ns/op	    2124 B/op	      25 allocs/op
+BenchmarkGrants/100000        	  213036	      1628 ns/op	    2124 B/op	      25 allocs/op
+PASS
+ok  	github.com/eko/authz/backend/internal	5.082s
+--- permission ---
+goos: darwin
+goarch: arm64
+pkg: gitee.com/flycash/permission-platform/internal
+cpu: Apple M4 Pro
+BenchmarkGrants/10000         	    5035	     63777 ns/op	       0 B/op	       0 allocs/op
+BenchmarkGrants/10000         	    4317	     75855 ns/op	       0 B/op	       0 allocs/op
+BenchmarkGrants/10000         	    5174	     74688 ns/op	       0 B/op	       0 allocs/op
+BenchmarkGrants/10000         	    4026	     74116 ns/op	       0 B/op	       0 allocs/op
+BenchmarkGrants/10000         	    3982	     73235 ns/op	       0 B/op	       0 allocs/op
+BenchmarkGrants/10000         	    4294	     69874 ns/op	       0 B/op	       0 allocs/op
+BenchmarkGrants/100000        	     346	    886322 ns/op	       0 B/op	       0 allocs/op
+BenchmarkGrants/100000        	     304	    866337 ns/op	       0 B/op	       0 allocs/op
+BenchmarkGrants/100000        	     350	    803877 ns/op	       0 B/op	       0 allocs/op
+BenchmarkGrants/100000        	     350	    791069 ns/op	       0 B/op	       0 allocs/op
+BenchmarkGrants/100000        	     333	    803637 ns/op	       0 B/op	       0 allocs/op
+BenchmarkGrants/100000        	     360	    836130 ns/op	       0 B/op	       0 allocs/op
+PASS
+ok  	gitee.com/flycash/permission-platform/internal	4.322s
+--- authzly ---
+goos: darwin
+goarch: arm64
+pkg: github.com/apus-run/authzly/internal
+cpu: Apple M4 Pro
+BenchmarkGrants/10000         	  561228	       485.3 ns/op	      16 B/op	       1 allocs/op
+BenchmarkGrants/10000         	  910458	       397.9 ns/op	      16 B/op	       1 allocs/op
+BenchmarkGrants/10000         	  954045	       369.6 ns/op	      16 B/op	       1 allocs/op
+BenchmarkGrants/10000         	  829912	       440.2 ns/op	      16 B/op	       1 allocs/op
+BenchmarkGrants/10000         	  896581	       400.6 ns/op	      16 B/op	       1 allocs/op
+BenchmarkGrants/10000         	 1000000	       379.7 ns/op	      16 B/op	       1 allocs/op
+BenchmarkGrants/100000        	  601986	       417.5 ns/op	      16 B/op	       1 allocs/op
+BenchmarkGrants/100000        	  847910	       363.2 ns/op	      16 B/op	       1 allocs/op
+BenchmarkGrants/100000        	  790760	       368.2 ns/op	      16 B/op	       1 allocs/op
+BenchmarkGrants/100000        	  856000	       385.5 ns/op	      16 B/op	       1 allocs/op
+BenchmarkGrants/100000        	  741913	       393.0 ns/op	      16 B/op	       1 allocs/op
+BenchmarkGrants/100000        	 1000000	       350.7 ns/op	      16 B/op	       1 allocs/op
+PASS
+ok  	github.com/apus-run/authzly/internal	5.727s

@@ -1,0 +1,116 @@
+package web
+
+templ consoleDocument() {
+	<!DOCTYPE html>
+	<html lang="zh-CN">
+		<head>
+			<meta charset="utf-8"/>
+			<meta name="viewport" content="width=device-width, initial-scale=1"/>
+			<meta name="htmx-config" content={ htmxConfig }/>
+			<title>Authzly · 授权控制台</title>
+			<link rel="stylesheet" href="./basecoat-1.4.9.min.css"/>
+			<link rel="stylesheet" href="./styles.css"/>
+			<script src="./htmx-2.0.11.min.js" defer></script>
+			<script type="module" src="./app.js"></script>
+		</head>
+		<body hx-history="false">
+			<header class="topbar">
+				@brand()
+				<span class="topbar-separator" aria-hidden="true"></span>
+				<span class="topbar-title">授权控制台</span>
+				<div id="session"></div>
+			</header>
+			@connection()
+			<div id="workspace" hidden>
+				@navigation()
+				<main id="page-shell">
+					@pageFrame(consolePages[0])
+				</main>
+			</div>
+			@operationDialog()
+		</body>
+	</html>
+}
+
+templ brand() {
+	<strong class="brand">
+		<svg width="30" height="32" viewBox="0 0 32 32" aria-hidden="true">
+			<path fill="currentColor" d="M16 0 30 7v10Q28 26 16 32 4 26 2 17V7z"></path>
+			<path fill="white" d="m8 20 8-14 8 14h-5l-3-6-3 6z"></path>
+		</svg>
+		Authzly
+	</strong>
+}
+
+templ connection() {
+	<main id="connect">
+		<div class="card login-card">
+			<header>
+				<h1>连接租户</h1>
+				<p>管理角色与授权，维护策略，核验实际访问结果。</p>
+			</header>
+			<section>
+				<form id="login" method="post" autocomplete="off">
+					<label class="label">租户 ID<input class="input" name="tenant" required placeholder="例如 default" autocapitalize="off" spellcheck="false"/></label>
+					<label class="label">应用密钥<input class="input" id="credential" type="password" placeholder="未开启 M2M 时留空" autocomplete="off"/></label>
+					<small>密钥仅用于当前页面的同源请求，刷新后需重新输入。</small>
+					<button class="btn primary" type="submit">进入控制台</button>
+					<output id="loginError" role="alert"></output>
+				</form>
+			</section>
+		</div>
+		<noscript>请启用 JavaScript。</noscript>
+	</main>
+}
+
+templ navigation() {
+	<nav aria-label="控制台">
+		for i, page := range consolePages {
+			if i == 0 || consolePages[i-1].Group != page.Group {
+				<div class="nav-group">{ page.Group }</div>
+			}
+			<button class="btn" data-variant="ghost" type="button" data-page={ page.ID } data-title={ page.Title } data-group={ page.Group } aria-current="false">
+				<svg viewBox="0 0 24 24" aria-hidden="true"><path d={ page.Icon }></path></svg>
+				<span>{ page.Title }</span>
+			</button>
+		}
+	</nav>
+	<label id="compactNav" class="label">
+		前往
+		<select class="select" aria-label="切换页面">
+			for _, page := range consolePages {
+				<option value={ page.ID }>{ page.Title }</option>
+			}
+		</select>
+	</label>
+}
+
+templ pageFrame(page consolePage) {
+	<div class="page-heading" data-page-frame={ page.ID }>
+		<div class="page-identity">
+			<p id="page-group" class="page-group">{ page.Group }</p>
+			<h1 id="title" tabindex="-1">{ page.Title }</h1>
+		</div>
+		<div class="row page-actions">
+			<small id="version"></small>
+			<button class="btn" data-variant="outline" id="refresh" type="button">刷新</button>
+		</div>
+	</div>
+	<output id="status" aria-live="polite"></output>
+	<div id="view" hx-disable>
+		<div class="card page-loading" role="status">
+			<div class="skeleton"></div>
+			<p>正在读取页面…</p>
+		</div>
+	</div>
+}
+
+templ operationDialog() {
+	<dialog class="dialog console-dialog" aria-label="操作详情">
+		<div id="dialog-surface">
+			<form method="dialog"><button class="btn" data-variant="ghost" aria-label="关闭">关闭</button></form>
+			<section id="detail"></section>
+			<output id="dialogError" class="error" role="alert"></output>
+		</div>
+	</dialog>
+}

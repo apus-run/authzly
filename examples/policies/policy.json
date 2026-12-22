@@ -1,0 +1,20 @@
+{
+  "tenant_id": "default",
+  "revision": 1,
+  "policy_set": {
+    "resources": [{
+      "kind": "doc",
+      "actions": ["read"],
+      "resource_schema": {"owner": {"type": "string", "required": true, "source": "managed"}}
+    }],
+    "policies": [{
+      "id": "read-own",
+      "enabled": true,
+      "effect": "allow",
+      "subjects": [{"kind": "role", "id": "reader"}],
+      "resources": [{"kind": "doc", "id": "*"}],
+      "actions": ["read"],
+      "condition": "subject.id == resource.owner"
+    }]
+  }
+}

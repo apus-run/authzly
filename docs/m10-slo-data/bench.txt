@@ -1,0 +1,46 @@
+goos: darwin
+goarch: arm64
+pkg: github.com/apus-run/authzly/internal/repo/dao
+cpu: Apple M4 Pro
+BenchmarkPostgresDecisionAttributes/separate         	    5797	     54683 ns/op	   13846 B/op	     218 allocs/op
+BenchmarkPostgresDecisionAttributes/separate         	    5277	     54232 ns/op	   13844 B/op	     218 allocs/op
+BenchmarkPostgresDecisionAttributes/separate         	    6175	     55126 ns/op	   13844 B/op	     218 allocs/op
+BenchmarkPostgresDecisionAttributes/separate         	    5192	     49316 ns/op	   13844 B/op	     218 allocs/op
+BenchmarkPostgresDecisionAttributes/separate         	    6040	     57091 ns/op	   13844 B/op	     218 allocs/op
+BenchmarkPostgresDecisionAttributes/separate         	    5266	     48591 ns/op	   13844 B/op	     218 allocs/op
+BenchmarkPostgresDecisionAttributes/separate         	    6272	     47330 ns/op	   13844 B/op	     218 allocs/op
+BenchmarkPostgresDecisionAttributes/separate         	    5968	     44881 ns/op	   13844 B/op	     218 allocs/op
+BenchmarkPostgresDecisionAttributes/separate         	    7152	     46177 ns/op	   13844 B/op	     218 allocs/op
+BenchmarkPostgresDecisionAttributes/separate         	    6895	     45034 ns/op	   13844 B/op	     218 allocs/op
+BenchmarkPostgresDecisionAttributes/combined         	    9175	     29921 ns/op	   15861 B/op	     186 allocs/op
+BenchmarkPostgresDecisionAttributes/combined         	   10000	     30509 ns/op	   15861 B/op	     186 allocs/op
+BenchmarkPostgresDecisionAttributes/combined         	   10000	     29615 ns/op	   15861 B/op	     186 allocs/op
+BenchmarkPostgresDecisionAttributes/combined         	   10000	     30297 ns/op	   15861 B/op	     186 allocs/op
+BenchmarkPostgresDecisionAttributes/combined         	   10000	     31116 ns/op	   15861 B/op	     186 allocs/op
+BenchmarkPostgresDecisionAttributes/combined         	   10000	     31416 ns/op	   15861 B/op	     186 allocs/op
+BenchmarkPostgresDecisionAttributes/combined         	    9651	     30694 ns/op	   15861 B/op	     186 allocs/op
+BenchmarkPostgresDecisionAttributes/combined         	   10000	     30275 ns/op	   15861 B/op	     186 allocs/op
+BenchmarkPostgresDecisionAttributes/combined         	   10000	     30686 ns/op	   15861 B/op	     186 allocs/op
+BenchmarkPostgresDecisionAttributes/combined         	   10000	     38328 ns/op	   15861 B/op	     186 allocs/op
+BenchmarkPostgresDecisionAttributesMissing/separate  	    4896	     75436 ns/op	   12578 B/op	     178 allocs/op
+BenchmarkPostgresDecisionAttributesMissing/separate  	    5314	     54361 ns/op	   12576 B/op	     177 allocs/op
+BenchmarkPostgresDecisionAttributesMissing/separate  	    6216	     50685 ns/op	   12576 B/op	     177 allocs/op
+BenchmarkPostgresDecisionAttributesMissing/separate  	    6865	     49844 ns/op	   12576 B/op	     177 allocs/op
+BenchmarkPostgresDecisionAttributesMissing/separate  	    6571	     48632 ns/op	   12576 B/op	     177 allocs/op
+BenchmarkPostgresDecisionAttributesMissing/separate  	    5703	     49708 ns/op	   12576 B/op	     177 allocs/op
+BenchmarkPostgresDecisionAttributesMissing/separate  	    7724	     49184 ns/op	   12576 B/op	     177 allocs/op
+BenchmarkPostgresDecisionAttributesMissing/separate  	    6793	     47859 ns/op	   12576 B/op	     177 allocs/op
+BenchmarkPostgresDecisionAttributesMissing/separate  	    7977	     49174 ns/op	   12576 B/op	     177 allocs/op
+BenchmarkPostgresDecisionAttributesMissing/separate  	    5904	     51219 ns/op	   12576 B/op	     177 allocs/op
+BenchmarkPostgresDecisionAttributesMissing/combined  	    8666	     31904 ns/op	   12432 B/op	     136 allocs/op
+BenchmarkPostgresDecisionAttributesMissing/combined  	    9202	     31832 ns/op	   12431 B/op	     135 allocs/op
+BenchmarkPostgresDecisionAttributesMissing/combined  	    9349	     29619 ns/op	   12431 B/op	     135 allocs/op
+BenchmarkPostgresDecisionAttributesMissing/combined  	   10000	     31035 ns/op	   12432 B/op	     136 allocs/op
+BenchmarkPostgresDecisionAttributesMissing/combined  	   10000	     29738 ns/op	   12432 B/op	     136 allocs/op
+BenchmarkPostgresDecisionAttributesMissing/combined  	    8905	     29412 ns/op	   12431 B/op	     135 allocs/op
+BenchmarkPostgresDecisionAttributesMissing/combined  	   10000	     28447 ns/op	   12431 B/op	     135 allocs/op
+BenchmarkPostgresDecisionAttributesMissing/combined  	   10000	     29155 ns/op	   12432 B/op	     136 allocs/op
+BenchmarkPostgresDecisionAttributesMissing/combined  	   10000	     29182 ns/op	   12431 B/op	     135 allocs/op
+BenchmarkPostgresDecisionAttributesMissing/combined  	   10000	     29614 ns/op	   12431 B/op	     135 allocs/op
+PASS
+ok  	github.com/apus-run/authzly/internal/repo/dao	12.900s

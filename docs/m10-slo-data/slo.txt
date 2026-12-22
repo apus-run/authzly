@@ -1,0 +1,232 @@
+=== RUN   TestProductionSLO
+=== RUN   TestProductionSLO/steady
+    scale_test.go:246: duration=2m0s interval=250ms min_rps=48 max_p99=500ms
+    scale_test.go:247: PostgreSQL 18.4 device=/dev/disk3s5 fsync=on full_page_writes=on synchronous_commit=on
+    scale_test.go:247: scale0 rules=100000 publish=408.05775ms pid=25216 first_check=236.256916ms
+    scale_test.go:247: scale0 rules=100000 publish=408.05775ms pid=25219 first_check=234.506167ms
+    scale_test.go:247: scale0 rules=100000 publish=408.05775ms pid=25221 first_check=237.499916ms
+    scale_test.go:247: scale1 rules=10000 publish=42.973417ms pid=25216 first_check=22.522541ms
+    scale_test.go:247: scale1 rules=10000 publish=42.973417ms pid=25219 first_check=22.422834ms
+    scale_test.go:247: scale1 rules=10000 publish=42.973417ms pid=25221 first_check=23.125292ms
+    scale_test.go:247: r2 observed after commit response in 15.60175ms
+    scale_test.go:247: r3 observed after commit response in 8.593083ms
+    scale_test.go:247: r4 observed after commit response in 5.01975ms
+    scale_test.go:247: r5 observed after commit response in 5.203375ms
+    scale_test.go:247: r6 observed after commit response in 6.937459ms
+    scale_test.go:247: r7 observed after commit response in 9.076375ms
+    scale_test.go:247: r8 observed after commit response in 5.054709ms
+    scale_test.go:247: r9 observed after commit response in 5.990458ms
+    scale_test.go:247: window=0 max=14.258958ms at_least_200ms=0 max_tick_lag=0s
+    scale_test.go:247: elapsed=268.431625ms requests=4800 decisions=7859 rps=17881.6 p95=1.535417ms p99=5.69125ms errors=0 writes=8 write_latencies=[3.136584ms 3.427875ms 3.546375ms 3.787167ms 4.747041ms 5.968208ms 5.995584ms 6.1265ms]
+    scale_test.go:247: pg_clients=21 pid/rss_KiB/cpu_time
+        25216 282656   0:00.90
+        25219 234656   0:00.56
+        25221 244592   0:00.75
+    scale_test.go:247: window=0 pid=25216 db_wait_total=0 slow_totals credential=0 attributes=0 evaluation=1 audit=0
+    scale_test.go:247: window=0 pid=25219 db_wait_total=0 slow_totals credential=0 attributes=0 evaluation=1 audit=0
+    scale_test.go:247: window=0 pid=25221 db_wait_total=0 slow_totals credential=0 attributes=0 evaluation=1 audit=0
+    scale_test.go:247: scale_sample {"Window":0,"Readers":3,"Requests":4800,"Decisions":7859,"Probes":8,"Elapsed":268431625,"WallInterval":0,"P95":1535417,"P99":5691250,"Drain":66635875,"RSSKiB":[282656,234656,244592],"Clients":21,"AuditRows":7891,"AuditBytes":1835008,"WALBytes":30569752}
+    scale_test.go:247: r10 observed after commit response in 4.309ms
+    scale_test.go:247: r11 observed after commit response in 1.646584ms
+    scale_test.go:247: r12 observed after commit response in 1.643333ms
+    scale_test.go:247: r13 observed after commit response in 1.32125ms
+    scale_test.go:247: r14 observed after commit response in 1.394334ms
+    scale_test.go:247: r15 observed after commit response in 1.320917ms
+    scale_test.go:247: r16 observed after commit response in 952.417µs
+    scale_test.go:247: r17 observed after commit response in 829.292µs
+    scale_test.go:247: window=1 max=10.417542ms at_least_200ms=0 max_tick_lag=4.087126ms
+    scale_test.go:247: elapsed=30.001115583s requests=1904 decisions=3115 rps=63.5 p95=6.486959ms p99=8.147584ms errors=0 writes=8 write_latencies=[724.208µs 849.542µs 913µs 940.291µs 1.096458ms 1.186791ms 1.438ms 1.805333ms]
+    scale_test.go:247: pg_clients=21 pid/rss_KiB/cpu_time
+        25216 283072   0:01.30
+        25219 248304   0:00.94
+        25221 244848   0:01.21
+    scale_test.go:247: window=1 pid=25216 db_wait_total=0 slow_totals credential=0 attributes=0 evaluation=1 audit=0
+    scale_test.go:247: window=1 pid=25219 db_wait_total=0 slow_totals credential=0 attributes=0 evaluation=1 audit=0
+    scale_test.go:247: window=1 pid=25221 db_wait_total=0 slow_totals credential=0 attributes=0 evaluation=1 audit=0
+    scale_test.go:247: scale_sample {"Window":1,"Readers":3,"Requests":1904,"Decisions":3115,"Probes":8,"Elapsed":30001115583,"WallInterval":30079576000,"P95":6486959,"P99":8147584,"Drain":4872334,"RSSKiB":[283072,248304,244848],"Clients":21,"AuditRows":11014,"AuditBytes":2531328,"WALBytes":31670608}
+    scale_test.go:247: r18 observed after commit response in 2.352125ms
+    scale_test.go:247: r19 observed after commit response in 1.921125ms
+    scale_test.go:247: r20 observed after commit response in 1.718959ms
+    scale_test.go:247: r21 observed after commit response in 1.555792ms
+    scale_test.go:247: r22 observed after commit response in 1.111125ms
+    scale_test.go:247: r23 observed after commit response in 1.092292ms
+    scale_test.go:247: r24 observed after commit response in 1.312542ms
+    scale_test.go:247: r25 observed after commit response in 1.132833ms
+    scale_test.go:247: window=2 max=19.515583ms at_least_200ms=0 max_tick_lag=13.122166ms
+    scale_test.go:247: elapsed=30.001087083s requests=1904 decisions=3115 rps=63.5 p95=6.727875ms p99=10.539125ms errors=0 writes=8 write_latencies=[1.066584ms 1.07925ms 1.088458ms 1.229625ms 1.4695ms 1.595125ms 1.865041ms 3.727125ms]
+    scale_test.go:247: pg_clients=21 pid/rss_KiB/cpu_time
+        25216 283264   0:01.65
+        25219 248512   0:01.26
+        25221 244880   0:01.57
+    scale_test.go:247: window=2 pid=25216 db_wait_total=0 slow_totals credential=0 attributes=0 evaluation=1 audit=0
+    scale_test.go:247: window=2 pid=25219 db_wait_total=0 slow_totals credential=0 attributes=0 evaluation=1 audit=0
+    scale_test.go:247: window=2 pid=25221 db_wait_total=0 slow_totals credential=0 attributes=0 evaluation=1 audit=0
+    scale_test.go:247: scale_sample {"Window":2,"Readers":3,"Requests":1904,"Decisions":3115,"Probes":8,"Elapsed":30001087083,"WallInterval":30021033000,"P95":6727875,"P99":10539125,"Drain":1091750,"RSSKiB":[283264,248512,244880],"Clients":21,"AuditRows":14137,"AuditBytes":3186688,"WALBytes":33055512}
+    scale_test.go:247: r26 observed after commit response in 2.603417ms
+    scale_test.go:247: r27 observed after commit response in 2.564ms
+    scale_test.go:247: r28 observed after commit response in 1.887917ms
+    scale_test.go:247: r29 observed after commit response in 2.125375ms
+    scale_test.go:247: r30 observed after commit response in 1.979792ms
+    scale_test.go:247: r31 observed after commit response in 1.837958ms
+    scale_test.go:247: r32 observed after commit response in 1.779375ms
+    scale_test.go:247: r33 observed after commit response in 1.634625ms
+    scale_test.go:247: window=3 max=8.227583ms at_least_200ms=0 max_tick_lag=4.25225ms
+    scale_test.go:247: elapsed=30.000330583s requests=1904 decisions=3115 rps=63.5 p95=4.431541ms p99=6.501375ms errors=0 writes=8 write_latencies=[1.180625ms 1.226542ms 1.258ms 1.3145ms 1.540417ms 1.568125ms 1.779667ms 2.66775ms]
+    scale_test.go:247: pg_clients=21 pid/rss_KiB/cpu_time
+        25216 283456   0:01.97
+        25219 248576   0:01.57
+        25221 245040   0:01.91
+    scale_test.go:247: window=3 pid=25216 db_wait_total=0 slow_totals credential=0 attributes=0 evaluation=1 audit=0
+    scale_test.go:247: window=3 pid=25219 db_wait_total=0 slow_totals credential=0 attributes=0 evaluation=1 audit=0
+    scale_test.go:247: window=3 pid=25221 db_wait_total=0 slow_totals credential=0 attributes=0 evaluation=1 audit=0
+    scale_test.go:247: scale_sample {"Window":3,"Readers":3,"Requests":1904,"Decisions":3115,"Probes":8,"Elapsed":30000330583,"WallInterval":30013696000,"P95":4431541,"P99":6501375,"Drain":1128959,"RSSKiB":[283456,248576,245040],"Clients":21,"AuditRows":17260,"AuditBytes":3997696,"WALBytes":34173408}
+    scale_test.go:247: r34 observed after commit response in 2.215708ms
+    scale_test.go:247: r35 observed after commit response in 1.537292ms
+    scale_test.go:247: r36 observed after commit response in 2.126208ms
+    scale_test.go:247: r37 observed after commit response in 1.625875ms
+    scale_test.go:247: r38 observed after commit response in 1.773459ms
+    scale_test.go:247: r39 observed after commit response in 1.28725ms
+    scale_test.go:247: r40 observed after commit response in 1.246625ms
+    scale_test.go:247: r41 observed after commit response in 1.544917ms
+    scale_test.go:247: window=4 max=8.243042ms at_least_200ms=0 max_tick_lag=6.123084ms
+    scale_test.go:247: elapsed=30.001121959s requests=1904 decisions=3115 rps=63.5 p95=5.255083ms p99=6.4955ms errors=0 writes=8 write_latencies=[1.045375ms 1.184291ms 1.402375ms 1.470417ms 1.474209ms 1.492334ms 1.555833ms 2.505041ms]
+    scale_test.go:247: pg_clients=21 pid/rss_KiB/cpu_time
+        25216 283504   0:02.31
+        25219 248608   0:01.88
+        25221 245040   0:02.26
+    scale_test.go:247: window=4 pid=25216 db_wait_total=0 slow_totals credential=0 attributes=0 evaluation=1 audit=0
+    scale_test.go:247: window=4 pid=25219 db_wait_total=0 slow_totals credential=0 attributes=0 evaluation=1 audit=0
+    scale_test.go:247: window=4 pid=25221 db_wait_total=0 slow_totals credential=0 attributes=0 evaluation=1 audit=0
+    scale_test.go:247: scale_sample {"Window":4,"Readers":3,"Requests":1904,"Decisions":3115,"Probes":8,"Elapsed":30001121959,"WallInterval":30015802000,"P95":5255083,"P99":6495500,"Drain":5405584,"RSSKiB":[283504,248608,245040],"Clients":21,"AuditRows":20383,"AuditBytes":4685824,"WALBytes":35590280}
+    scale_test.go:247: confirmed 15244 rows at /api/v1/admin/audit-logs?tenant_id=scale0&limit=2&offset=15243
+    scale_test.go:247: confirmed 727 rows at /api/v1/admin/audit-logs?tenant_id=scale1&limit=2&offset=726
+    scale_test.go:247: confirmed 734 rows at /api/v1/admin/audit-logs?tenant_id=scale2&limit=2&offset=733
+    scale_test.go:247: confirmed 727 rows at /api/v1/admin/audit-logs?tenant_id=scale3&limit=2&offset=726
+    scale_test.go:247: confirmed 726 rows at /api/v1/admin/audit-logs?tenant_id=scale4&limit=2&offset=725
+    scale_test.go:247: confirmed 726 rows at /api/v1/admin/audit-logs?tenant_id=scale5&limit=2&offset=725
+    scale_test.go:247: confirmed 733 rows at /api/v1/admin/audit-logs?tenant_id=scale6&limit=2&offset=732
+    scale_test.go:247: confirmed 726 rows at /api/v1/admin/audit-logs?tenant_id=scale7&limit=2&offset=725
+    scale_test.go:247: confirmed 40 rows at /api/v1/admin/audit-logs/operations?tenant_id=default&limit=2&offset=39
+    scale_test.go:247: 32-edge allow, 10000 wildcard rules, retained=110238 evictions=5
+    scale_test.go:247: 32-edge allow, 10000 wildcard rules, retained=110438 evictions=4
+    scale_test.go:247: 32-edge allow, 10000 wildcard rules, retained=110642 evictions=1
+    scale_test.go:247: confirmed 4 rows at /api/v1/admin/audit-logs?tenant_id=deep&limit=2&offset=3
+    scale_test.go:247: upgrade query confirmed 22 newly reachable roles
+=== RUN   TestProductionSLO/high
+    scale_test.go:246: duration=2m0s interval=20ms min_rps=650 max_p99=250ms
+    scale_test.go:247: PostgreSQL 18.4 device=/dev/disk3s5 fsync=on full_page_writes=on synchronous_commit=on
+    scale_test.go:247: scale0 rules=100000 publish=424.865292ms pid=27015 first_check=222.883708ms
+    scale_test.go:247: scale0 rules=100000 publish=424.865292ms pid=27017 first_check=237.17925ms
+    scale_test.go:247: scale0 rules=100000 publish=424.865292ms pid=27019 first_check=235.910125ms
+    scale_test.go:247: scale1 rules=10000 publish=41.802125ms pid=27015 first_check=22.305375ms
+    scale_test.go:247: scale1 rules=10000 publish=41.802125ms pid=27017 first_check=24.413792ms
+    scale_test.go:247: scale1 rules=10000 publish=41.802125ms pid=27019 first_check=22.871417ms
+    scale_test.go:247: r2 observed after commit response in 10.664ms
+    scale_test.go:247: r3 observed after commit response in 9.068125ms
+    scale_test.go:247: r4 observed after commit response in 10.661833ms
+    scale_test.go:247: r5 observed after commit response in 9.08625ms
+    scale_test.go:247: r6 observed after commit response in 5.026583ms
+    scale_test.go:247: r7 observed after commit response in 11.847542ms
+    scale_test.go:247: r8 observed after commit response in 4.306292ms
+    scale_test.go:247: r9 observed after commit response in 4.784917ms
+    scale_test.go:247: window=0 max=19.384042ms at_least_200ms=0 max_tick_lag=0s
+    scale_test.go:247: elapsed=339.639ms requests=4800 decisions=7859 rps=14132.7 p95=2.033292ms p99=4.882167ms errors=0 writes=8 write_latencies=[3.314625ms 4.122167ms 5.922875ms 6.933292ms 7.374125ms 7.545583ms 8.228584ms 19.674583ms]
+    scale_test.go:247: pg_clients=21 pid/rss_KiB/cpu_time
+        27015 232080   0:00.91
+        27017 234496   0:00.59
+        27019 246320   0:00.77
+    scale_test.go:247: window=0 pid=27015 db_wait_total=0 slow_totals credential=0 attributes=0 evaluation=1 audit=0
+    scale_test.go:247: window=0 pid=27017 db_wait_total=0 slow_totals credential=0 attributes=0 evaluation=1 audit=0
+    scale_test.go:247: window=0 pid=27019 db_wait_total=0 slow_totals credential=0 attributes=0 evaluation=1 audit=0
+    scale_test.go:247: scale_sample {"Window":0,"Readers":3,"Requests":4800,"Decisions":7859,"Probes":8,"Elapsed":339639000,"WallInterval":0,"P95":2033292,"P99":4882167,"Drain":97780583,"RSSKiB":[232080,234496,246320],"Clients":21,"AuditRows":7891,"AuditBytes":1843200,"WALBytes":30565928}
+    scale_test.go:247: r10 observed after commit response in 2.397042ms
+    scale_test.go:247: r11 observed after commit response in 1.47675ms
+    scale_test.go:247: r12 observed after commit response in 2.119625ms
+    scale_test.go:247: r13 observed after commit response in 1.748834ms
+    scale_test.go:247: r14 observed after commit response in 2.234584ms
+    scale_test.go:247: r15 observed after commit response in 1.455875ms
+    scale_test.go:247: r16 observed after commit response in 1.5305ms
+    scale_test.go:247: r17 observed after commit response in 1.963083ms
+    scale_test.go:247: window=1 max=51.44575ms at_least_200ms=0 max_tick_lag=53.234666ms
+    scale_test.go:247: elapsed=30.001106167s requests=23962 decisions=39208 rps=798.7 p95=5.7245ms p99=7.267334ms errors=0 writes=8 write_latencies=[938.5µs 960.458µs 1.020083ms 1.250834ms 1.3155ms 1.495834ms 1.920333ms 4.652208ms]
+    scale_test.go:247: pg_clients=21 pid/rss_KiB/cpu_time
+        27015 232848   0:03.68
+        27017 246464   0:02.91
+        27019 247040   0:04.30
+    scale_test.go:247: window=1 pid=27015 db_wait_total=0 slow_totals credential=0 attributes=0 evaluation=1 audit=0
+    scale_test.go:247: window=1 pid=27017 db_wait_total=0 slow_totals credential=0 attributes=0 evaluation=1 audit=0
+    scale_test.go:247: window=1 pid=27019 db_wait_total=0 slow_totals credential=0 attributes=0 evaluation=1 audit=0
+    scale_test.go:247: scale_sample {"Window":1,"Readers":3,"Requests":23962,"Decisions":39208,"Probes":8,"Elapsed":30001106167,"WallInterval":30113434000,"P95":5724500,"P99":7267334,"Drain":108788208,"RSSKiB":[232848,246464,247040],"Clients":21,"AuditRows":47107,"AuditBytes":10559488,"WALBytes":44051384}
+    scale_test.go:247: r18 observed after commit response in 2.349416ms
+    scale_test.go:247: r19 observed after commit response in 2.609ms
+    scale_test.go:247: r20 observed after commit response in 6.375666ms
+    scale_test.go:247: r21 observed after commit response in 2.464709ms
+    scale_test.go:247: r22 observed after commit response in 1.731625ms
+    scale_test.go:247: r23 observed after commit response in 1.797625ms
+    scale_test.go:247: r24 observed after commit response in 1.515583ms
+    scale_test.go:247: r25 observed after commit response in 1.379041ms
+    scale_test.go:247: window=2 max=43.237583ms at_least_200ms=0 max_tick_lag=25.363458ms
+    scale_test.go:247: elapsed=30.000295458s requests=23961 decisions=39207 rps=798.7 p95=6.293041ms p99=18.54775ms errors=0 writes=8 write_latencies=[1.167666ms 1.409708ms 1.471042ms 1.477958ms 1.505125ms 1.708958ms 2.108125ms 3.106875ms]
+    scale_test.go:247: pg_clients=21 pid/rss_KiB/cpu_time
+        27015 232976   0:06.05
+        27017 246672   0:04.99
+        27019 247344   0:07.37
+    scale_test.go:247: window=2 pid=27015 db_wait_total=0 slow_totals credential=0 attributes=0 evaluation=1 audit=0
+    scale_test.go:247: window=2 pid=27017 db_wait_total=0 slow_totals credential=0 attributes=0 evaluation=1 audit=0
+    scale_test.go:247: window=2 pid=27019 db_wait_total=0 slow_totals credential=0 attributes=0 evaluation=1 audit=0
+    scale_test.go:247: scale_sample {"Window":2,"Readers":3,"Requests":23961,"Decisions":39207,"Probes":8,"Elapsed":30000295458,"WallInterval":30123100000,"P95":6293041,"P99":18547750,"Drain":79531292,"RSSKiB":[232976,246672,247344],"Clients":21,"AuditRows":86322,"AuditBytes":19259392,"WALBytes":57906816}
+    scale_test.go:247: r26 observed after commit response in 4.14575ms
+    scale_test.go:247: r27 observed after commit response in 3.22825ms
+    scale_test.go:247: r28 observed after commit response in 3.784792ms
+    scale_test.go:247: r29 observed after commit response in 5.053833ms
+    scale_test.go:247: r30 observed after commit response in 2.825291ms
+    scale_test.go:247: r31 observed after commit response in 3.744125ms
+    scale_test.go:247: r32 observed after commit response in 3.338834ms
+    scale_test.go:247: r33 observed after commit response in 3.634667ms
+    scale_test.go:247: window=3 max=99.720834ms at_least_200ms=0 max_tick_lag=95.029792ms
+    scale_test.go:247: elapsed=30.001125958s requests=23133 decisions=37847 rps=771.1 p95=22.0795ms p99=38.794125ms errors=0 writes=8 write_latencies=[2.032875ms 2.2955ms 2.416333ms 2.599125ms 3.326584ms 3.875208ms 3.896375ms 8.404667ms]
+    scale_test.go:247: pg_clients=21 pid/rss_KiB/cpu_time
+        27015 233088   0:08.61
+        27017 246672   0:07.27
+        27019 247504   0:10.65
+    scale_test.go:247: window=3 pid=27015 db_wait_total=0 slow_totals credential=0 attributes=0 evaluation=1 audit=0
+    scale_test.go:247: window=3 pid=27017 db_wait_total=0 slow_totals credential=0 attributes=0 evaluation=1 audit=0
+    scale_test.go:247: window=3 pid=27019 db_wait_total=0 slow_totals credential=0 attributes=0 evaluation=1 audit=0
+    scale_test.go:247: scale_sample {"Window":3,"Readers":3,"Requests":23133,"Decisions":37847,"Probes":8,"Elapsed":30001125958,"WallInterval":30104158000,"P95":22079500,"P99":38794125,"Drain":76801875,"RSSKiB":[233088,246672,247504],"Clients":21,"AuditRows":124177,"AuditBytes":27656192,"WALBytes":70975184}
+    scale_test.go:247: r34 observed after commit response in 3.34725ms
+    scale_test.go:247: r35 observed after commit response in 3.328708ms
+    scale_test.go:247: r36 observed after commit response in 3.208625ms
+    scale_test.go:247: r37 observed after commit response in 4.597833ms
+    scale_test.go:247: r38 observed after commit response in 3.116417ms
+    scale_test.go:247: r39 observed after commit response in 3.119ms
+    scale_test.go:247: r40 observed after commit response in 2.562041ms
+    scale_test.go:247: r41 observed after commit response in 3.873875ms
+    scale_test.go:247: window=4 max=11.50475ms at_least_200ms=0 max_tick_lag=21.35425ms
+    scale_test.go:247: elapsed=30.000862292s requests=23983 decisions=39243 rps=799.4 p95=3.718792ms p99=5.958958ms errors=0 writes=8 write_latencies=[1.395375ms 1.574625ms 1.699792ms 1.970709ms 2.116125ms 2.341375ms 2.373208ms 2.409625ms]
+    scale_test.go:247: pg_clients=21 pid/rss_KiB/cpu_time
+        27015 233248   0:11.06
+        27017 246816   0:09.37
+        27019 247632   0:13.84
+    scale_test.go:247: window=4 pid=27015 db_wait_total=0 slow_totals credential=0 attributes=0 evaluation=1 audit=0
+    scale_test.go:247: window=4 pid=27017 db_wait_total=0 slow_totals credential=0 attributes=0 evaluation=1 audit=0
+    scale_test.go:247: window=4 pid=27019 db_wait_total=0 slow_totals credential=0 attributes=0 evaluation=1 audit=0
+    scale_test.go:247: scale_sample {"Window":4,"Readers":3,"Requests":23983,"Decisions":39243,"Probes":8,"Elapsed":30000862292,"WallInterval":30094568000,"P95":3718792,"P99":5958958,"Drain":80567000,"RSSKiB":[233248,246816,247632],"Clients":21,"AuditRows":163428,"AuditBytes":36372480,"WALBytes":84776488}
+    scale_test.go:247: confirmed 122535 rows at /api/v1/admin/audit-logs?tenant_id=scale0&limit=2&offset=122534
+    scale_test.go:247: confirmed 5837 rows at /api/v1/admin/audit-logs?tenant_id=scale1&limit=2&offset=5836
+    scale_test.go:247: confirmed 5837 rows at /api/v1/admin/audit-logs?tenant_id=scale2&limit=2&offset=5836
+    scale_test.go:247: confirmed 5836 rows at /api/v1/admin/audit-logs?tenant_id=scale3&limit=2&offset=5835
+    scale_test.go:247: confirmed 5842 rows at /api/v1/admin/audit-logs?tenant_id=scale4&limit=2&offset=5841
+    scale_test.go:247: confirmed 5835 rows at /api/v1/admin/audit-logs?tenant_id=scale5&limit=2&offset=5834
+    scale_test.go:247: confirmed 5829 rows at /api/v1/admin/audit-logs?tenant_id=scale6&limit=2&offset=5828
+    scale_test.go:247: confirmed 5837 rows at /api/v1/admin/audit-logs?tenant_id=scale7&limit=2&offset=5836
+    scale_test.go:247: confirmed 40 rows at /api/v1/admin/audit-logs/operations?tenant_id=default&limit=2&offset=39
+    scale_test.go:247: 32-edge allow, 10000 wildcard rules, retained=110339 evictions=4
+    scale_test.go:247: 32-edge allow, 10000 wildcard rules, retained=110539 evictions=3
+    scale_test.go:247: 32-edge allow, 10000 wildcard rules, retained=110036 evictions=7
+    scale_test.go:247: confirmed 4 rows at /api/v1/admin/audit-logs?tenant_id=deep&limit=2&offset=3
+    scale_test.go:247: upgrade query confirmed 22 newly reachable roles
+--- PASS: TestProductionSLO (248.43s)
+    --- PASS: TestProductionSLO/steady (124.49s)
+    --- PASS: TestProductionSLO/high (123.94s)
+PASS
+ok  	github.com/apus-run/authzly/scripts/cluster	248.920s

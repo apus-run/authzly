@@ -1,0 +1,720 @@
+syntax = "proto3";
+
+package authz.v1;
+
+import "authz/v1/authz.proto";
+import "google/protobuf/struct.proto";
+import "google/protobuf/timestamp.proto";
+
+// ControlService manages tenants, RBAC roles/inclusions/policies/bindings, and ABAC (CEL) policies.
+service ControlService {
+  rpc GetPolicySet(GetPolicySetRequest) returns (GetPolicySetResponse);
+  rpc ValidatePolicySet(ValidatePolicySetRequest) returns (ValidatePolicySetResponse);
+  rpc ReviewPolicySet(ReviewPolicySetRequest) returns (ReviewPolicySetResponse);
+  rpc ReplacePolicySet(ReplacePolicySetRequest) returns (ReplacePolicySetResponse);
+
+  rpc ListPolicyVersions(ListPolicyVersionsRequest) returns (ListPolicyVersionsResponse);
+  rpc GetPolicyVersion(GetPolicyVersionRequest) returns (GetPolicyVersionResponse);
+  rpc RollbackPolicySet(RollbackPolicySetRequest) returns (RollbackPolicySetResponse);
+
+  // Tenants
+  rpc CreateTenant(CreateTenantRequest) returns (CreateTenantResponse);
+  rpc ListTenants(ListTenantsRequest) returns (ListTenantsResponse);
+  rpc UpdateTenant(UpdateTenantRequest) returns (UpdateTenantResponse);
+
+  // Roles
+  rpc CreateRole(CreateRoleRequest) returns (CreateRoleResponse);
+  rpc ListRoles(ListRolesRequest) returns (ListRolesResponse);
+  rpc DeleteRole(DeleteRoleRequest) returns (DeleteRoleResponse);
+
+  // Role inclusions (inheritance)
+  rpc AddRoleInclusion(AddRoleInclusionRequest) returns (AddRoleInclusionResponse);
+  rpc ListRoleInclusions(ListRoleInclusionsRequest) returns (ListRoleInclusionsResponse);
+  rpc RemoveRoleInclusion(RemoveRoleInclusionRequest) returns (RemoveRoleInclusionResponse);
+
+  // Role policies
+  rpc AddRolePolicy(AddRolePolicyRequest) returns (AddRolePolicyResponse);
+  rpc ListRolePolicies(ListRolePoliciesRequest) returns (ListRolePoliciesResponse);
+  rpc RemoveRolePolicy(RemoveRolePolicyRequest) returns (RemoveRolePolicyResponse);
+
+  // Subject-role bindings
+  rpc AssignSubjectRole(AssignSubjectRoleRequest) returns (AssignSubjectRoleResponse);
+  rpc ListSubjectRoles(ListSubjectRolesRequest) returns (ListSubjectRolesResponse);
+  rpc RevokeSubjectRole(RevokeSubjectRoleRequest) returns (RevokeSubjectRoleResponse);
+
+  // Subject direct overrides
+  rpc SetSubjectOverride(SetSubjectOverrideRequest) returns (SetSubjectOverrideResponse);
+  rpc ListSubjectOverrides(ListSubjectOverridesRequest) returns (ListSubjectOverridesResponse);
+  rpc RemoveSubjectOverride(RemoveSubjectOverrideRequest) returns (RemoveSubjectOverrideResponse);
+
+  // ABAC CEL policies
+  rpc CreateABACPolicy(CreateABACPolicyRequest) returns (CreateABACPolicyResponse);
+  rpc ListABACPolicies(ListABACPoliciesRequest) returns (ListABACPoliciesResponse);
+  rpc UpdateABACPolicy(UpdateABACPolicyRequest) returns (UpdateABACPolicyResponse);
+  rpc DeleteABACPolicy(DeleteABACPolicyRequest) returns (DeleteABACPolicyResponse);
+
+  // M2M Applications
+  rpc CreateApp(CreateAppRequest) returns (CreateAppResponse);
+  rpc ListApps(ListAppsRequest) returns (ListAppsResponse);
+  rpc RevokeApp(RevokeAppRequest) returns (RevokeAppResponse);
+
+  // Decision Audit Logs
+  rpc ListAuditLogs(ListAuditLogsRequest) returns (ListAuditLogsResponse);
+  rpc ListOperationLogs(ListOperationLogsRequest) returns (ListOperationLogsResponse);
+
+  // Managed Entity Attributes (Push + Pull hybrid)
+  rpc UpsertAttributes(UpsertAttributesRequest) returns (UpsertAttributesResponse);
+  rpc GetAttributes(GetAttributesRequest) returns (GetAttributesResponse);
+  rpc DeleteAttributes(DeleteAttributesRequest) returns (DeleteAttributesResponse);
+
+  // ABAC Attribute Schemas
+  rpc UpsertABACSchema(UpsertABACSchemaRequest) returns (UpsertABACSchemaResponse);
+  rpc GetABACSchema(GetABACSchemaRequest) returns (GetABACSchemaResponse);
+  rpc ListABACSchemas(ListABACSchemasRequest) returns (ListABACSchemasResponse);
+}
+
+message Tenant {
+  string id = 1;
+  string name = 2;
+  string decision_mode = 3;
+  string status = 4;
+}
+
+message CreateTenantRequest {
+  string id = 1;
+  string name = 2;
+  string decision_mode = 3;
+}
+
+message CreateTenantResponse {
+  Tenant tenant = 1;
+  int64 revision = 2;
+}
+
+message ListTenantsRequest {}
+
+message ListTenantsResponse {
+  repeated Tenant tenants = 1;
+}
+
+message UpdateTenantRequest {
+  string id = 1;
+  string name = 2;
+  string decision_mode = 3;
+  string status = 4;
+}
+
+message UpdateTenantResponse {
+  Tenant tenant = 1;
+  int64 revision = 2;
+}
+
+message Role {
+  string tenant_id = 1;
+  string code = 2;
+  string name = 3;
+  string description = 4;
+}
+
+message CreateRoleRequest {
+  string tenant_id = 1;
+  string code = 2;
+  string name = 3;
+  string description = 4;
+}
+
+message CreateRoleResponse {
+  Role role = 1;
+  int64 revision = 2;
+}
+
+message ListRolesRequest {
+  string tenant_id = 1;
+}
+
+message ListRolesResponse {
+  repeated Role roles = 1;
+}
+
+message DeleteRoleRequest {
+  string tenant_id = 1;
+  string code = 2;
+}
+
+message DeleteRoleResponse {
+  int64 revision = 1;
+}
+
+message RoleInclusion {
+  string tenant_id = 1;
+  string parent_role_code = 2;
+  string child_role_code = 3;
+}
+
+message AddRoleInclusionRequest {
+  string tenant_id = 1;
+  string parent_role_code = 2;
+  string child_role_code = 3;
+}
+
+message AddRoleInclusionResponse {
+  int64 revision = 1;
+}
+
+message ListRoleInclusionsRequest {
+  string tenant_id = 1;
+}
+
+message ListRoleInclusionsResponse {
+  repeated RoleInclusion inclusions = 1;
+}
+
+message RemoveRoleInclusionRequest {
+  string tenant_id = 1;
+  string parent_role_code = 2;
+  string child_role_code = 3;
+}
+
+message RemoveRoleInclusionResponse {
+  int64 revision = 1;
+}
+
+message RolePolicy {
+  string tenant_id = 1;
+  string role_code = 2;
+  string resource = 3;
+  string action = 4;
+  string effect = 5;
+}
+
+message AddRolePolicyRequest {
+  string tenant_id = 1;
+  string role_code = 2;
+  string resource = 3;
+  string action = 4;
+  string effect = 5;
+}
+
+message AddRolePolicyResponse {
+  int64 revision = 1;
+}
+
+message ListRolePoliciesRequest {
+  string tenant_id = 1;
+  string role_code = 2;
+}
+
+message ListRolePoliciesResponse {
+  repeated RolePolicy policies = 1;
+}
+
+message RemoveRolePolicyRequest {
+  string tenant_id = 1;
+  string role_code = 2;
+  string resource = 3;
+  string action = 4;
+  string effect = 5;
+}
+
+message RemoveRolePolicyResponse {
+  int64 revision = 1;
+}
+
+message SubjectRole {
+  string tenant_id = 1;
+  string subject_id = 2;
+  string role_code = 3;
+  google.protobuf.Timestamp valid_from = 4;
+  google.protobuf.Timestamp expires_at = 5;
+}
+
+message AssignSubjectRoleRequest {
+  string tenant_id = 1;
+  string subject_id = 2;
+  string role_code = 3;
+  google.protobuf.Timestamp valid_from = 4;
+  google.protobuf.Timestamp expires_at = 5;
+}
+
+message AssignSubjectRoleResponse {
+  int64 revision = 1;
+}
+
+message ListSubjectRolesRequest {
+  string tenant_id = 1;
+  string subject_id = 2;
+}
+
+message ListSubjectRolesResponse {
+  repeated SubjectRole bindings = 1;
+}
+
+message RevokeSubjectRoleRequest {
+  string tenant_id = 1;
+  string subject_id = 2;
+  string role_code = 3;
+}
+
+message RevokeSubjectRoleResponse {
+  int64 revision = 1;
+}
+
+message SubjectOverride {
+  string tenant_id = 1;
+  string subject_id = 2;
+  string resource = 3;
+  string action = 4;
+  string effect = 5;
+  google.protobuf.Timestamp valid_from = 6;
+  google.protobuf.Timestamp expires_at = 7;
+  string reason = 8;
+}
+
+message SetSubjectOverrideRequest {
+  string tenant_id = 1;
+  string subject_id = 2;
+  string resource = 3;
+  string action = 4;
+  string effect = 5;
+  google.protobuf.Timestamp valid_from = 6;
+  google.protobuf.Timestamp expires_at = 7;
+  string reason = 8;
+}
+
+message SetSubjectOverrideResponse {
+  int64 revision = 1;
+}
+
+message ListSubjectOverridesRequest {
+  string tenant_id = 1;
+  string subject_id = 2;
+}
+
+message ListSubjectOverridesResponse {
+  repeated SubjectOverride overrides = 1;
+}
+
+message RemoveSubjectOverrideRequest {
+  string tenant_id = 1;
+  string subject_id = 2;
+  string resource = 3;
+  string action = 4;
+  string effect = 5;
+}
+
+message RemoveSubjectOverrideResponse {
+  int64 revision = 1;
+}
+
+message ABACPolicy {
+  string id = 1;
+  string tenant_id = 2;
+  string name = 3;
+  string description = 4;
+  string resource = 5;
+  string action = 6;
+  string effect = 7;
+  string expression = 8;
+  int32 priority = 9;
+  bool enabled = 10;
+  int32 version = 11;
+}
+
+message CreateABACPolicyRequest {
+  string id = 1;
+  string tenant_id = 2;
+  string name = 3;
+  string description = 4;
+  string resource = 5;
+  string action = 6;
+  string effect = 7;
+  string expression = 8;
+  int32 priority = 9;
+  bool enabled = 10;
+}
+
+message CreateABACPolicyResponse {
+  ABACPolicy policy = 1;
+  int64 revision = 2;
+}
+
+message ListABACPoliciesRequest {
+  string tenant_id = 1;
+}
+
+message ListABACPoliciesResponse {
+  repeated ABACPolicy policies = 1;
+}
+
+message UpdateABACPolicyRequest {
+  string id = 1;
+  string tenant_id = 2;
+  string name = 3;
+  string description = 4;
+  string resource = 5;
+  string action = 6;
+  string effect = 7;
+  string expression = 8;
+  int32 priority = 9;
+  bool enabled = 10;
+}
+
+message UpdateABACPolicyResponse {
+  ABACPolicy policy = 1;
+  int64 revision = 2;
+}
+
+message DeleteABACPolicyRequest {
+  string tenant_id = 1;
+  string id = 2;
+}
+
+message DeleteABACPolicyResponse {
+  int64 revision = 1;
+}
+
+message App {
+  int64 id = 1;
+  string tenant_id = 2;
+  string name = 3;
+  string key_id = 4;
+  int32 rate_limit = 5;
+  string status = 6;
+  google.protobuf.Timestamp expires_at = 7;
+  google.protobuf.Timestamp created_at = 8;
+}
+
+message CreateAppRequest {
+  string tenant_id = 1;
+  string name = 2;
+  int32 rate_limit = 3;
+  google.protobuf.Timestamp expires_at = 4;
+}
+
+message CreateAppResponse {
+  App app = 1;
+  string api_key = 2;
+}
+
+message ListAppsRequest {
+  string tenant_id = 1;
+}
+
+message ListAppsResponse {
+  repeated App apps = 1;
+}
+
+message RevokeAppRequest {
+  string tenant_id = 1;
+  string key_id = 2;
+}
+
+message RevokeAppResponse {}
+
+message AuditLog {
+  int64 id = 1;
+  string tenant_id = 2;
+  string request_id = 3;
+  string subject_id = 4;
+  string resource = 5;
+  string action = 6;
+  bool allowed = 7;
+  string effect = 8;
+  string reason = 9;
+  string matched_policy_id = 10;
+  int32 latency_us = 11;
+  google.protobuf.Timestamp created_at = 12;
+  int64 revision = 13;
+  // Empty for old records. Never infer the request mode from a composite key.
+  string request_mode = 14;
+  string subject_kind = 15;
+  string subject_raw_id = 16;
+  string resource_kind = 17;
+  string resource_raw_id = 18;
+  repeated DecisionSource sources = 19;
+}
+
+message ListAuditLogsRequest {
+  string tenant_id = 1;
+  string subject_id = 2;
+  string effect = 3;
+  google.protobuf.Timestamp from = 4;
+  google.protobuf.Timestamp to = 5;
+  int32 limit = 6;
+  int32 offset = 7;
+  string request_id = 8;
+  string request_mode = 9;
+}
+
+message OperationLog {
+  int64 id = 1;
+  string tenant_id = 2;
+  string request_id = 3;
+  string actor = 4;
+  string operation = 5;
+  string target = 6;
+  string role_code = 7;
+  string resource = 8;
+  string action = 9;
+  string effect = 10;
+  string result = 11;
+  int64 revision = 12;
+  int64 source_revision = 13;
+  google.protobuf.Timestamp created_at = 14;
+}
+
+message ListOperationLogsRequest {
+  string tenant_id = 1;
+  string actor = 2;
+  string target = 3;
+  string operation = 4;
+  string request_id = 5;
+  google.protobuf.Timestamp from = 6;
+  google.protobuf.Timestamp to = 7;
+  int32 limit = 8;
+  int32 offset = 9;
+}
+
+message ListOperationLogsResponse {
+  repeated OperationLog logs = 1;
+}
+
+message ListAuditLogsResponse {
+  repeated AuditLog logs = 1;
+}
+
+message AttributeSet {
+  string tenant_id = 1;
+  string entity_type = 2;
+  string entity_id = 3;
+  google.protobuf.Struct attrs = 4;
+  google.protobuf.Timestamp updated_at = 5;
+}
+
+message UpsertAttributesRequest {
+  string tenant_id = 1;
+  string entity_type = 2;
+  string entity_id = 3;
+  google.protobuf.Struct attrs = 4;
+}
+
+message UpsertAttributesResponse {
+  AttributeSet attributes = 1;
+}
+
+message GetAttributesRequest {
+  string tenant_id = 1;
+  string entity_type = 2;
+  string entity_id = 3;
+}
+
+message GetAttributesResponse {
+  AttributeSet attributes = 1;
+}
+
+message DeleteAttributesRequest {
+  string tenant_id = 1;
+  string entity_type = 2;
+  string entity_id = 3;
+}
+
+message DeleteAttributesResponse {}
+
+message ABACSchema {
+  int64 id = 1;
+  string tenant_id = 2;
+  string resource_type = 3;
+  google.protobuf.Struct subject_schema = 4;
+  google.protobuf.Struct resource_schema = 5;
+  google.protobuf.Struct env_schema = 6;
+  int32 version = 7;
+  google.protobuf.Timestamp created_at = 8;
+  google.protobuf.Timestamp updated_at = 9;
+}
+
+message UpsertABACSchemaRequest {
+  string tenant_id = 1;
+  string resource_type = 2;
+  google.protobuf.Struct subject_schema = 3;
+  google.protobuf.Struct resource_schema = 4;
+  google.protobuf.Struct env_schema = 5;
+}
+
+message UpsertABACSchemaResponse {
+  ABACSchema schema = 1;
+}
+
+message GetABACSchemaRequest {
+  string tenant_id = 1;
+  string resource_type = 2;
+}
+
+message GetABACSchemaResponse {
+  ABACSchema schema = 1;
+}
+
+message ListABACSchemasRequest {
+  string tenant_id = 1;
+}
+
+message ListABACSchemasResponse {
+  repeated ABACSchema schemas = 1;
+}
+
+message AttributeField {
+  string type = 1;
+  bool required = 2;
+  string source = 3;
+  bool overridable = 4;
+  repeated string enum = 5;
+}
+
+message ResourceType {
+  string kind = 1;
+  repeated string actions = 2;
+  map<string, AttributeField> subject_schema = 3;
+  map<string, AttributeField> resource_schema = 4;
+  map<string, AttributeField> env_schema = 5;
+}
+
+message Selector {
+  string kind = 1;
+  string id = 2;
+}
+
+message Policy {
+  string id = 1;
+  string name = 2;
+  string description = 3;
+  string effect = 4;
+  repeated Selector subjects = 5;
+  repeated Selector resources = 6;
+  repeated string actions = 7;
+  string condition = 8;
+  int32 priority = 9;
+  bool enabled = 10;
+  google.protobuf.Timestamp valid_from = 11;
+  google.protobuf.Timestamp expires_at = 12;
+}
+
+message PolicySet {
+  repeated ResourceType resources = 1;
+  repeated Policy policies = 2;
+}
+
+message GetPolicySetRequest {
+  string tenant_id = 1;
+}
+
+message GetPolicySetResponse {
+  int64 revision = 1;
+  PolicySet policy_set = 2;
+}
+
+message ValidatePolicySetRequest {
+  string tenant_id = 1;
+  int64 revision = 2;
+  PolicySet policy_set = 3;
+}
+
+message ValidatePolicySetResponse {
+  int64 revision = 1;
+}
+
+message ReplacePolicySetRequest {
+  string tenant_id = 1;
+  int64 revision = 2;
+  PolicySet policy_set = 3;
+}
+
+message ReplacePolicySetResponse {
+  int64 revision = 1;
+}
+
+message PolicyVersion {
+  string tenant_id = 1;
+  int64 revision = 2;
+  string operation = 3;
+  int64 source_revision = 4;
+  string actor = 5;
+  string request_id = 6;
+  google.protobuf.Timestamp created_at = 7;
+}
+message ListPolicyVersionsRequest {
+  string tenant_id = 1;
+  int64 before = 2;
+  int32 limit = 3;
+}
+message ListPolicyVersionsResponse {
+  repeated PolicyVersion versions = 1;
+}
+message GetPolicyVersionRequest {
+  string tenant_id = 1;
+  int64 revision = 2;
+}
+message GetPolicyVersionResponse {
+  PolicyVersion version = 1;
+  PolicySet policy_set = 2;
+}
+message RollbackPolicySetRequest {
+  string tenant_id = 1;
+  int64 revision = 2;
+  int64 target_revision = 3;
+}
+message RollbackPolicySetResponse {
+  int64 revision = 1;
+}
+
+message ScenarioBinding {
+  Selector subject = 1;
+  string role = 2;
+}
+
+message PolicyScenario {
+  string name = 1;
+  Selector subject = 2;
+  Selector resource = 3;
+  string action = 4;
+  google.protobuf.Struct subject_attrs = 5;
+  google.protobuf.Struct resource_attrs = 6;
+  google.protobuf.Struct context_attrs = 7;
+  google.protobuf.Struct managed_subject = 8;
+  google.protobuf.Struct managed_resource = 9;
+  optional bool allow = 10;
+  string matched_policy_id = 11;
+}
+
+message ScenarioSuite {
+  repeated ScenarioBinding bindings = 1;
+  repeated PolicyScenario cases = 2;
+}
+
+message ReviewPolicySetRequest {
+  string tenant_id = 1;
+  int64 revision = 2;
+  PolicySet policy_set = 3;
+  ScenarioSuite scenarios = 4;
+}
+
+message ScenarioOutcome {
+  string effect = 1;
+  string matched_policy_id = 2;
+}
+
+message ScenarioResult {
+  string name = 1;
+  ScenarioOutcome before = 2;
+  ScenarioOutcome after = 3;
+  bool changed = 4;
+  bool passed = 5;
+}
+
+message ReviewPolicySetResponse {
+  string tenant_id = 1;
+  int64 revision = 2;
+  google.protobuf.Timestamp evaluated_at = 3;
+  int32 scenario_count = 4;
+  int32 changed = 5;
+  int32 failed = 6;
+  repeated ScenarioResult results = 7;
+}

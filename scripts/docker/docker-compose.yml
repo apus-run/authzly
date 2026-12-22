@@ -1,0 +1,52 @@
+name: authzly
+
+services:
+  postgres:
+    image: postgres:18-alpine
+    container_name: authzly-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-postgres}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-postgres}
+      POSTGRES_DB: ${POSTGRES_DB:-authzly}
+      TZ: UTC
+      PGTZ: UTC
+    ports:
+      - "${POSTGRES_PORT:-25432}:5432"
+    volumes:
+      - authzly-pgdata:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-postgres} -d ${POSTGRES_DB:-authzly}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+    networks:
+      - authzly-net
+
+  redis:
+    image: redis:8-alpine
+    container_name: authzly-redis
+    restart: unless-stopped
+    environment:
+      TZ: UTC
+    ports:
+      - "${REDIS_PORT:-26379}:6379"
+    volumes:
+      - authzly-redis:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 5s
+    networks:
+      - authzly-net
+
+volumes:
+  authzly-pgdata:
+  authzly-redis:
+
+networks:
+  authzly-net:
+    driver: bridge

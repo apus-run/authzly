@@ -1,0 +1,36 @@
+groups:
+  - name: authzly
+    rules:
+      - alert: AuthzlyScrapeFailed
+        expr: up{job="authzly"} == 0 or absent(up{job="authzly"})
+        for: 2m
+        labels: {severity: critical}
+        annotations:
+          summary: "Authzly metrics unreachable or all targets missing"
+      - alert: AuthzlyAuditFailure
+        expr: increase(authz_audit_dropped_total{job="authzly"}[5m]) > 0 or increase(authz_audit_blocked_total{job="authzly"}[5m]) > 0
+        labels: {severity: critical}
+        annotations:
+          summary: "Audit lost or unconfirmed on {{ $labels.instance }}"
+      - alert: AuthzlyReloadFailed
+        expr: sum by (job, instance) (increase(authz_policy_reload_total{job="authzly",status="error"}[5m])) > 0
+        labels: {severity: warning}
+        annotations:
+          summary: "Policy reload failed on {{ $labels.instance }}"
+      - alert: AuthzlyPublishFailed
+        expr: increase(authz_policy_publish_errors_total{job="authzly"}[5m]) > 0
+        labels: {severity: warning}
+        annotations:
+          summary: "Policy invalidation notification failed on {{ $labels.instance }}"
+      - alert: AuthzlySlowStage
+        expr: increase(authz_slow_stage_total{job="authzly"}[5m]) >= 5
+        for: 2m
+        labels: {severity: warning}
+        annotations:
+          summary: "Repeated slow {{ $labels.stage }} operations on {{ $labels.instance }}"
+      - alert: AuthzlyPoolWaiting
+        expr: rate(authz_db_wait_seconds_total{job="authzly"}[5m]) > 0.1
+        for: 5m
+        labels: {severity: warning}
+        annotations:
+          summary: "Sustained database connection waits on {{ $labels.instance }}"

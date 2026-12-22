@@ -1,0 +1,100 @@
+goos: darwin
+goarch: arm64
+pkg: github.com/apus-run/authzly/core
+cpu: Apple M4 Pro
+BenchmarkEngine_Check_RBAC 	  283058	      1023 ns/op	    1280 B/op	      18 allocs/op
+BenchmarkWildcard/role     	  213668	      1422 ns/op	    1376 B/op	      22 allocs/op
+BenchmarkWildcard/mixed    	  270412	      1407 ns/op	    1376 B/op	      22 allocs/op
+BenchmarkWildcard/all      	  188480	      1399 ns/op	    1376 B/op	      22 allocs/op
+BenchmarkRBACWildcard      	 1000000	       335.8 ns/op	      96 B/op	       5 allocs/op
+PASS
+goos: darwin
+goarch: arm64
+pkg: github.com/apus-run/authzly/core
+cpu: Apple M4 Pro
+BenchmarkEngine_Check_RBAC 	  319021	       936.0 ns/op	    1280 B/op	      18 allocs/op
+BenchmarkWildcard/role     	  183165	      1380 ns/op	    1376 B/op	      22 allocs/op
+BenchmarkWildcard/mixed    	  212982	      1362 ns/op	    1376 B/op	      22 allocs/op
+BenchmarkWildcard/all      	  243244	      1381 ns/op	    1376 B/op	      22 allocs/op
+BenchmarkRBACWildcard      	  962940	       339.8 ns/op	      96 B/op	       5 allocs/op
+PASS
+goos: darwin
+goarch: arm64
+pkg: github.com/apus-run/authzly/core
+cpu: Apple M4 Pro
+BenchmarkEngine_Check_RBAC 	  322762	       940.3 ns/op	    1280 B/op	      18 allocs/op
+BenchmarkWildcard/role     	  218403	      1407 ns/op	    1376 B/op	      22 allocs/op
+BenchmarkWildcard/mixed    	  271705	      1419 ns/op	    1376 B/op	      22 allocs/op
+BenchmarkWildcard/all      	  205288	      1417 ns/op	    1376 B/op	      22 allocs/op
+BenchmarkRBACWildcard      	 1000000	       336.2 ns/op	      96 B/op	       5 allocs/op
+PASS
+goos: darwin
+goarch: arm64
+pkg: github.com/apus-run/authzly/core
+cpu: Apple M4 Pro
+BenchmarkEngine_Check_RBAC 	  311656	       952.7 ns/op	    1280 B/op	      18 allocs/op
+BenchmarkWildcard/role     	  218373	      1404 ns/op	    1376 B/op	      22 allocs/op
+BenchmarkWildcard/mixed    	  245294	      1409 ns/op	    1376 B/op	      22 allocs/op
+BenchmarkWildcard/all      	  235531	      1427 ns/op	    1376 B/op	      22 allocs/op
+BenchmarkRBACWildcard      	  859146	       345.4 ns/op	      96 B/op	       5 allocs/op
+PASS
+goos: darwin
+goarch: arm64
+pkg: github.com/apus-run/authzly/core
+cpu: Apple M4 Pro
+BenchmarkEngine_Check_RBAC 	  319806	       949.8 ns/op	    1280 B/op	      18 allocs/op
+BenchmarkWildcard/role     	  178359	      1403 ns/op	    1376 B/op	      22 allocs/op
+BenchmarkWildcard/mixed    	  272106	      1429 ns/op	    1376 B/op	      22 allocs/op
+BenchmarkWildcard/all      	  211683	      1418 ns/op	    1376 B/op	      22 allocs/op
+BenchmarkRBACWildcard      	  882618	       332.9 ns/op	      96 B/op	       5 allocs/op
+PASS
+goos: darwin
+goarch: arm64
+pkg: github.com/apus-run/authzly/core
+cpu: Apple M4 Pro
+BenchmarkEngine_Check_RBAC 	  327537	       943.8 ns/op	    1280 B/op	      18 allocs/op
+BenchmarkWildcard/role     	  207200	      1433 ns/op	    1376 B/op	      22 allocs/op
+BenchmarkWildcard/mixed    	  276067	      1417 ns/op	    1376 B/op	      22 allocs/op
+BenchmarkWildcard/all      	  178869	      1423 ns/op	    1376 B/op	      22 allocs/op
+BenchmarkRBACWildcard      	  978792	       337.5 ns/op	      96 B/op	       5 allocs/op
+PASS
+goos: darwin
+goarch: arm64
+pkg: github.com/apus-run/authzly/core
+cpu: Apple M4 Pro
+BenchmarkEngine_Check_RBAC 	  317060	       958.3 ns/op	    1280 B/op	      18 allocs/op
+BenchmarkWildcard/role     	  179287	      1409 ns/op	    1376 B/op	      22 allocs/op
+BenchmarkWildcard/mixed    	  277789	      1460 ns/op	    1376 B/op	      22 allocs/op
+BenchmarkWildcard/all      	  217148	      1438 ns/op	    1376 B/op	      22 allocs/op
+BenchmarkRBACWildcard      	  722542	       346.4 ns/op	      96 B/op	       5 allocs/op
+PASS
+goos: darwin
+goarch: arm64
+pkg: github.com/apus-run/authzly/core
+cpu: Apple M4 Pro
+BenchmarkEngine_Check_RBAC 	  311600	       967.3 ns/op	    1280 B/op	      18 allocs/op
+BenchmarkWildcard/role     	  238123	      1415 ns/op	    1376 B/op	      22 allocs/op
+BenchmarkWildcard/mixed    	  267050	      1428 ns/op	    1376 B/op	      22 allocs/op
+BenchmarkWildcard/all      	  208029	      1439 ns/op	    1376 B/op	      22 allocs/op
+BenchmarkRBACWildcard      	 1000000	       339.1 ns/op	      96 B/op	       5 allocs/op
+PASS
+goos: darwin
+goarch: arm64
+pkg: github.com/apus-run/authzly/core
+cpu: Apple M4 Pro
+BenchmarkEngine_Check_RBAC 	  320341	       962.1 ns/op	    1280 B/op	      18 allocs/op
+BenchmarkWildcard/role     	  211434	      1443 ns/op	    1376 B/op	      22 allocs/op
+BenchmarkWildcard/mixed    	  268878	      1441 ns/op	    1376 B/op	      22 allocs/op
+BenchmarkWildcard/all      	  198415	      1437 ns/op	    1376 B/op	      22 allocs/op
+BenchmarkRBACWildcard      	 1000000	       339.6 ns/op	      96 B/op	       5 allocs/op
+PASS
+goos: darwin
+goarch: arm64
+pkg: github.com/apus-run/authzly/core
+cpu: Apple M4 Pro
+BenchmarkEngine_Check_RBAC 	  328131	       957.1 ns/op	    1280 B/op	      18 allocs/op
+BenchmarkWildcard/role     	  207670	      1436 ns/op	    1376 B/op	      22 allocs/op
+BenchmarkWildcard/mixed    	  272445	      1427 ns/op	    1376 B/op	      22 allocs/op
+BenchmarkWildcard/all      	  266144	      1426 ns/op	    1376 B/op	      22 allocs/op
+BenchmarkRBACWildcard      	  974948	       340.3 ns/op	      96 B/op	       5 allocs/op
+PASS

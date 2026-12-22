@@ -1,0 +1,15 @@
+# 仅用于本机体验。进程退出后丢弃全部数据。
+server:
+  environment: development
+  addr: "127.0.0.1:18087"
+storage:
+  driver: memory
+auth:
+  enabled: false
+audit:
+  enabled: true
+  flush_interval_ms: 100
+logger:
+  mode: dev
+  log_level: error
+  encoding: console

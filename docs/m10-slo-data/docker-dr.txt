@@ -1,0 +1,30 @@
+Run 1
+Docker, same host, two containers and volumes, recovery budget ms 15000
+Docker volume btrfs Redis server v=7.4.12 sha=00000000:0 malloc=jemalloc-5.3.0 bits=64 build=41e69bfad3e13021
+Docker volume btrfs Redis server v=7.4.12 sha=00000000:0 malloc=jemalloc-5.3.0 bits=64 build=41e69bfad3e13021
+PostgreSQL 16.16 (Debian 16.16-1.pgdg13+1) synchronous standby and Redis replica ready
+100 remote confirmed checks, p50 3.193 ms, p95 4.203 ms
+Redis disconnected, first peer check saw revocation
+PostgreSQL outage rejected both probes, recovery 0.422s, identical rows decisions|success|failure 104|2|2
+Post-promotion r5 revocation 0.014s, confirmed operation counts OK
+Synchronous replica rebuilt, verified in 2.463s, r7 revocation 0.006s, identical rows 111|6|2
+Run 2
+Docker, same host, two containers and volumes, recovery budget ms 15000
+Docker volume btrfs Redis server v=7.4.12 sha=00000000:0 malloc=jemalloc-5.3.0 bits=64 build=41e69bfad3e13021
+Docker volume btrfs Redis server v=7.4.12 sha=00000000:0 malloc=jemalloc-5.3.0 bits=64 build=41e69bfad3e13021
+PostgreSQL 16.16 (Debian 16.16-1.pgdg13+1) synchronous standby and Redis replica ready
+100 remote confirmed checks, p50 3.976 ms, p95 5.717 ms
+Redis disconnected, first peer check saw revocation
+PostgreSQL outage rejected both probes, recovery 0.411s, identical rows decisions|success|failure 104|2|2
+Post-promotion r5 revocation 0.003s, confirmed operation counts OK
+Synchronous replica rebuilt, verified in 2.761s, r7 revocation 0.006s, identical rows 111|6|2
+Run 3
+Docker, same host, two containers and volumes, recovery budget ms 15000
+Docker volume btrfs Redis server v=7.4.12 sha=00000000:0 malloc=jemalloc-5.3.0 bits=64 build=41e69bfad3e13021
+Docker volume btrfs Redis server v=7.4.12 sha=00000000:0 malloc=jemalloc-5.3.0 bits=64 build=41e69bfad3e13021
+PostgreSQL 16.16 (Debian 16.16-1.pgdg13+1) synchronous standby and Redis replica ready
+100 remote confirmed checks, p50 3.747 ms, p95 5.682 ms
+Redis disconnected, first peer check saw revocation
+PostgreSQL outage rejected both probes, recovery 0.435s, identical rows decisions|success|failure 104|2|2
+Post-promotion r5 revocation 0.005s, confirmed operation counts OK
+Synchronous replica rebuilt, verified in 2.763s, r7 revocation 0.007s, identical rows 111|6|2

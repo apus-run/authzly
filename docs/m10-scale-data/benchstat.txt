@@ -1,0 +1,35 @@
+goos: darwin
+goarch: arm64
+pkg: github.com/apus-run/authzly/core
+cpu: Apple M4 Pro
+                     │   before.txt    │               clone.txt                │               after.txt               │
+                     │     sec/op      │     sec/op      vs base                │    sec/op      vs base                │
+Scale/spread/10000        3.335µ ±  5%      3.405µ ± 5%        ~ (p=0.102 n=10)    3.330µ ±  5%        ~ (p=0.953 n=10)
+Scale/hot/10000         205.932µ ±  5%    181.738µ ± 3%  -11.75% (p=0.000 n=10)    3.483µ ±  4%  -98.31% (p=0.000 n=10)
+Scale/rebuild/10000      26.865m ±  6%      9.305m ± 9%  -65.36% (p=0.000 n=10)   10.788m ± 10%  -59.84% (p=0.000 n=10)
+Scale/spread/100000       3.308µ ±  7%      3.588µ ± 3%   +8.46% (p=0.003 n=10)    3.433µ ±  5%        ~ (p=0.143 n=10)
+Scale/hot/100000       2120.636µ ± 21%   1777.161µ ± 4%  -16.20% (p=0.000 n=10)    3.488µ ± 11%  -99.84% (p=0.000 n=10)
+Scale/rebuild/100000     304.62m ± 14%      86.49m ± 3%  -71.61% (p=0.000 n=10)   109.93m ±  6%  -63.91% (p=0.000 n=10)
+geomean                   583.4µ            383.4µ       -34.28%                   74.04µ        -87.31%
+
+                     │  before.txt   │               clone.txt                │               after.txt                │
+                     │     B/op      │     B/op      vs base                  │     B/op      vs base                  │
+Scale/spread/10000      3.297Ki ± 0%   3.297Ki ± 0%        ~ (p=1.000 n=10) ¹   3.297Ki ± 0%        ~ (p=1.000 n=10) ¹
+Scale/hot/10000         3.289Ki ± 0%   3.289Ki ± 0%        ~ (p=1.000 n=10) ¹   3.289Ki ± 0%        ~ (p=1.000 n=10) ¹
+Scale/rebuild/10000    14.509Mi ± 1%   4.550Mi ± 0%  -68.64% (p=0.000 n=10)     7.126Mi ± 0%  -50.89% (p=0.000 n=10)
+Scale/spread/100000     3.305Ki ± 0%   3.305Ki ± 0%        ~ (p=1.000 n=10) ¹   3.305Ki ± 0%        ~ (p=1.000 n=10) ¹
+Scale/hot/100000        3.294Ki ± 0%   3.293Ki ± 0%   -0.03% (p=0.008 n=10)     3.289Ki ± 0%   -0.15% (p=0.000 n=10)
+Scale/rebuild/100000   242.96Mi ± 0%   42.46Mi ± 0%  -82.52% (p=0.000 n=10)     63.23Mi ± 0%  -73.97% (p=0.000 n=10)
+geomean                 87.09Ki        53.67Ki       -38.37%                    61.80Ki       -29.04%
+¹ all samples are equal
+
+                     │ before.txt  │               clone.txt               │              after.txt               │
+                     │  allocs/op  │  allocs/op   vs base                  │  allocs/op   vs base                 │
+Scale/spread/10000      52.00 ± 0%    52.00 ± 0%        ~ (p=1.000 n=10) ¹    52.00 ± 0%       ~ (p=1.000 n=10) ¹
+Scale/hot/10000         52.00 ± 0%    52.00 ± 0%        ~ (p=1.000 n=10) ¹    52.00 ± 0%       ~ (p=1.000 n=10) ¹
+Scale/rebuild/10000    40.86k ± 0%   30.39k ± 0%  -25.63% (p=0.000 n=10)     40.47k ± 0%  -0.94% (p=0.000 n=10)
+Scale/spread/100000     52.00 ± 0%    52.00 ± 0%        ~ (p=1.000 n=10) ¹    52.00 ± 0%       ~ (p=1.000 n=10) ¹
+Scale/hot/100000        52.00 ± 0%    52.00 ± 0%        ~ (p=1.000 n=10) ¹    52.00 ± 0%       ~ (p=1.000 n=10) ¹
+Scale/rebuild/100000   404.5k ± 0%   300.9k ± 0%  -25.61% (p=0.000 n=10)     401.5k ± 0%  -0.75% (p=0.000 n=10)
+geomean                 703.1         637.1        -9.40%                     701.2       -0.28%
+¹ all samples are equal

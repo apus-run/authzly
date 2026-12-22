@@ -1,0 +1,74 @@
+server:
+  environment: development  # production 要求开启 M2M 鉴权
+  addr: ":8080"
+  # 可信反向代理 IP 或 CIDR 白名单；留空时不信任任何转发头（fail-closed）。
+  trusted_proxies: []
+  read_header_timeout: 10
+  read_timeout: 30
+  write_timeout: 30
+  idle_timeout: 120
+  max_header_bytes: 1048576
+  grpc:
+    # 留空时关闭 gRPC 监听；非回环地址必须同时配置 tls_cert_file 与 tls_key_file。
+    addr: "127.0.0.1:9090"
+    tls_cert_file: ""
+    tls_key_file: ""
+
+auth:
+  control_permissions: legacy  # 按升级说明迁移 system 策略后切换为 unified
+  # 生产环境应开启 M2M 应用凭证鉴权与控制面自举鉴权；开启后必须提供至少一个 32 字节以上的 base64 HMAC 密钥。
+  enabled: false
+  hmac:
+    active_key_id: ""
+    keys: {}
+
+# 所有写节点一起开启，场景文件由运维提供。未列出租户不能发布或回滚。
+publication:
+  required: false
+  suites: []
+  # suites: [{tenant: default, file: /etc/authzly/default/tests.json}]
+
+audit:
+  enabled: true
+  mode: async  # PostgreSQL 设为 required 后，决策审计写入未确认时不返回授权结果
+  buffer_size: 4096
+  batch_size: 100
+  flush_interval_ms: 500
+
+storage:
+  # postgres: 生产多实例模式（PostgreSQL，可选 Redis Pub/Sub）；memory: 单机零依赖模式（开发/单测/边缘）。
+  driver: "postgres"
+
+consistency:
+  # strict: 每次鉴权校验 Revision（强一致）；event_driven: 依赖 Pub/Sub 失效 + 短兜底轮询。
+  mode: "strict"
+  fallback_interval_ms: 1000
+  legacy_role_depth: false  # 升级过渡期设为 true 恢复旧十层语义
+  max_cached_tenants: 1024
+  max_cached_entries: 500000  # 实例内策略、资源目录及关系记录数，0 不限制
+  max_concurrent_reloads: 4   # 跨租户快照重建并发数，0 不限制
+
+db:
+  dsn: "postgresql://postgres:postgres@127.0.0.1:25432/authzly?sslmode=disable"
+  debug: false
+  max_open_conns: 16  # 每实例总连接预算，含决策、管理和异步审计
+
+redis:
+  addr: "127.0.0.1:26379"
+  password: ""
+  db: 0
+  channel: "authz:policy:changed" # 同一集群使用同一频道，不同数据库部署须隔离频道
+
+migrate:
+  dir: "./migrations"
+
+logger:
+  mode: "dev"          # dev or prod
+  log_level: "info"    # debug, info, warn, error
+  encoding: "console"  # console or json
+  # 留空时仅输出到 stdout；配置路径后同时写入轮转日志文件。
+  log_filename: ""
+  max_size: 200        # MB
+  max_backups: 5
+  max_age: 28          # days
+  compress: true

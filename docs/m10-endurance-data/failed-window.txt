@@ -1,0 +1,37 @@
+    scale_test.go:220: r1937 observed after commit response in 1.122875ms
+    scale_test.go:220: elapsed=30.001221s requests=1904 decisions=3115 rps=63.5 p95=6.618959ms p99=9.038ms errors=0 writes=8 write_latencies=[881.708µs 1.0235ms 1.049625ms 1.114167ms 1.181042ms 1.405417ms 1.541459ms 2.211583ms]
+    scale_test.go:221: pg_clients=16 pid/rss_KiB/cpu_time
+        15864 268160   2:35.11
+        15866 248848   2:23.72
+        15868 248704   2:38.45
+    scale_test.go:221: scale_sample {"Window":241,"Requests":1904,"Decisions":3115,"Probes":8,"Elapsed":30001221000,"P95":6618959,"P99":9038000,"Drain":2960917,"RSSKiB":[268160,248848,248704],"Clients":16,"AuditRows":760681,"AuditBytes":172064768,"WALBytes":380610544}
+    scale_test.go:220: r1938 observed after commit response in 1.697084ms
+    scale_test.go:220: r1939 observed after commit response in 1.747208ms
+    scale_test.go:220: r1940 observed after commit response in 1.524125ms
+    scale_test.go:220: r1941 observed after commit response in 1.42275ms
+    scale_test.go:220: r1942 observed after commit response in 1.4155ms
+    scale_test.go:220: r1943 observed after commit response in 1.235666ms
+    scale_test.go:220: r1944 observed after commit response in 1.184542ms
+    scale_test.go:220: r1945 observed after commit response in 1.18825ms
+    scale_test.go:147: HTTP 503: {"code":503,"msg":"credential lookup failed","data":{}}
+    scale_test.go:147: HTTP 503: {"code":503,"msg":"credential lookup failed","data":{}}
+    scale_test.go:147: HTTP 503: {"code":503,"msg":"credential lookup failed","data":{}}
+    scale_test.go:147: HTTP 503: {"code":503,"msg":"credential lookup failed","data":{}}
+    scale_test.go:147: HTTP 503: {"code":503,"msg":"credential lookup failed","data":{}}
+    scale_test.go:147: HTTP 503: {"code":503,"msg":"credential lookup failed","data":{}}
+    scale_test.go:147: HTTP 503: {"code":503,"msg":"credential lookup failed","data":{}}
+    scale_test.go:147: HTTP 503: {"code":503,"msg":"credential lookup failed","data":{}}
+    scale_test.go:147: HTTP 503: {"code":503,"msg":"credential lookup failed","data":{}}
+    scale_test.go:147: HTTP 503: {"code":503,"msg":"credential lookup failed","data":{}}
+    scale_test.go:147: HTTP 503: {"code":503,"msg":"credential lookup failed","data":{}}
+    scale_test.go:147: HTTP 503: {"code":503,"msg":"credential lookup failed","data":{}}
+    scale_test.go:147: HTTP 503: {"code":503,"msg":"credential lookup failed","data":{}}
+    scale_test.go:147: HTTP 503: {"code":503,"msg":"credential lookup failed","data":{}}
+    scale_test.go:147: HTTP 503: {"code":503,"msg":"credential lookup failed","data":{}}
+    scale_test.go:147: HTTP 503: {"code":503,"msg":"credential lookup failed","data":{}}
+--- FAIL: TestScaleCluster (7265.16s)
+FAIL
+FAIL	github.com/apus-run/authzly/scripts/cluster	7265.587s
+FAIL
+make[1]: *** [cluster-test] Error 1
+make: *** [scale-test] Error 2

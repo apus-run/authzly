@@ -1,0 +1,27 @@
+Linux boot IDs 3f4afe08-b4f5-4bbf-bba6-1985637effd6 5c9c32e5-b2a6-471f-875e-85f79155a307
+sh: locale: not found
+2026-12-21 00:00:23.056 UTC [774] WARNING:  no usable system locales were found
+PostgreSQL 18.7 synchronous standby and Redis replica ready
+100 remote confirmed checks, p50 1.487 ms, p95 1.744 ms
+Redis disconnected, first peer check saw revocation
+PostgreSQL outage rejected both probes, recovery 0.600s, identical rows decisions|success|failure 104|2|2
+Post-promotion r5 revocation 0.003s, confirmed operation counts OK
+Synchronous replica rebuilt, verified in 2.408s, r7 revocation 0.005s, identical rows 111|6|2
+Linux boot IDs 3f4afe08-b4f5-4bbf-bba6-1985637effd6 5c9c32e5-b2a6-471f-875e-85f79155a307
+sh: locale: not found
+2026-12-21 00:00:34.714 UTC [1080] WARNING:  no usable system locales were found
+PostgreSQL 18.7 synchronous standby and Redis replica ready
+100 remote confirmed checks, p50 1.471 ms, p95 1.961 ms
+Redis disconnected, first peer check saw revocation
+PostgreSQL outage rejected both probes, recovery 0.603s, identical rows decisions|success|failure 104|2|2
+Post-promotion r5 revocation 0.004s, confirmed operation counts OK
+Synchronous replica rebuilt, verified in 2.430s, r7 revocation 0.005s, identical rows 111|6|2
+Linux boot IDs 3f4afe08-b4f5-4bbf-bba6-1985637effd6 5c9c32e5-b2a6-471f-875e-85f79155a307
+sh: locale: not found
+2026-12-21 00:00:46.540 UTC [1387] WARNING:  no usable system locales were found
+PostgreSQL 18.7 synchronous standby and Redis replica ready
+100 remote confirmed checks, p50 1.497 ms, p95 1.992 ms
+Redis disconnected, first peer check saw revocation
+PostgreSQL outage rejected both probes, recovery 0.605s, identical rows decisions|success|failure 104|2|2
+Post-promotion r5 revocation 0.003s, confirmed operation counts OK
+Synchronous replica rebuilt, verified in 2.536s, r7 revocation 0.004s, identical rows 111|6|2

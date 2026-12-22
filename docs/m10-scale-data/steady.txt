@@ -1,0 +1,115 @@
+AUTHZLY_SCALE_DURATION="3m" AUTHZLY_SCALE_INTERVAL="20ms" /Applications/Xcode.app/Contents/Developer/usr/bin/make cluster-test CLUSTER_TEST_FLAGS="-timeout=26h -run ^TestScaleCluster"
+=== RUN   TestScaleCluster
+    scale_test.go:213: scale0 rules=100000 publish=864.213792ms pid=66607 first_check=502.93025ms
+    scale_test.go:213: scale0 rules=100000 publish=864.213792ms pid=66627 first_check=489.837916ms
+    scale_test.go:213: scale0 rules=100000 publish=864.213792ms pid=66633 first_check=686.016667ms
+    scale_test.go:213: scale1 rules=10000 publish=145.006709ms pid=66607 first_check=75.497583ms
+    scale_test.go:213: scale1 rules=10000 publish=145.006709ms pid=66627 first_check=74.383542ms
+    scale_test.go:213: scale1 rules=10000 publish=145.006709ms pid=66633 first_check=66.581958ms
+    scale_test.go:216: pg_clients=3 pid/rss_KiB/cpu_time
+        66607 280368   0:00.73
+        66627 230176   0:00.36
+        66633 228944   0:00.37
+    scale_test.go:217: r2 observed after commit response in 24.9355ms
+    scale_test.go:217: r3 observed after commit response in 19.042834ms
+    scale_test.go:217: r4 observed after commit response in 20.941833ms
+    scale_test.go:217: r5 observed after commit response in 40.370416ms
+    scale_test.go:217: r6 observed after commit response in 6.135583ms
+    scale_test.go:217: r7 observed after commit response in 9.407208ms
+    scale_test.go:217: r8 observed after commit response in 26.824625ms
+    scale_test.go:217: r9 observed after commit response in 48.276291ms
+    scale_test.go:217: elapsed=1.062129167s requests=4800 decisions=7859 rps=4519.2 p95=11.631875ms p99=34.753708ms errors=0 writes=8 write_latencies=[5.375916ms 5.720458ms 9.290458ms 19.160166ms 20.662458ms 24.964417ms 32.60175ms 41.684042ms]
+    scale_test.go:218: pg_clients=21 pid/rss_KiB/cpu_time
+        66607 282496   0:01.27
+        66627 245424   0:00.81
+        66633 248592   0:01.03
+    scale_test.go:225: r10 observed after commit response in 8.820458ms
+    scale_test.go:225: r11 observed after commit response in 6.037792ms
+    scale_test.go:225: r12 observed after commit response in 5.035417ms
+    scale_test.go:225: r13 observed after commit response in 3.545667ms
+    scale_test.go:225: r14 observed after commit response in 5.496125ms
+    scale_test.go:225: r15 observed after commit response in 11.799292ms
+    scale_test.go:225: r16 observed after commit response in 15.325708ms
+    scale_test.go:225: r17 observed after commit response in 20.436041ms
+    scale_test.go:225: elapsed=30.001423666s requests=23721 decisions=38820 rps=790.7 p95=13.975125ms p99=24.772917ms errors=0 writes=8 write_latencies=[2.598166ms 3.228875ms 3.434084ms 4.48675ms 6.481458ms 6.641459ms 7.420833ms 30.995917ms]
+    scale_test.go:226: pg_clients=21 pid/rss_KiB/cpu_time
+        66607 283184   0:04.74
+        66627 247520   0:03.82
+        66633 249200   0:05.11
+    scale_test.go:225: r18 observed after commit response in 40.999083ms
+    scale_test.go:225: r19 observed after commit response in 3.347458ms
+    scale_test.go:225: r20 observed after commit response in 7.408ms
+    scale_test.go:225: r21 observed after commit response in 4.661625ms
+    scale_test.go:225: r22 observed after commit response in 3.0875ms
+    scale_test.go:225: r23 observed after commit response in 7.840083ms
+    scale_test.go:225: r24 observed after commit response in 11.487208ms
+    scale_test.go:225: r25 observed after commit response in 9.393583ms
+    scale_test.go:225: elapsed=30.0015405s requests=23976 decisions=39243 rps=799.2 p95=10.004584ms p99=16.66075ms errors=0 writes=8 write_latencies=[3.15625ms 3.992375ms 5.071417ms 5.418792ms 5.965417ms 6.41425ms 8.218917ms 10.609625ms]
+    scale_test.go:226: pg_clients=21 pid/rss_KiB/cpu_time
+        66607 283344   0:08.26
+        66627 247712   0:06.90
+        66633 249520   0:09.40
+    scale_test.go:225: r26 observed after commit response in 3.074542ms
+    scale_test.go:225: r27 observed after commit response in 4.138583ms
+    scale_test.go:225: r28 observed after commit response in 14.8235ms
+    scale_test.go:225: r29 observed after commit response in 12.24275ms
+    scale_test.go:225: r30 observed after commit response in 3.04ms
+    scale_test.go:225: r31 observed after commit response in 4.984292ms
+    scale_test.go:225: r32 observed after commit response in 4.437083ms
+    scale_test.go:225: r33 observed after commit response in 2.895792ms
+    scale_test.go:225: elapsed=30.003055917s requests=23892 decisions=39110 rps=796.3 p95=9.04775ms p99=16.012834ms errors=0 writes=8 write_latencies=[1.756916ms 2.358709ms 2.708166ms 2.742375ms 2.851875ms 3.436291ms 5.715291ms 7.881666ms]
+    scale_test.go:226: pg_clients=21 pid/rss_KiB/cpu_time
+        66607 283648   0:11.72
+        66627 247856   0:09.95
+        66633 249904   0:13.50
+    scale_test.go:225: r34 observed after commit response in 18.869375ms
+    scale_test.go:225: r35 observed after commit response in 4.80975ms
+    scale_test.go:225: r36 observed after commit response in 9.044125ms
+    scale_test.go:225: r37 observed after commit response in 15.968709ms
+    scale_test.go:225: r38 observed after commit response in 3.696292ms
+    scale_test.go:225: r39 observed after commit response in 7.109583ms
+    scale_test.go:225: r40 observed after commit response in 3.5105ms
+    scale_test.go:225: r41 observed after commit response in 3.416042ms
+    scale_test.go:225: elapsed=30.002245833s requests=23808 decisions=38963 rps=793.5 p95=7.2685ms p99=13.699292ms errors=0 writes=8 write_latencies=[2.267708ms 2.38175ms 2.493208ms 2.697917ms 2.794583ms 4.716583ms 6.484959ms 9.080084ms]
+    scale_test.go:226: pg_clients=21 pid/rss_KiB/cpu_time
+        66607 283776   0:14.92
+        66627 247936   0:12.72
+        66633 249968   0:17.43
+    scale_test.go:225: r42 observed after commit response in 3.831625ms
+    scale_test.go:225: r43 observed after commit response in 2.147625ms
+    scale_test.go:225: r44 observed after commit response in 2.822459ms
+    scale_test.go:225: r45 observed after commit response in 1.950917ms
+    scale_test.go:225: r46 observed after commit response in 3.513208ms
+    scale_test.go:225: r47 observed after commit response in 1.60825ms
+    scale_test.go:225: r48 observed after commit response in 1.528375ms
+    scale_test.go:225: r49 observed after commit response in 1.46075ms
+    scale_test.go:225: elapsed=30.002126375s requests=23984 decisions=39251 rps=799.4 p95=4.405625ms p99=6.257958ms errors=0 writes=8 write_latencies=[1.102375ms 1.142875ms 1.396375ms 1.978042ms 2.325333ms 2.383167ms 2.790417ms 4.443542ms]
+    scale_test.go:226: pg_clients=21 pid/rss_KiB/cpu_time
+        66607 283792   0:18.02
+        66627 247936   0:15.43
+        66633 250128   0:21.14
+    scale_test.go:225: r50 observed after commit response in 2.601834ms
+    scale_test.go:225: r51 observed after commit response in 1.966292ms
+    scale_test.go:225: r52 observed after commit response in 2.816417ms
+    scale_test.go:225: r53 observed after commit response in 2.161959ms
+    scale_test.go:225: r54 observed after commit response in 2.093292ms
+    scale_test.go:225: r55 observed after commit response in 2.4155ms
+    scale_test.go:225: r56 observed after commit response in 3.136333ms
+    scale_test.go:225: r57 observed after commit response in 2.260167ms
+    scale_test.go:225: elapsed=30.002061084s requests=23984 decisions=39251 rps=799.4 p95=3.187958ms p99=4.51925ms errors=0 writes=8 write_latencies=[1.192708ms 1.296292ms 1.396417ms 1.402125ms 1.593209ms 1.746167ms 1.886458ms 2.254542ms]
+    scale_test.go:226: pg_clients=21 pid/rss_KiB/cpu_time
+        66607 283840   0:20.88
+        66627 248032   0:17.92
+        66633 250208   0:24.69
+    scale_test.go:234: confirmed 181845 rows at /api/v1/admin/audit-logs?tenant_id=scale0&limit=2&offset=181844
+    scale_test.go:234: confirmed 8685 rows at /api/v1/admin/audit-logs?tenant_id=scale1&limit=2&offset=8684
+    scale_test.go:234: confirmed 8678 rows at /api/v1/admin/audit-logs?tenant_id=scale2&limit=2&offset=8677
+    scale_test.go:234: confirmed 8664 rows at /api/v1/admin/audit-logs?tenant_id=scale3&limit=2&offset=8663
+    scale_test.go:234: confirmed 8657 rows at /api/v1/admin/audit-logs?tenant_id=scale4&limit=2&offset=8656
+    scale_test.go:234: confirmed 8673 rows at /api/v1/admin/audit-logs?tenant_id=scale5&limit=2&offset=8672
+    scale_test.go:234: confirmed 8666 rows at /api/v1/admin/audit-logs?tenant_id=scale6&limit=2&offset=8665
+    scale_test.go:234: confirmed 8653 rows at /api/v1/admin/audit-logs?tenant_id=scale7&limit=2&offset=8652
+    scale_test.go:236: confirmed 56 rows at /api/v1/admin/audit-logs/operations?tenant_id=default&limit=2&offset=55
+--- PASS: TestScaleCluster (189.15s)
+PASS
+ok  	github.com/apus-run/authzly/scripts/cluster	189.747s

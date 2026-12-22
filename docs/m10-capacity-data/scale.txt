@@ -1,0 +1,42 @@
+AUTHZLY_SCALE_DURATION="0s" AUTHZLY_SCALE_INTERVAL="100ms" /Applications/Xcode.app/Contents/Developer/usr/bin/make cluster-test CLUSTER_TEST_FLAGS="-timeout=26h -run ^TestScaleCluster"
+=== RUN   TestScaleCluster
+    scale_test.go:217: scale0 rules=100000 publish=370.261667ms pid=12604 first_check=209.425333ms
+    scale_test.go:217: scale0 rules=100000 publish=370.261667ms pid=12606 first_check=217.844792ms
+    scale_test.go:217: scale0 rules=100000 publish=370.261667ms pid=12608 first_check=216.13025ms
+    scale_test.go:217: scale1 rules=10000 publish=37.714833ms pid=12604 first_check=21.166209ms
+    scale_test.go:217: scale1 rules=10000 publish=37.714833ms pid=12606 first_check=22.030625ms
+    scale_test.go:217: scale1 rules=10000 publish=37.714833ms pid=12608 first_check=21.301125ms
+    scale_test.go:220: pg_clients=4 pid/rss_KiB/cpu_time
+        12604 239296   0:00.50
+        12606 230352   0:00.24
+        12608 229824   0:00.23
+    scale_test.go:221: r2 observed after commit response in 7.207709ms
+    scale_test.go:221: r3 observed after commit response in 3.417375ms
+    scale_test.go:221: r4 observed after commit response in 3.4895ms
+    scale_test.go:221: r5 observed after commit response in 5.855583ms
+    scale_test.go:221: r6 observed after commit response in 7.392708ms
+    scale_test.go:221: r7 observed after commit response in 3.553708ms
+    scale_test.go:221: r8 observed after commit response in 4.338ms
+    scale_test.go:221: r9 observed after commit response in 3.490334ms
+    scale_test.go:221: elapsed=242.118958ms requests=4800 decisions=7859 rps=19825.0 p95=1.210833ms p99=1.828542ms errors=0 writes=8 write_latencies=[2.208334ms 2.318208ms 2.319583ms 3.426167ms 5.23775ms 5.669875ms 5.707917ms 15.383084ms]
+    scale_test.go:222: pg_clients=21 pid/rss_KiB/cpu_time
+        12604 240832   0:00.90
+        12606 245984   0:00.58
+        12608 245760   0:00.71
+    scale_test.go:238: confirmed 5892 rows at /api/v1/admin/audit-logs?tenant_id=scale0&limit=2&offset=5891
+    scale_test.go:238: confirmed 287 rows at /api/v1/admin/audit-logs?tenant_id=scale1&limit=2&offset=286
+    scale_test.go:238: confirmed 287 rows at /api/v1/admin/audit-logs?tenant_id=scale2&limit=2&offset=286
+    scale_test.go:238: confirmed 287 rows at /api/v1/admin/audit-logs?tenant_id=scale3&limit=2&offset=286
+    scale_test.go:238: confirmed 279 rows at /api/v1/admin/audit-logs?tenant_id=scale4&limit=2&offset=278
+    scale_test.go:238: confirmed 286 rows at /api/v1/admin/audit-logs?tenant_id=scale5&limit=2&offset=285
+    scale_test.go:238: confirmed 286 rows at /api/v1/admin/audit-logs?tenant_id=scale6&limit=2&offset=285
+    scale_test.go:238: confirmed 279 rows at /api/v1/admin/audit-logs?tenant_id=scale7&limit=2&offset=278
+    scale_test.go:240: confirmed 8 rows at /api/v1/admin/audit-logs/operations?tenant_id=default&limit=2&offset=7
+    scale_test.go:241: 32-edge allow, 10000 wildcard rules, retained=110541 evictions=2
+    scale_test.go:241: 32-edge allow, 10000 wildcard rules, retained=20640 evictions=2
+    scale_test.go:241: 32-edge allow, 10000 wildcard rules, retained=110238 evictions=5
+    scale_test.go:241: confirmed 4 rows at /api/v1/admin/audit-logs?tenant_id=deep&limit=2&offset=3
+    scale_test.go:242: upgrade query confirmed 22 newly reachable roles
+--- PASS: TestScaleCluster (4.06s)
+PASS
+ok  	github.com/apus-run/authzly/scripts/cluster	4.527s

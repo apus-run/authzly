@@ -1,0 +1,110 @@
+goos: darwin
+goarch: arm64
+pkg: github.com/apus-run/authzly/core
+cpu: Apple M4 Pro
+BenchmarkScale/spread/10000         	   93063	      3274 ns/op	    3376 B/op	      52 allocs/op
+BenchmarkScale/hot/10000            	   90222	      3327 ns/op	    3368 B/op	      52 allocs/op
+BenchmarkScale/rebuild/10000        	      26	  10078917 ns/op	 7471744 B/op	   40476 allocs/op
+BenchmarkScale/spread/100000        	   86452	      3427 ns/op	    3384 B/op	      52 allocs/op
+BenchmarkScale/hot/100000           	   88057	      3121 ns/op	    3368 B/op	      52 allocs/op
+BenchmarkScale/rebuild/100000       	       3	 118655819 ns/op	66304576 B/op	  401492 allocs/op
+PASS
+goos: darwin
+goarch: arm64
+pkg: github.com/apus-run/authzly/core
+cpu: Apple M4 Pro
+BenchmarkScale/spread/10000         	   88832	      3559 ns/op	    3376 B/op	      52 allocs/op
+BenchmarkScale/hot/10000            	   73548	      3606 ns/op	    3368 B/op	      52 allocs/op
+BenchmarkScale/rebuild/10000        	      28	  11052912 ns/op	 7471660 B/op	   40474 allocs/op
+BenchmarkScale/spread/100000        	   82668	      3637 ns/op	    3384 B/op	      52 allocs/op
+BenchmarkScale/hot/100000           	   87265	      3564 ns/op	    3368 B/op	      52 allocs/op
+BenchmarkScale/rebuild/100000       	       3	 108862486 ns/op	66304418 B/op	  401493 allocs/op
+PASS
+goos: darwin
+goarch: arm64
+pkg: github.com/apus-run/authzly/core
+cpu: Apple M4 Pro
+BenchmarkScale/spread/10000         	   91185	      3459 ns/op	    3376 B/op	      52 allocs/op
+BenchmarkScale/hot/10000            	   81951	      3585 ns/op	    3368 B/op	      52 allocs/op
+BenchmarkScale/rebuild/10000        	      30	  10458139 ns/op	 7471608 B/op	   40474 allocs/op
+BenchmarkScale/spread/100000        	   85440	      3506 ns/op	    3384 B/op	      52 allocs/op
+BenchmarkScale/hot/100000           	   94218	      3520 ns/op	    3368 B/op	      52 allocs/op
+BenchmarkScale/rebuild/100000       	       3	 113010750 ns/op	66304578 B/op	  401493 allocs/op
+PASS
+goos: darwin
+goarch: arm64
+pkg: github.com/apus-run/authzly/core
+cpu: Apple M4 Pro
+BenchmarkScale/spread/10000         	   94015	      3337 ns/op	    3376 B/op	      52 allocs/op
+BenchmarkScale/hot/10000            	   88156	      3363 ns/op	    3368 B/op	      52 allocs/op
+BenchmarkScale/rebuild/10000        	      31	  11161164 ns/op	 7471589 B/op	   40473 allocs/op
+BenchmarkScale/spread/100000        	   84232	      3562 ns/op	    3384 B/op	      52 allocs/op
+BenchmarkScale/hot/100000           	   75963	      3675 ns/op	    3368 B/op	      52 allocs/op
+BenchmarkScale/rebuild/100000       	       3	 115118611 ns/op	66304477 B/op	  401491 allocs/op
+PASS
+goos: darwin
+goarch: arm64
+pkg: github.com/apus-run/authzly/core
+cpu: Apple M4 Pro
+BenchmarkScale/spread/10000         	   91615	      3497 ns/op	    3376 B/op	      52 allocs/op
+BenchmarkScale/hot/10000            	   87240	      3641 ns/op	    3368 B/op	      52 allocs/op
+BenchmarkScale/rebuild/10000        	      28	  10370844 ns/op	 7471701 B/op	   40475 allocs/op
+BenchmarkScale/spread/100000        	   83731	      3621 ns/op	    3384 B/op	      52 allocs/op
+BenchmarkScale/hot/100000           	   72138	      3945 ns/op	    3368 B/op	      52 allocs/op
+BenchmarkScale/rebuild/100000       	       3	 109719611 ns/op	66304626 B/op	  401494 allocs/op
+PASS
+goos: darwin
+goarch: arm64
+pkg: github.com/apus-run/authzly/core
+cpu: Apple M4 Pro
+BenchmarkScale/spread/10000         	   88772	      3323 ns/op	    3376 B/op	      52 allocs/op
+BenchmarkScale/hot/10000            	   85011	      3335 ns/op	    3368 B/op	      52 allocs/op
+BenchmarkScale/rebuild/10000        	      30	  11833714 ns/op	 7471632 B/op	   40474 allocs/op
+BenchmarkScale/spread/100000        	   88296	      3376 ns/op	    3384 B/op	      52 allocs/op
+BenchmarkScale/hot/100000           	   93292	      3195 ns/op	    3368 B/op	      52 allocs/op
+BenchmarkScale/rebuild/100000       	       3	 109090055 ns/op	66304405 B/op	  401493 allocs/op
+PASS
+goos: darwin
+goarch: arm64
+pkg: github.com/apus-run/authzly/core
+cpu: Apple M4 Pro
+BenchmarkScale/spread/10000         	   90109	      3286 ns/op	    3376 B/op	      52 allocs/op
+BenchmarkScale/hot/10000            	   97138	      3381 ns/op	    3368 B/op	      52 allocs/op
+BenchmarkScale/rebuild/10000        	      30	  10750694 ns/op	 7471633 B/op	   40474 allocs/op
+BenchmarkScale/spread/100000        	   83620	      3439 ns/op	    3384 B/op	      52 allocs/op
+BenchmarkScale/hot/100000           	   85347	      3517 ns/op	    3368 B/op	      52 allocs/op
+BenchmarkScale/rebuild/100000       	       3	 111080361 ns/op	66304778 B/op	  401493 allocs/op
+PASS
+goos: darwin
+goarch: arm64
+pkg: github.com/apus-run/authzly/core
+cpu: Apple M4 Pro
+BenchmarkScale/spread/10000         	   88682	      3365 ns/op	    3376 B/op	      52 allocs/op
+BenchmarkScale/hot/10000            	   89320	      3614 ns/op	    3368 B/op	      52 allocs/op
+BenchmarkScale/rebuild/10000        	      30	  10826294 ns/op	 7471580 B/op	   40473 allocs/op
+BenchmarkScale/spread/100000        	   81254	      3411 ns/op	    3384 B/op	      52 allocs/op
+BenchmarkScale/hot/100000           	   99204	      3063 ns/op	    3368 B/op	      52 allocs/op
+BenchmarkScale/rebuild/100000       	       3	 110145292 ns/op	66304405 B/op	  401493 allocs/op
+PASS
+goos: darwin
+goarch: arm64
+pkg: github.com/apus-run/authzly/core
+cpu: Apple M4 Pro
+BenchmarkScale/spread/10000         	   90609	      3253 ns/op	    3376 B/op	      52 allocs/op
+BenchmarkScale/hot/10000            	   86070	      3625 ns/op	    3368 B/op	      52 allocs/op
+BenchmarkScale/rebuild/10000        	      25	  12803528 ns/op	 7471774 B/op	   40476 allocs/op
+BenchmarkScale/spread/100000        	   89283	      3300 ns/op	    3384 B/op	      52 allocs/op
+BenchmarkScale/hot/100000           	   84138	      3458 ns/op	    3368 B/op	      52 allocs/op
+BenchmarkScale/rebuild/100000       	       3	 103328806 ns/op	66304496 B/op	  401492 allocs/op
+PASS
+goos: darwin
+goarch: arm64
+pkg: github.com/apus-run/authzly/core
+cpu: Apple M4 Pro
+BenchmarkScale/spread/10000         	   95202	      3152 ns/op	    3376 B/op	      52 allocs/op
+BenchmarkScale/hot/10000            	  102109	      3136 ns/op	    3368 B/op	      52 allocs/op
+BenchmarkScale/rebuild/10000        	      34	  10215686 ns/op	 7471509 B/op	   40472 allocs/op
+BenchmarkScale/spread/100000        	   91988	      3224 ns/op	    3384 B/op	      52 allocs/op
+BenchmarkScale/hot/100000           	   96147	      3222 ns/op	    3368 B/op	      52 allocs/op
+BenchmarkScale/rebuild/100000       	       3	 100207639 ns/op	66304573 B/op	  401494 allocs/op
+PASS

@@ -1,0 +1,879 @@
+AUTHZLY_SCALE_DURATION="30m" AUTHZLY_SCALE_INTERVAL="20ms" /Applications/Xcode.app/Contents/Developer/usr/bin/make cluster-test CLUSTER_TEST_FLAGS="-timeout=26h -run ^TestScaleCluster"
+=== RUN   TestScaleCluster
+    scale_test.go:228: scale0 rules=100000 publish=372.735292ms pid=20420 first_check=198.944208ms
+    scale_test.go:228: scale0 rules=100000 publish=372.735292ms pid=20424 first_check=212.428333ms
+    scale_test.go:228: scale0 rules=100000 publish=372.735292ms pid=20426 first_check=210.978417ms
+    scale_test.go:228: scale1 rules=10000 publish=37.79875ms pid=20420 first_check=19.973417ms
+    scale_test.go:228: scale1 rules=10000 publish=37.79875ms pid=20424 first_check=20.563666ms
+    scale_test.go:228: scale1 rules=10000 publish=37.79875ms pid=20426 first_check=20.487208ms
+    scale_test.go:232: r2 observed after commit response in 17.215167ms
+    scale_test.go:232: r3 observed after commit response in 5.716334ms
+    scale_test.go:232: r4 observed after commit response in 5.514459ms
+    scale_test.go:232: r5 observed after commit response in 3.17575ms
+    scale_test.go:232: r6 observed after commit response in 6.258583ms
+    scale_test.go:232: r7 observed after commit response in 2.425125ms
+    scale_test.go:232: r8 observed after commit response in 3.252625ms
+    scale_test.go:232: r9 observed after commit response in 2.871416ms
+    scale_test.go:232: elapsed=222.570625ms requests=4800 decisions=7859 rps=21566.2 p95=1.134833ms p99=1.626917ms errors=0 writes=8 write_latencies=[1.899042ms 2.024458ms 2.170334ms 2.659667ms 4.407292ms 5.048459ms 5.509625ms 5.804625ms]
+    scale_test.go:233: pg_clients=21 pid/rss_KiB/cpu_time
+        20420 264000   0:00.92
+        20424 244208   0:00.58
+        20426 247296   0:00.73
+    scale_test.go:233: scale_sample {"Window":0,"Readers":3,"Requests":4800,"Decisions":7859,"Probes":8,"Elapsed":222570625,"P95":1134833,"P99":1626917,"Drain":66374459,"RSSKiB":[264000,244208,247296],"Clients":21,"AuditRows":7891,"AuditBytes":1835008,"WALBytes":30565872}
+    scale_test.go:240: r10 observed after commit response in 1.389792ms
+    scale_test.go:240: r11 observed after commit response in 905.083µs
+    scale_test.go:240: r12 observed after commit response in 1.502917ms
+    scale_test.go:240: r13 observed after commit response in 1.385084ms
+    scale_test.go:240: r14 observed after commit response in 810.583µs
+    scale_test.go:240: r15 observed after commit response in 783.375µs
+    scale_test.go:240: r16 observed after commit response in 889.75µs
+    scale_test.go:240: r17 observed after commit response in 775.542µs
+    scale_test.go:240: elapsed=30.002167958s requests=23936 decisions=39168 rps=797.8 p95=5.229667ms p99=6.292375ms errors=0 writes=8 write_latencies=[628.875µs 652.25µs 652.75µs 673.209µs 754µs 855.375µs 1.395292ms 1.409333ms]
+    scale_test.go:241: pg_clients=21 pid/rss_KiB/cpu_time
+        20420 264656   0:06.06
+        20424 245584   0:04.99
+        20426 247824   0:07.13
+    scale_test.go:241: scale_sample {"Window":1,"Readers":3,"Requests":23936,"Decisions":39168,"Probes":8,"Elapsed":30002167958,"P95":5229667,"P99":6292375,"Drain":89736458,"RSSKiB":[264656,245584,247824],"Clients":21,"AuditRows":47067,"AuditBytes":10698752,"WALBytes":44091880}
+    scale_test.go:240: r18 observed after commit response in 2.764ms
+    scale_test.go:240: r19 observed after commit response in 2.722875ms
+    scale_test.go:240: r20 observed after commit response in 2.020625ms
+    scale_test.go:240: r21 observed after commit response in 2.480167ms
+    scale_test.go:240: r22 observed after commit response in 2.523875ms
+    scale_test.go:240: r23 observed after commit response in 2.395042ms
+    scale_test.go:240: r24 observed after commit response in 1.641042ms
+    scale_test.go:240: r25 observed after commit response in 1.827459ms
+    scale_test.go:240: elapsed=30.000359625s requests=23984 decisions=39251 rps=799.5 p95=5.092208ms p99=6.0845ms errors=0 writes=8 write_latencies=[986.208µs 1.188625ms 1.414667ms 1.456625ms 1.509792ms 1.645ms 1.748334ms 2.581583ms]
+    scale_test.go:241: pg_clients=21 pid/rss_KiB/cpu_time
+        20420 264880   0:11.17
+        20424 245776   0:09.50
+        20426 248064   0:13.37
+    scale_test.go:241: scale_sample {"Window":2,"Readers":3,"Requests":23984,"Decisions":39251,"Probes":8,"Elapsed":30000359625,"P95":5092208,"P99":6084500,"Drain":90080750,"RSSKiB":[264880,245776,248064],"Clients":21,"AuditRows":86326,"AuditBytes":19554304,"WALBytes":58024672}
+    scale_test.go:240: r26 observed after commit response in 5.681ms
+    scale_test.go:240: r27 observed after commit response in 2.232791ms
+    scale_test.go:240: r28 observed after commit response in 2.34475ms
+    scale_test.go:240: r29 observed after commit response in 2.064666ms
+    scale_test.go:240: r30 observed after commit response in 2.303166ms
+    scale_test.go:240: r31 observed after commit response in 1.776625ms
+    scale_test.go:240: r32 observed after commit response in 1.325125ms
+    scale_test.go:240: r33 observed after commit response in 1.645375ms
+    scale_test.go:240: elapsed=30.002298s requests=23976 decisions=39236 rps=799.1 p95=5.440583ms p99=6.767333ms errors=0 writes=8 write_latencies=[1.084833ms 1.2385ms 1.434666ms 1.477333ms 1.549875ms 1.858459ms 2.64125ms 2.958166ms]
+    scale_test.go:241: pg_clients=21 pid/rss_KiB/cpu_time
+        20420 265040   0:16.16
+        20424 245952   0:13.74
+        20426 248224   0:19.44
+    scale_test.go:241: scale_sample {"Window":3,"Readers":3,"Requests":23976,"Decisions":39236,"Probes":8,"Elapsed":30002298000,"P95":5440583,"P99":6767333,"Drain":89462542,"RSSKiB":[265040,245952,248224],"Clients":21,"AuditRows":125570,"AuditBytes":28401664,"WALBytes":71639216}
+    scale_test.go:240: r34 observed after commit response in 2.479375ms
+    scale_test.go:240: r35 observed after commit response in 1.466958ms
+    scale_test.go:240: r36 observed after commit response in 1.313542ms
+    scale_test.go:240: r37 observed after commit response in 1.535667ms
+    scale_test.go:240: r38 observed after commit response in 1.107666ms
+    scale_test.go:240: r39 observed after commit response in 1.119041ms
+    scale_test.go:240: r40 observed after commit response in 1.049833ms
+    scale_test.go:240: r41 observed after commit response in 2.057ms
+    scale_test.go:240: elapsed=30.002059167s requests=23984 decisions=39244 rps=799.4 p95=6.09725ms p99=8.814083ms errors=0 writes=8 write_latencies=[873.125µs 876.375µs 914.583µs 950.333µs 1.07975ms 1.091375ms 1.224917ms 2.4055ms]
+    scale_test.go:241: pg_clients=21 pid/rss_KiB/cpu_time
+        20420 265232   0:20.38
+        20424 246112   0:17.39
+        20426 248352   0:24.61
+    scale_test.go:241: scale_sample {"Window":4,"Readers":3,"Requests":23984,"Decisions":39244,"Probes":8,"Elapsed":30002059167,"P95":6097250,"P99":8814083,"Drain":76718750,"RSSKiB":[265232,246112,248352],"Clients":21,"AuditRows":164822,"AuditBytes":37224448,"WALBytes":85488064}
+    scale_test.go:240: r42 observed after commit response in 2.079917ms
+    scale_test.go:240: r43 observed after commit response in 1.695042ms
+    scale_test.go:240: r44 observed after commit response in 1.335417ms
+    scale_test.go:240: r45 observed after commit response in 1.424083ms
+    scale_test.go:240: r46 observed after commit response in 1.213125ms
+    scale_test.go:240: r47 observed after commit response in 1.153458ms
+    scale_test.go:240: r48 observed after commit response in 1.34025ms
+    scale_test.go:240: r49 observed after commit response in 1.367208ms
+    scale_test.go:240: elapsed=30.000726708s requests=23984 decisions=39251 rps=799.4 p95=4.90125ms p99=6.6855ms errors=0 writes=8 write_latencies=[982.083µs 1.0055ms 1.019708ms 1.111167ms 1.203542ms 1.50625ms 1.554041ms 3.268917ms]
+    scale_test.go:241: pg_clients=21 pid/rss_KiB/cpu_time
+        20420 265376   0:23.96
+        20424 246240   0:20.49
+        20426 248464   0:28.88
+    scale_test.go:241: scale_sample {"Window":5,"Readers":3,"Requests":23984,"Decisions":39251,"Probes":8,"Elapsed":30000726708,"P95":4901250,"P99":6685500,"Drain":78451834,"RSSKiB":[265376,246240,248464],"Clients":21,"AuditRows":204081,"AuditBytes":45981696,"WALBytes":99128800}
+    scale_test.go:240: r50 observed after commit response in 1.870334ms
+    scale_test.go:240: r51 observed after commit response in 1.617125ms
+    scale_test.go:240: r52 observed after commit response in 1.449375ms
+    scale_test.go:240: r53 observed after commit response in 1.29475ms
+    scale_test.go:240: r54 observed after commit response in 1.118625ms
+    scale_test.go:240: r55 observed after commit response in 1.134334ms
+    scale_test.go:240: r56 observed after commit response in 1.006625ms
+    scale_test.go:240: r57 observed after commit response in 1.0135ms
+    scale_test.go:240: elapsed=30.002088791s requests=23984 decisions=39244 rps=799.4 p95=4.829042ms p99=6.007208ms errors=0 writes=8 write_latencies=[820.541µs 881.959µs 899.084µs 1.001958ms 1.151542ms 1.237333ms 1.373625ms 1.93925ms]
+    scale_test.go:241: pg_clients=21 pid/rss_KiB/cpu_time
+        20420 265488   0:28.14
+        20424 246256   0:24.08
+        20426 248496   0:33.95
+    scale_test.go:241: scale_sample {"Window":6,"Readers":3,"Requests":23984,"Decisions":39244,"Probes":8,"Elapsed":30002088791,"P95":4829042,"P99":6007208,"Drain":95250250,"RSSKiB":[265488,246256,248496],"Clients":21,"AuditRows":243333,"AuditBytes":54788096,"WALBytes":112686360}
+    scale_test.go:240: r58 observed after commit response in 2.184417ms
+    scale_test.go:240: r59 observed after commit response in 1.516541ms
+    scale_test.go:240: r60 observed after commit response in 1.698ms
+    scale_test.go:240: r61 observed after commit response in 1.404166ms
+    scale_test.go:240: r62 observed after commit response in 1.281875ms
+    scale_test.go:240: r63 observed after commit response in 1.241667ms
+    scale_test.go:240: r64 observed after commit response in 1.139959ms
+    scale_test.go:240: r65 observed after commit response in 1.319583ms
+    scale_test.go:240: elapsed=30.002133917s requests=23984 decisions=39244 rps=799.4 p95=5.604417ms p99=6.639833ms errors=0 writes=8 write_latencies=[930.458µs 1.002792ms 1.120084ms 1.167834ms 1.240542ms 1.328916ms 1.783166ms 2.583583ms]
+    scale_test.go:241: pg_clients=21 pid/rss_KiB/cpu_time
+        20420 265616   0:32.95
+        20424 246384   0:28.28
+        20426 248560   0:39.90
+    scale_test.go:241: scale_sample {"Window":7,"Readers":3,"Requests":23984,"Decisions":39244,"Probes":8,"Elapsed":30002133917,"P95":5604417,"P99":6639833,"Drain":88741125,"RSSKiB":[265616,246384,248560],"Clients":21,"AuditRows":282585,"AuditBytes":63627264,"WALBytes":126355960}
+    scale_test.go:240: r66 observed after commit response in 2.285167ms
+    scale_test.go:240: r67 observed after commit response in 1.934625ms
+    scale_test.go:240: r68 observed after commit response in 1.684875ms
+    scale_test.go:240: r69 observed after commit response in 1.37475ms
+    scale_test.go:240: r70 observed after commit response in 1.573292ms
+    scale_test.go:240: r71 observed after commit response in 2.343542ms
+    scale_test.go:240: r72 observed after commit response in 2.343667ms
+    scale_test.go:240: r73 observed after commit response in 1.407208ms
+    scale_test.go:240: elapsed=30.002491042s requests=23952 decisions=39198 rps=798.3 p95=5.702584ms p99=6.949041ms errors=0 writes=8 write_latencies=[1.131958ms 1.228541ms 1.268ms 1.443666ms 1.470417ms 1.575792ms 2.67175ms 3.432542ms]
+    scale_test.go:241: pg_clients=21 pid/rss_KiB/cpu_time
+        20420 265632   0:38.04
+        20424 246448   0:32.61
+        20426 248592   0:46.02
+    scale_test.go:241: scale_sample {"Window":8,"Readers":3,"Requests":23952,"Decisions":39198,"Probes":8,"Elapsed":30002491042,"P95":5702584,"P99":6949041,"Drain":92292292,"RSSKiB":[265632,246448,248592],"Clients":21,"AuditRows":321791,"AuditBytes":72515584,"WALBytes":139898592}
+    scale_test.go:240: r74 observed after commit response in 2.870917ms
+    scale_test.go:240: r75 observed after commit response in 2.10175ms
+    scale_test.go:240: r76 observed after commit response in 1.948209ms
+    scale_test.go:240: r77 observed after commit response in 1.374958ms
+    scale_test.go:240: r78 observed after commit response in 1.320375ms
+    scale_test.go:240: r79 observed after commit response in 1.366167ms
+    scale_test.go:240: r80 observed after commit response in 1.281ms
+    scale_test.go:240: r81 observed after commit response in 1.162625ms
+    scale_test.go:240: elapsed=30.001416125s requests=23984 decisions=39244 rps=799.4 p95=5.929833ms p99=7.02525ms errors=0 writes=8 write_latencies=[937.25µs 1.01375ms 1.029334ms 1.1155ms 1.299458ms 1.3595ms 1.65075ms 3.076458ms]
+    scale_test.go:241: pg_clients=21 pid/rss_KiB/cpu_time
+        20420 265664   0:42.98
+        20424 246544   0:36.94
+        20426 248624   0:52.12
+    scale_test.go:241: scale_sample {"Window":9,"Readers":3,"Requests":23984,"Decisions":39244,"Probes":8,"Elapsed":30001416125,"P95":5929833,"P99":7025250,"Drain":51874875,"RSSKiB":[265664,246544,248624],"Clients":21,"AuditRows":361043,"AuditBytes":81362944,"WALBytes":153574608}
+    scale_test.go:240: r82 observed after commit response in 2.416791ms
+    scale_test.go:240: r83 observed after commit response in 1.976875ms
+    scale_test.go:240: r84 observed after commit response in 1.774833ms
+    scale_test.go:240: r85 observed after commit response in 1.722541ms
+    scale_test.go:240: r86 observed after commit response in 1.829875ms
+    scale_test.go:240: r87 observed after commit response in 2.837125ms
+    scale_test.go:240: r88 observed after commit response in 2.065667ms
+    scale_test.go:240: r89 observed after commit response in 1.901334ms
+    scale_test.go:240: elapsed=30.002211833s requests=23984 decisions=39244 rps=799.4 p95=5.462291ms p99=6.8635ms errors=0 writes=8 write_latencies=[1.268583ms 1.303167ms 1.459458ms 1.486833ms 1.656667ms 1.911875ms 2.344834ms 3.551834ms]
+    scale_test.go:241: pg_clients=19 pid/rss_KiB/cpu_time
+        20420 265664   0:48.00
+        20424 246544   0:41.40
+        20426 248688   0:58.20
+    scale_test.go:241: scale_sample {"Window":10,"Readers":3,"Requests":23984,"Decisions":39244,"Probes":8,"Elapsed":30002211833,"P95":5462291,"P99":6863500,"Drain":97152500,"RSSKiB":[265664,246544,248688],"Clients":19,"AuditRows":400295,"AuditBytes":90234880,"WALBytes":167324296}
+    scale_test.go:240: r90 observed after commit response in 2.894917ms
+    scale_test.go:240: r91 observed after commit response in 1.946292ms
+    scale_test.go:240: r92 observed after commit response in 1.580334ms
+    scale_test.go:240: r93 observed after commit response in 1.850833ms
+    scale_test.go:240: r94 observed after commit response in 1.4795ms
+    scale_test.go:240: r95 observed after commit response in 2.767625ms
+    scale_test.go:240: r96 observed after commit response in 1.465ms
+    scale_test.go:240: r97 observed after commit response in 1.388667ms
+    scale_test.go:240: elapsed=30.000453292s requests=23984 decisions=39251 rps=799.5 p95=5.542584ms p99=6.883125ms errors=0 writes=8 write_latencies=[1.046208ms 1.232166ms 1.236958ms 1.392209ms 1.400667ms 1.482833ms 1.797208ms 3.433125ms]
+    scale_test.go:241: pg_clients=19 pid/rss_KiB/cpu_time
+        20420 265696   0:52.99
+        20424 246576   0:45.79
+        20426 248704   1:04.23
+    scale_test.go:241: scale_sample {"Window":11,"Readers":3,"Requests":23984,"Decisions":39251,"Probes":8,"Elapsed":30000453292,"P95":5542584,"P99":6883125,"Drain":90962083,"RSSKiB":[265696,246576,248704],"Clients":19,"AuditRows":439554,"AuditBytes":99074048,"WALBytes":187005016}
+    scale_test.go:240: r98 observed after commit response in 2.407291ms
+    scale_test.go:240: r99 observed after commit response in 2.094708ms
+    scale_test.go:240: r100 observed after commit response in 1.3745ms
+    scale_test.go:240: r101 observed after commit response in 1.399209ms
+    scale_test.go:240: r102 observed after commit response in 1.533792ms
+    scale_test.go:240: r103 observed after commit response in 1.202375ms
+    scale_test.go:240: r104 observed after commit response in 1.692875ms
+    scale_test.go:240: r105 observed after commit response in 1.280417ms
+    scale_test.go:240: elapsed=30.00061275s requests=23968 decisions=39221 rps=798.9 p95=5.941042ms p99=7.410083ms errors=0 writes=8 write_latencies=[1.119708ms 1.141792ms 1.180625ms 1.276625ms 1.517083ms 1.596708ms 1.631791ms 2.638791ms]
+    scale_test.go:241: pg_clients=19 pid/rss_KiB/cpu_time
+        20420 265760   0:58.07
+        20424 246640   0:50.20
+        20426 248784   1:10.35
+    scale_test.go:241: scale_sample {"Window":12,"Readers":3,"Requests":23968,"Decisions":39221,"Probes":8,"Elapsed":30000612750,"P95":5941042,"P99":7410083,"Drain":53123834,"RSSKiB":[265760,246640,248784],"Clients":19,"AuditRows":478783,"AuditBytes":107978752,"WALBytes":200570552}
+    scale_test.go:240: r106 observed after commit response in 2.156292ms
+    scale_test.go:240: r107 observed after commit response in 1.805333ms
+    scale_test.go:240: r108 observed after commit response in 1.798583ms
+    scale_test.go:240: r109 observed after commit response in 1.350833ms
+    scale_test.go:240: r110 observed after commit response in 1.405708ms
+    scale_test.go:240: r111 observed after commit response in 1.349667ms
+    scale_test.go:240: r112 observed after commit response in 2.088792ms
+    scale_test.go:240: r113 observed after commit response in 1.277208ms
+    scale_test.go:240: elapsed=30.00217325s requests=23952 decisions=39198 rps=798.3 p95=5.85375ms p99=7.400041ms errors=0 writes=8 write_latencies=[1.039209ms 1.061583ms 1.118166ms 1.203917ms 1.226125ms 1.40325ms 1.52ms 2.450417ms]
+    scale_test.go:241: pg_clients=19 pid/rss_KiB/cpu_time
+        20420 265792   1:03.11
+        20424 246640   0:54.60
+        20426 248832   1:16.47
+    scale_test.go:241: scale_sample {"Window":13,"Readers":3,"Requests":23952,"Decisions":39198,"Probes":8,"Elapsed":30002173250,"P95":5853750,"P99":7400041,"Drain":94276042,"RSSKiB":[265792,246640,248832],"Clients":19,"AuditRows":517989,"AuditBytes":116908032,"WALBytes":214137416}
+    scale_test.go:240: r114 observed after commit response in 3.413416ms
+    scale_test.go:240: r115 observed after commit response in 2.282292ms
+    scale_test.go:240: r116 observed after commit response in 1.768125ms
+    scale_test.go:240: r117 observed after commit response in 2.409291ms
+    scale_test.go:240: r118 observed after commit response in 3.01975ms
+    scale_test.go:240: r119 observed after commit response in 1.580167ms
+    scale_test.go:240: r120 observed after commit response in 1.562625ms
+    scale_test.go:240: r121 observed after commit response in 1.430333ms
+    scale_test.go:240: elapsed=30.002313208s requests=23924 decisions=39149 rps=797.4 p95=5.936ms p99=6.848375ms errors=0 writes=8 write_latencies=[1.129916ms 1.205041ms 1.439084ms 1.5445ms 1.610375ms 1.68775ms 1.691375ms 3.085875ms]
+    scale_test.go:241: pg_clients=19 pid/rss_KiB/cpu_time
+        20420 265792   1:08.22
+        20424 246640   0:58.90
+        20426 248864   1:22.66
+    scale_test.go:241: scale_sample {"Window":14,"Readers":3,"Requests":23924,"Decisions":39149,"Probes":8,"Elapsed":30002313208,"P95":5936000,"P99":6848375,"Drain":93340458,"RSSKiB":[265792,246640,248864],"Clients":19,"AuditRows":557146,"AuditBytes":125739008,"WALBytes":227659376}
+    scale_test.go:240: r122 observed after commit response in 2.534292ms
+    scale_test.go:240: r123 observed after commit response in 1.967291ms
+    scale_test.go:240: r124 observed after commit response in 1.603333ms
+    scale_test.go:240: r125 observed after commit response in 1.701416ms
+    scale_test.go:240: r126 observed after commit response in 1.665542ms
+    scale_test.go:240: r127 observed after commit response in 1.464167ms
+    scale_test.go:240: r128 observed after commit response in 1.980459ms
+    scale_test.go:240: r129 observed after commit response in 1.515792ms
+    scale_test.go:240: elapsed=30.002176666s requests=23939 decisions=39171 rps=797.9 p95=6.189333ms p99=7.370291ms errors=0 writes=8 write_latencies=[1.172ms 1.224291ms 1.240166ms 1.322375ms 1.330667ms 1.51175ms 2.589ms 2.714ms]
+    scale_test.go:241: pg_clients=19 pid/rss_KiB/cpu_time
+        20420 265792   1:13.12
+        20424 246656   1:03.25
+        20426 248864   1:28.62
+    scale_test.go:241: scale_sample {"Window":15,"Readers":3,"Requests":23939,"Decisions":39171,"Probes":8,"Elapsed":30002176666,"P95":6189333,"P99":7370291,"Drain":52764083,"RSSKiB":[265792,246656,248864],"Clients":19,"AuditRows":596325,"AuditBytes":134479872,"WALBytes":241378784}
+    scale_test.go:240: r130 observed after commit response in 2.340917ms
+    scale_test.go:240: r131 observed after commit response in 1.921042ms
+    scale_test.go:240: r132 observed after commit response in 1.922792ms
+    scale_test.go:240: r133 observed after commit response in 1.756ms
+    scale_test.go:240: r134 observed after commit response in 1.648584ms
+    scale_test.go:240: r135 observed after commit response in 2.330208ms
+    scale_test.go:240: r136 observed after commit response in 1.648833ms
+    scale_test.go:240: r137 observed after commit response in 1.244417ms
+    scale_test.go:240: elapsed=30.002151625s requests=23936 decisions=39168 rps=797.8 p95=5.314375ms p99=6.6625ms errors=0 writes=8 write_latencies=[1.038667ms 1.257375ms 1.278583ms 1.402791ms 1.456042ms 1.521458ms 2.317292ms 3.11525ms]
+    scale_test.go:241: pg_clients=19 pid/rss_KiB/cpu_time
+        20420 265792   1:18.04
+        20424 246672   1:07.59
+        20426 248896   1:34.57
+    scale_test.go:241: scale_sample {"Window":16,"Readers":3,"Requests":23936,"Decisions":39168,"Probes":8,"Elapsed":30002151625,"P95":5314375,"P99":6662500,"Drain":95947458,"RSSKiB":[265792,246672,248896],"Clients":19,"AuditRows":635501,"AuditBytes":143368192,"WALBytes":254918224}
+    scale_test.go:240: r138 observed after commit response in 2.324792ms
+    scale_test.go:240: r139 observed after commit response in 1.546916ms
+    scale_test.go:240: r140 observed after commit response in 1.533958ms
+    scale_test.go:240: r141 observed after commit response in 1.4805ms
+    scale_test.go:240: r142 observed after commit response in 1.213917ms
+    scale_test.go:240: r143 observed after commit response in 1.261ms
+    scale_test.go:240: r144 observed after commit response in 1.178ms
+    scale_test.go:240: r145 observed after commit response in 1.453959ms
+    scale_test.go:240: elapsed=30.000675791s requests=23984 decisions=39244 rps=799.4 p95=6.1225ms p99=7.803291ms errors=0 writes=8 write_latencies=[967.459µs 1.077375ms 1.150333ms 1.183458ms 1.256333ms 1.38775ms 1.8255ms 2.425667ms]
+    scale_test.go:241: pg_clients=19 pid/rss_KiB/cpu_time
+        20420 265872   1:23.06
+        20424 246688   1:11.96
+        20426 248960   1:40.66
+    scale_test.go:241: scale_sample {"Window":17,"Readers":3,"Requests":23984,"Decisions":39244,"Probes":8,"Elapsed":30000675791,"P95":6122500,"P99":7803291,"Drain":81633959,"RSSKiB":[265872,246688,248960],"Clients":19,"AuditRows":674753,"AuditBytes":152305664,"WALBytes":268495376}
+    scale_test.go:240: r146 observed after commit response in 1.611458ms
+    scale_test.go:240: r147 observed after commit response in 1.34775ms
+    scale_test.go:240: r148 observed after commit response in 1.236792ms
+    scale_test.go:240: r149 observed after commit response in 1.098041ms
+    scale_test.go:240: r150 observed after commit response in 1.148917ms
+    scale_test.go:240: r151 observed after commit response in 1.084125ms
+    scale_test.go:240: r152 observed after commit response in 1.007667ms
+    scale_test.go:240: r153 observed after commit response in 978.709µs
+    scale_test.go:240: elapsed=30.0020885s requests=23984 decisions=39244 rps=799.4 p95=5.923375ms p99=7.809375ms errors=0 writes=8 write_latencies=[804.459µs 822.917µs 828.791µs 880.708µs 914.792µs 975.125µs 1.045583ms 1.924334ms]
+    scale_test.go:241: pg_clients=19 pid/rss_KiB/cpu_time
+        20420 265904   1:28.17
+        20424 246752   1:16.22
+        20426 248976   1:46.80
+    scale_test.go:241: scale_sample {"Window":18,"Readers":3,"Requests":23984,"Decisions":39244,"Probes":8,"Elapsed":30002088500,"P95":5923375,"P99":7809375,"Drain":80055500,"RSSKiB":[265904,246752,248976],"Clients":19,"AuditRows":714005,"AuditBytes":161193984,"WALBytes":282052472}
+    scale_test.go:240: r154 observed after commit response in 2.423041ms
+    scale_test.go:240: r155 observed after commit response in 1.655167ms
+    scale_test.go:240: r156 observed after commit response in 1.515292ms
+    scale_test.go:240: r157 observed after commit response in 1.572208ms
+    scale_test.go:240: r158 observed after commit response in 1.1005ms
+    scale_test.go:240: r159 observed after commit response in 1.152208ms
+    scale_test.go:240: r160 observed after commit response in 1.513375ms
+    scale_test.go:240: r161 observed after commit response in 1.224167ms
+    scale_test.go:240: elapsed=30.002082458s requests=23984 decisions=39251 rps=799.4 p95=6.243375ms p99=7.759541ms errors=0 writes=8 write_latencies=[957.25µs 1.093292ms 1.121709ms 1.212166ms 1.268875ms 1.476ms 2.285375ms 2.508292ms]
+    scale_test.go:241: pg_clients=19 pid/rss_KiB/cpu_time
+        20420 265952   1:33.12
+        20424 246752   1:20.55
+        20426 248992   1:52.83
+    scale_test.go:241: scale_sample {"Window":19,"Readers":3,"Requests":23984,"Decisions":39251,"Probes":8,"Elapsed":30002082458,"P95":6243375,"P99":7759541,"Drain":76820667,"RSSKiB":[265952,246752,248992],"Clients":19,"AuditRows":753264,"AuditBytes":169984000,"WALBytes":295830632}
+    scale_test.go:240: r162 observed after commit response in 1.910417ms
+    scale_test.go:240: r163 observed after commit response in 1.405333ms
+    scale_test.go:240: r164 observed after commit response in 1.285542ms
+    scale_test.go:240: r165 observed after commit response in 1.1625ms
+    scale_test.go:240: r166 observed after commit response in 1.259167ms
+    scale_test.go:240: r167 observed after commit response in 1.318875ms
+    scale_test.go:240: r168 observed after commit response in 1.243833ms
+    scale_test.go:240: r169 observed after commit response in 1.151166ms
+    scale_test.go:240: elapsed=30.002192708s requests=23984 decisions=39244 rps=799.4 p95=5.830834ms p99=6.858708ms errors=0 writes=8 write_latencies=[921.708µs 925.208µs 960.167µs 981.667µs 1.012708ms 1.107042ms 1.164375ms 2.032625ms]
+    scale_test.go:241: pg_clients=19 pid/rss_KiB/cpu_time
+        20420 265968   1:38.24
+        20424 246784   1:24.92
+        20426 249024   1:59.05
+    scale_test.go:241: scale_sample {"Window":20,"Readers":3,"Requests":23984,"Decisions":39244,"Probes":8,"Elapsed":30002192708,"P95":5830834,"P99":6858708,"Drain":91643167,"RSSKiB":[265968,246784,249024],"Clients":19,"AuditRows":792516,"AuditBytes":178872320,"WALBytes":309617880}
+    scale_test.go:240: r170 observed after commit response in 1.908708ms
+    scale_test.go:240: r171 observed after commit response in 1.605584ms
+    scale_test.go:240: r172 observed after commit response in 1.457208ms
+    scale_test.go:240: r173 observed after commit response in 1.464208ms
+    scale_test.go:240: r174 observed after commit response in 1.327959ms
+    scale_test.go:240: r175 observed after commit response in 1.2475ms
+    scale_test.go:240: r176 observed after commit response in 1.24675ms
+    scale_test.go:240: r177 observed after commit response in 2.134917ms
+    scale_test.go:240: elapsed=30.000972375s requests=23984 decisions=39244 rps=799.4 p95=5.914166ms p99=7.453833ms errors=0 writes=8 write_latencies=[904.375µs 926.542µs 1.074917ms 1.123417ms 1.161291ms 1.309667ms 1.317458ms 1.817709ms]
+    scale_test.go:241: pg_clients=19 pid/rss_KiB/cpu_time
+        20420 265984   1:43.22
+        20424 246784   1:29.30
+        20426 249056   2:05.05
+    scale_test.go:241: scale_sample {"Window":21,"Readers":3,"Requests":23984,"Decisions":39244,"Probes":8,"Elapsed":30000972375,"P95":5914166,"P99":7453833,"Drain":93523375,"RSSKiB":[265984,246784,249056],"Clients":19,"AuditRows":831768,"AuditBytes":187834368,"WALBytes":323330824}
+    scale_test.go:240: r178 observed after commit response in 2.581916ms
+    scale_test.go:240: r179 observed after commit response in 2.085875ms
+    scale_test.go:240: r180 observed after commit response in 1.972375ms
+    scale_test.go:240: r181 observed after commit response in 1.834042ms
+    scale_test.go:240: r182 observed after commit response in 1.755167ms
+    scale_test.go:240: r183 observed after commit response in 1.926625ms
+    scale_test.go:240: r184 observed after commit response in 1.250459ms
+    scale_test.go:240: r185 observed after commit response in 1.091708ms
+    scale_test.go:240: elapsed=30.001015792s requests=23984 decisions=39251 rps=799.4 p95=5.669291ms p99=6.843417ms errors=0 writes=8 write_latencies=[1.008167ms 1.274584ms 1.399625ms 1.434917ms 1.443625ms 1.714125ms 2.878375ms 2.963792ms]
+    scale_test.go:241: pg_clients=19 pid/rss_KiB/cpu_time
+        20420 266032   1:48.34
+        20424 246784   1:33.73
+        20426 249072   2:11.24
+    scale_test.go:241: scale_sample {"Window":22,"Readers":3,"Requests":23984,"Decisions":39251,"Probes":8,"Elapsed":30001015792,"P95":5669291,"P99":6843417,"Drain":96060500,"RSSKiB":[266032,246784,249072],"Clients":19,"AuditRows":871027,"AuditBytes":196706304,"WALBytes":336891936}
+    scale_test.go:240: r186 observed after commit response in 2.463958ms
+    scale_test.go:240: r187 observed after commit response in 1.776167ms
+    scale_test.go:240: r188 observed after commit response in 1.763834ms
+    scale_test.go:240: r189 observed after commit response in 1.659417ms
+    scale_test.go:240: r190 observed after commit response in 1.712875ms
+    scale_test.go:240: r191 observed after commit response in 2.684833ms
+    scale_test.go:240: r192 observed after commit response in 1.48525ms
+    scale_test.go:240: r193 observed after commit response in 1.163125ms
+    scale_test.go:240: elapsed=30.000876s requests=23984 decisions=39244 rps=799.4 p95=6.058458ms p99=7.09975ms errors=0 writes=8 write_latencies=[960.5µs 1.092291ms 1.24425ms 1.270208ms 1.446125ms 1.764958ms 1.928875ms 3.6015ms]
+    scale_test.go:241: pg_clients=19 pid/rss_KiB/cpu_time
+        20420 266112   1:53.40
+        20424 246800   1:37.99
+        20426 249104   2:17.34
+    scale_test.go:241: scale_sample {"Window":23,"Readers":3,"Requests":23984,"Decisions":39244,"Probes":8,"Elapsed":30000876000,"P95":6058458,"P99":7099750,"Drain":53727708,"RSSKiB":[266112,246800,249104],"Clients":19,"AuditRows":910279,"AuditBytes":205578240,"WALBytes":350473792}
+    scale_test.go:240: r194 observed after commit response in 3.428417ms
+    scale_test.go:240: r195 observed after commit response in 1.550375ms
+    scale_test.go:240: r196 observed after commit response in 1.590959ms
+    scale_test.go:240: r197 observed after commit response in 1.377375ms
+    scale_test.go:240: r198 observed after commit response in 1.312833ms
+    scale_test.go:240: r199 observed after commit response in 1.635791ms
+    scale_test.go:240: r200 observed after commit response in 1.344708ms
+    scale_test.go:240: r201 observed after commit response in 1.3705ms
+    scale_test.go:240: elapsed=30.002460417s requests=23946 decisions=39185 rps=798.1 p95=6.360875ms p99=8.268583ms errors=0 writes=8 write_latencies=[1.003792ms 1.079333ms 1.202583ms 1.26875ms 1.3035ms 1.387458ms 2.5775ms 2.794333ms]
+    scale_test.go:241: pg_clients=19 pid/rss_KiB/cpu_time
+        20420 266160   1:58.36
+        20424 246832   1:42.35
+        20426 249152   2:23.37
+    scale_test.go:241: scale_sample {"Window":24,"Readers":3,"Requests":23946,"Decisions":39185,"Probes":8,"Elapsed":30002460417,"P95":6360875,"P99":8268583,"Drain":91286292,"RSSKiB":[266160,246832,249152],"Clients":19,"AuditRows":949472,"AuditBytes":214441984,"WALBytes":364008928}
+    scale_test.go:240: r202 observed after commit response in 2.498541ms
+    scale_test.go:240: r203 observed after commit response in 1.798417ms
+    scale_test.go:240: r204 observed after commit response in 1.629667ms
+    scale_test.go:240: r205 observed after commit response in 1.839416ms
+    scale_test.go:240: r206 observed after commit response in 1.457167ms
+    scale_test.go:240: r207 observed after commit response in 1.295541ms
+    scale_test.go:240: r208 observed after commit response in 1.921667ms
+    scale_test.go:240: r209 observed after commit response in 1.542125ms
+    scale_test.go:240: elapsed=30.002152334s requests=23968 decisions=39214 rps=798.9 p95=6.069625ms p99=8.38925ms errors=0 writes=8 write_latencies=[1.16775ms 1.28925ms 1.293917ms 1.295ms 1.449292ms 1.686041ms 2.626292ms 2.891083ms]
+    scale_test.go:241: pg_clients=19 pid/rss_KiB/cpu_time
+        20420 266160   2:03.44
+        20424 246880   1:46.70
+        20426 249200   2:29.52
+    scale_test.go:241: scale_sample {"Window":25,"Readers":3,"Requests":23968,"Decisions":39214,"Probes":8,"Elapsed":30002152334,"P95":6069625,"P99":8389250,"Drain":94273959,"RSSKiB":[266160,246880,249200],"Clients":19,"AuditRows":988694,"AuditBytes":223223808,"WALBytes":383765952}
+    scale_test.go:240: r210 observed after commit response in 2.202667ms
+    scale_test.go:240: r211 observed after commit response in 1.683ms
+    scale_test.go:240: r212 observed after commit response in 1.548875ms
+    scale_test.go:240: r213 observed after commit response in 1.4875ms
+    scale_test.go:240: r214 observed after commit response in 1.359833ms
+    scale_test.go:240: r215 observed after commit response in 1.284292ms
+    scale_test.go:240: r216 observed after commit response in 2.022625ms
+    scale_test.go:240: r217 observed after commit response in 1.338166ms
+    scale_test.go:240: elapsed=30.002152166s requests=23984 decisions=39244 rps=799.4 p95=5.841291ms p99=7.537666ms errors=0 writes=8 write_latencies=[1.005834ms 1.100375ms 1.111459ms 1.230959ms 1.376084ms 1.411625ms 1.487041ms 2.13775ms]
+    scale_test.go:241: pg_clients=19 pid/rss_KiB/cpu_time
+        20420 266208   2:08.53
+        20424 246880   1:51.05
+        20426 249328   2:35.65
+    scale_test.go:241: scale_sample {"Window":26,"Readers":3,"Requests":23984,"Decisions":39244,"Probes":8,"Elapsed":30002152166,"P95":5841291,"P99":7537666,"Drain":53742333,"RSSKiB":[266208,246880,249328],"Clients":19,"AuditRows":1027946,"AuditBytes":232095744,"WALBytes":397328480}
+    scale_test.go:240: r218 observed after commit response in 2.820083ms
+    scale_test.go:240: r219 observed after commit response in 1.848333ms
+    scale_test.go:240: r220 observed after commit response in 1.762667ms
+    scale_test.go:240: r221 observed after commit response in 3.893292ms
+    scale_test.go:240: r222 observed after commit response in 3.13675ms
+    scale_test.go:240: r223 observed after commit response in 1.763625ms
+    scale_test.go:240: r224 observed after commit response in 1.35925ms
+    scale_test.go:240: r225 observed after commit response in 1.50725ms
+    scale_test.go:240: elapsed=30.002153791s requests=23984 decisions=39251 rps=799.4 p95=5.800542ms p99=7.303375ms errors=0 writes=8 write_latencies=[1.139833ms 1.168083ms 1.179792ms 1.500459ms 1.541584ms 1.78075ms 2.11975ms 2.720084ms]
+    scale_test.go:241: pg_clients=19 pid/rss_KiB/cpu_time
+        20420 266240   2:13.62
+        20424 246880   1:55.53
+        20426 249328   2:41.76
+    scale_test.go:241: scale_sample {"Window":27,"Readers":3,"Requests":23984,"Decisions":39251,"Probes":8,"Elapsed":30002153791,"P95":5800542,"P99":7303375,"Drain":90955791,"RSSKiB":[266240,246880,249328],"Clients":19,"AuditRows":1067205,"AuditBytes":240984064,"WALBytes":410890744}
+    scale_test.go:240: r226 observed after commit response in 2.562625ms
+    scale_test.go:240: r227 observed after commit response in 1.819375ms
+    scale_test.go:240: r228 observed after commit response in 1.561792ms
+    scale_test.go:240: r229 observed after commit response in 1.401459ms
+    scale_test.go:240: r230 observed after commit response in 1.668166ms
+    scale_test.go:240: r231 observed after commit response in 2.737584ms
+    scale_test.go:240: r232 observed after commit response in 1.56175ms
+    scale_test.go:240: r233 observed after commit response in 1.460042ms
+    scale_test.go:240: elapsed=30.002260042s requests=23984 decisions=39244 rps=799.4 p95=5.909208ms p99=7.069125ms errors=0 writes=8 write_latencies=[1.16125ms 1.16725ms 1.242708ms 1.293542ms 1.468166ms 1.819459ms 2.070125ms 3.248042ms]
+    scale_test.go:241: pg_clients=19 pid/rss_KiB/cpu_time
+        20420 266304   2:18.64
+        20424 246928   1:59.75
+        20426 249328   2:47.78
+    scale_test.go:241: scale_sample {"Window":28,"Readers":3,"Requests":23984,"Decisions":39244,"Probes":8,"Elapsed":30002260042,"P95":5909208,"P99":7069125,"Drain":95515834,"RSSKiB":[266304,246928,249328],"Clients":19,"AuditRows":1106457,"AuditBytes":249856000,"WALBytes":424474392}
+    scale_test.go:240: r234 observed after commit response in 2.322416ms
+    scale_test.go:240: r235 observed after commit response in 1.925292ms
+    scale_test.go:240: r236 observed after commit response in 1.970834ms
+    scale_test.go:240: r237 observed after commit response in 1.569583ms
+    scale_test.go:240: r238 observed after commit response in 1.86025ms
+    scale_test.go:240: r239 observed after commit response in 2.17975ms
+    scale_test.go:240: r240 observed after commit response in 1.643666ms
+    scale_test.go:240: r241 observed after commit response in 1.536792ms
+    scale_test.go:240: elapsed=30.002205s requests=23952 decisions=39191 rps=798.3 p95=5.67425ms p99=6.7805ms errors=0 writes=8 write_latencies=[1.270375ms 1.284125ms 1.309291ms 1.666125ms 1.749792ms 1.814167ms 1.882291ms 3.380584ms]
+    scale_test.go:241: pg_clients=19 pid/rss_KiB/cpu_time
+        20420 266320   2:23.63
+        20424 246928   2:03.98
+        20426 249344   2:53.92
+    scale_test.go:241: scale_sample {"Window":29,"Readers":3,"Requests":23952,"Decisions":39191,"Probes":8,"Elapsed":30002205000,"P95":5674250,"P99":6780500,"Drain":51150958,"RSSKiB":[266320,246928,249344],"Clients":19,"AuditRows":1145656,"AuditBytes":258777088,"WALBytes":438028128}
+    scale_test.go:240: r242 observed after commit response in 2.659834ms
+    scale_test.go:240: r243 observed after commit response in 1.638ms
+    scale_test.go:240: r244 observed after commit response in 2.036ms
+    scale_test.go:240: r245 observed after commit response in 1.731834ms
+    scale_test.go:240: r246 observed after commit response in 1.586041ms
+    scale_test.go:240: r247 observed after commit response in 1.571833ms
+    scale_test.go:240: r248 observed after commit response in 3.638542ms
+    scale_test.go:240: r249 observed after commit response in 1.765417ms
+    scale_test.go:240: elapsed=30.001831667s requests=23984 decisions=39251 rps=799.4 p95=5.302959ms p99=6.682667ms errors=0 writes=8 write_latencies=[1.098291ms 1.174292ms 1.275542ms 1.379167ms 1.446ms 1.709625ms 2.342292ms 3.103375ms]
+    scale_test.go:241: pg_clients=19 pid/rss_KiB/cpu_time
+        20420 266320   2:28.66
+        20424 246928   2:08.36
+        20426 249344   2:59.89
+    scale_test.go:241: scale_sample {"Window":30,"Readers":3,"Requests":23984,"Decisions":39251,"Probes":8,"Elapsed":30001831667,"P95":5302959,"P99":6682667,"Drain":93405500,"RSSKiB":[266320,246928,249344],"Clients":19,"AuditRows":1184915,"AuditBytes":267665408,"WALBytes":451805160}
+    scale_test.go:240: r250 observed after commit response in 2.446541ms
+    scale_test.go:240: r251 observed after commit response in 3.185667ms
+    scale_test.go:240: r252 observed after commit response in 1.809ms
+    scale_test.go:240: r253 observed after commit response in 1.606959ms
+    scale_test.go:240: r254 observed after commit response in 1.426041ms
+    scale_test.go:240: r255 observed after commit response in 1.493583ms
+    scale_test.go:240: r256 observed after commit response in 1.250792ms
+    scale_test.go:240: r257 observed after commit response in 1.1955ms
+    scale_test.go:240: elapsed=30.002386416s requests=23984 decisions=39244 rps=799.4 p95=5.850458ms p99=6.9015ms errors=0 writes=8 write_latencies=[933.167µs 1.047167ms 1.151417ms 1.378416ms 1.48ms 2.136125ms 2.283959ms 3.126ms]
+    scale_test.go:241: pg_clients=19 pid/rss_KiB/cpu_time
+        20420 266320   2:33.74
+        20424 246960   2:12.65
+        20426 249344   3:06.07
+    scale_test.go:241: scale_sample {"Window":31,"Readers":3,"Requests":23984,"Decisions":39244,"Probes":8,"Elapsed":30002386416,"P95":5850458,"P99":6901500,"Drain":93349667,"RSSKiB":[266320,246960,249344],"Clients":19,"AuditRows":1224167,"AuditBytes":276471808,"WALBytes":495090192}
+    scale_test.go:240: r258 observed after commit response in 5.205917ms
+    scale_test.go:240: r259 observed after commit response in 1.81ms
+    scale_test.go:240: r260 observed after commit response in 1.836333ms
+    scale_test.go:240: r261 observed after commit response in 1.805958ms
+    scale_test.go:240: r262 observed after commit response in 2.5945ms
+    scale_test.go:240: r263 observed after commit response in 1.804667ms
+    scale_test.go:240: r264 observed after commit response in 1.5055ms
+    scale_test.go:240: r265 observed after commit response in 1.372125ms
+    scale_test.go:240: elapsed=30.001115709s requests=23984 decisions=39244 rps=799.4 p95=6.115125ms p99=7.545417ms errors=0 writes=8 write_latencies=[1.04225ms 1.300375ms 1.319375ms 1.358417ms 1.426958ms 1.624208ms 1.8465ms 3.3085ms]
+    scale_test.go:241: pg_clients=19 pid/rss_KiB/cpu_time
+        20420 266336   2:38.64
+        20424 246992   2:16.89
+        20426 249392   3:12.16
+    scale_test.go:241: scale_sample {"Window":32,"Readers":3,"Requests":23984,"Decisions":39244,"Probes":8,"Elapsed":30001115709,"P95":6115125,"P99":7545417,"Drain":131434000,"RSSKiB":[266336,246992,249392],"Clients":19,"AuditRows":1263419,"AuditBytes":285327360,"WALBytes":508642928}
+    scale_test.go:240: r266 observed after commit response in 2.644417ms
+    scale_test.go:240: r267 observed after commit response in 1.770459ms
+    scale_test.go:240: r268 observed after commit response in 1.925ms
+    scale_test.go:240: r269 observed after commit response in 1.947291ms
+    scale_test.go:240: r270 observed after commit response in 1.6335ms
+    scale_test.go:240: r271 observed after commit response in 1.572125ms
+    scale_test.go:240: r272 observed after commit response in 1.922ms
+    scale_test.go:240: r273 observed after commit response in 1.356709ms
+    scale_test.go:240: elapsed=30.001803375s requests=23984 decisions=39251 rps=799.4 p95=5.723334ms p99=6.97ms errors=0 writes=8 write_latencies=[1.16525ms 1.444ms 1.505875ms 1.531917ms 1.577333ms 1.604ms 2.11275ms 3.250833ms]
+    scale_test.go:241: pg_clients=19 pid/rss_KiB/cpu_time
+        20420 266368   2:43.65
+        20424 246992   2:21.23
+        20426 249392   3:18.21
+    scale_test.go:241: scale_sample {"Window":33,"Readers":3,"Requests":23984,"Decisions":39251,"Probes":8,"Elapsed":30001803375,"P95":5723334,"P99":6970000,"Drain":130045333,"RSSKiB":[266368,246992,249392],"Clients":19,"AuditRows":1302678,"AuditBytes":294281216,"WALBytes":522298096}
+    scale_test.go:240: r274 observed after commit response in 2.08425ms
+    scale_test.go:240: r275 observed after commit response in 2.056333ms
+    scale_test.go:240: r276 observed after commit response in 1.455084ms
+    scale_test.go:240: r277 observed after commit response in 1.372375ms
+    scale_test.go:240: r278 observed after commit response in 1.408542ms
+    scale_test.go:240: r279 observed after commit response in 1.472958ms
+    scale_test.go:240: r280 observed after commit response in 1.261625ms
+    scale_test.go:240: r281 observed after commit response in 875.791µs
+    scale_test.go:240: elapsed=30.0010655s requests=23920 decisions=39138 rps=797.3 p95=5.922583ms p99=7.834708ms errors=0 writes=8 write_latencies=[1.102709ms 1.208833ms 1.260041ms 1.402458ms 1.482333ms 1.551ms 2.026125ms 2.935166ms]
+    scale_test.go:241: pg_clients=19 pid/rss_KiB/cpu_time
+        20420 266320   2:47.99
+        20424 247008   2:24.99
+        20426 249360   3:23.48
+    scale_test.go:241: scale_sample {"Window":34,"Readers":3,"Requests":23920,"Decisions":39138,"Probes":8,"Elapsed":30001065500,"P95":5922583,"P99":7834708,"Drain":74818250,"RSSKiB":[266320,247008,249360],"Clients":19,"AuditRows":1341824,"AuditBytes":303087616,"WALBytes":535806496}
+    scale_test.go:240: r282 observed after commit response in 1.601708ms
+    scale_test.go:240: r283 observed after commit response in 1.400584ms
+    scale_test.go:240: r284 observed after commit response in 1.28725ms
+    scale_test.go:240: r285 observed after commit response in 1.258833ms
+    scale_test.go:240: r286 observed after commit response in 1.235291ms
+    scale_test.go:240: r287 observed after commit response in 1.157459ms
+    scale_test.go:240: r288 observed after commit response in 1.218458ms
+    scale_test.go:240: r289 observed after commit response in 1.241041ms
+    scale_test.go:240: elapsed=30.001186083s requests=23984 decisions=39251 rps=799.4 p95=5.697709ms p99=7.161167ms errors=0 writes=8 write_latencies=[882.167µs 916.25µs 946.625µs 1.019958ms 1.049125ms 1.126083ms 1.172625ms 1.698959ms]
+    scale_test.go:241: pg_clients=19 pid/rss_KiB/cpu_time
+        20420 266320   2:52.01
+        20424 247024   2:28.34
+        20426 249360   3:28.24
+    scale_test.go:241: scale_sample {"Window":35,"Readers":3,"Requests":23984,"Decisions":39251,"Probes":8,"Elapsed":30001186083,"P95":5697709,"P99":7161167,"Drain":87684167,"RSSKiB":[266320,247024,249360],"Clients":19,"AuditRows":1381083,"AuditBytes":311861248,"WALBytes":549326280}
+    scale_test.go:240: r290 observed after commit response in 1.922208ms
+    scale_test.go:240: r291 observed after commit response in 2.075875ms
+    scale_test.go:240: r292 observed after commit response in 1.509875ms
+    scale_test.go:240: r293 observed after commit response in 1.443584ms
+    scale_test.go:240: r294 observed after commit response in 1.444709ms
+    scale_test.go:240: r295 observed after commit response in 1.410875ms
+    scale_test.go:240: r296 observed after commit response in 1.168958ms
+    scale_test.go:240: r297 observed after commit response in 1.534208ms
+    scale_test.go:240: elapsed=30.001176208s requests=23941 decisions=39180 rps=798.0 p95=5.953083ms p99=7.746125ms errors=0 writes=8 write_latencies=[908.792µs 987.833µs 1.043958ms 1.277291ms 1.37375ms 1.387083ms 1.812125ms 2.012041ms]
+    scale_test.go:241: pg_clients=19 pid/rss_KiB/cpu_time
+        20420 266320   2:56.09
+        20424 247024   2:31.89
+        20426 249360   3:33.03
+    scale_test.go:241: scale_sample {"Window":36,"Readers":3,"Requests":23941,"Decisions":39180,"Probes":8,"Elapsed":30001176208,"P95":5953083,"P99":7746125,"Drain":85552625,"RSSKiB":[266320,247024,249360],"Clients":19,"AuditRows":1420271,"AuditBytes":320643072,"WALBytes":562840448}
+    scale_test.go:240: r298 observed after commit response in 2.541542ms
+    scale_test.go:240: r299 observed after commit response in 1.2035ms
+    scale_test.go:240: r300 observed after commit response in 1.672291ms
+    scale_test.go:240: r301 observed after commit response in 1.406125ms
+    scale_test.go:240: r302 observed after commit response in 1.205917ms
+    scale_test.go:240: r303 observed after commit response in 1.192958ms
+    scale_test.go:240: r304 observed after commit response in 1.230625ms
+    scale_test.go:240: r305 observed after commit response in 1.278166ms
+    scale_test.go:240: elapsed=30.000746166s requests=23984 decisions=39244 rps=799.4 p95=5.476958ms p99=6.564542ms errors=0 writes=8 write_latencies=[971.5µs 1.007458ms 1.080625ms 1.128959ms 1.245292ms 1.331875ms 1.69325ms 2.214709ms]
+    scale_test.go:241: pg_clients=19 pid/rss_KiB/cpu_time
+        20420 266320   3:00.20
+        20424 247040   2:35.55
+        20426 249360   3:37.98
+    scale_test.go:241: scale_sample {"Window":37,"Readers":3,"Requests":23984,"Decisions":39244,"Probes":8,"Elapsed":30000746166,"P95":5476958,"P99":6564542,"Drain":89674000,"RSSKiB":[266320,247040,249360],"Clients":19,"AuditRows":1459523,"AuditBytes":329564160,"WALBytes":576395504}
+    scale_test.go:240: r306 observed after commit response in 2.355958ms
+    scale_test.go:240: r307 observed after commit response in 1.652583ms
+    scale_test.go:240: r308 observed after commit response in 1.474084ms
+    scale_test.go:240: r309 observed after commit response in 2.66725ms
+    scale_test.go:240: r310 observed after commit response in 1.526709ms
+    scale_test.go:240: r311 observed after commit response in 2.403542ms
+    scale_test.go:240: r312 observed after commit response in 1.446166ms
+    scale_test.go:240: r313 observed after commit response in 1.40975ms
+    scale_test.go:240: elapsed=30.001235792s requests=23968 decisions=39221 rps=798.9 p95=5.339209ms p99=6.011958ms errors=0 writes=8 write_latencies=[1.185792ms 1.226042ms 1.250333ms 1.306167ms 1.388208ms 1.522208ms 1.668125ms 2.602917ms]
+    scale_test.go:241: pg_clients=19 pid/rss_KiB/cpu_time
+        20420 266320   3:04.57
+        20424 247056   2:39.42
+        20426 249360   3:43.12
+    scale_test.go:241: scale_sample {"Window":38,"Readers":3,"Requests":23968,"Decisions":39221,"Probes":8,"Elapsed":30001235792,"P95":5339209,"P99":6011958,"Drain":83423875,"RSSKiB":[266320,247056,249360],"Clients":19,"AuditRows":1498752,"AuditBytes":338362368,"WALBytes":589929768}
+    scale_test.go:240: r314 observed after commit response in 2.358416ms
+    scale_test.go:240: r315 observed after commit response in 1.731125ms
+    scale_test.go:240: r316 observed after commit response in 1.711542ms
+    scale_test.go:240: r317 observed after commit response in 1.6635ms
+    scale_test.go:240: r318 observed after commit response in 1.433084ms
+    scale_test.go:240: r319 observed after commit response in 1.452292ms
+    scale_test.go:240: r320 observed after commit response in 1.34325ms
+    scale_test.go:240: r321 observed after commit response in 1.429583ms
+    scale_test.go:240: elapsed=30.00074025s requests=23984 decisions=39244 rps=799.4 p95=5.45075ms p99=6.241958ms errors=0 writes=8 write_latencies=[1.136ms 1.221125ms 1.342792ms 1.363292ms 1.446791ms 1.457791ms 1.896667ms 2.977917ms]
+    scale_test.go:241: pg_clients=19 pid/rss_KiB/cpu_time
+        20420 266320   3:08.91
+        20424 247056   2:43.28
+        20426 249392   3:48.32
+    scale_test.go:241: scale_sample {"Window":39,"Readers":3,"Requests":23984,"Decisions":39244,"Probes":8,"Elapsed":30000740250,"P95":5450750,"P99":6241958,"Drain":86552375,"RSSKiB":[266320,247056,249392],"Clients":19,"AuditRows":1538004,"AuditBytes":347029504,"WALBytes":603864920}
+    scale_test.go:240: r322 observed after commit response in 1.854583ms
+    scale_test.go:240: r323 observed after commit response in 1.622083ms
+    scale_test.go:240: r324 observed after commit response in 1.611792ms
+    scale_test.go:240: r325 observed after commit response in 1.466125ms
+    scale_test.go:240: r326 observed after commit response in 1.266166ms
+    scale_test.go:240: r327 observed after commit response in 1.014916ms
+    scale_test.go:240: r328 observed after commit response in 1.127916ms
+    scale_test.go:240: r329 observed after commit response in 2.196625ms
+    scale_test.go:240: elapsed=30.001117625s requests=23984 decisions=39244 rps=799.4 p95=5.637834ms p99=6.868667ms errors=0 writes=8 write_latencies=[833.25µs 881.542µs 937.875µs 1.079334ms 1.151833ms 1.230792ms 1.258084ms 2.367583ms]
+    scale_test.go:241: pg_clients=19 pid/rss_KiB/cpu_time
+        20420 266320   3:13.19
+        20424 247056   2:47.05
+        20426 249392   3:53.39
+    scale_test.go:241: scale_sample {"Window":40,"Readers":3,"Requests":23984,"Decisions":39244,"Probes":8,"Elapsed":30001117625,"P95":5637834,"P99":6868667,"Drain":84076500,"RSSKiB":[266320,247056,249392],"Clients":19,"AuditRows":1577256,"AuditBytes":355860480,"WALBytes":617623728}
+    scale_test.go:240: r330 observed after commit response in 2.185125ms
+    scale_test.go:240: r331 observed after commit response in 1.652375ms
+    scale_test.go:240: r332 observed after commit response in 2.602333ms
+    scale_test.go:240: r333 observed after commit response in 1.468458ms
+    scale_test.go:240: r334 observed after commit response in 1.207875ms
+    scale_test.go:240: r335 observed after commit response in 1.073958ms
+    scale_test.go:240: r336 observed after commit response in 2.217916ms
+    scale_test.go:240: r337 observed after commit response in 1.330875ms
+    scale_test.go:240: elapsed=30.001213875s requests=23984 decisions=39251 rps=799.4 p95=5.278792ms p99=6.429625ms errors=0 writes=8 write_latencies=[849.333µs 909.125µs 950.042µs 1.158541ms 1.299292ms 1.38825ms 1.5065ms 2.691292ms]
+    scale_test.go:241: pg_clients=19 pid/rss_KiB/cpu_time
+        20420 266320   3:17.34
+        20424 247056   2:50.78
+        20426 249392   3:58.45
+    scale_test.go:241: scale_sample {"Window":41,"Readers":3,"Requests":23984,"Decisions":39251,"Probes":8,"Elapsed":30001213875,"P95":5278792,"P99":6429625,"Drain":84353500,"RSSKiB":[266320,247056,249392],"Clients":19,"AuditRows":1616515,"AuditBytes":364773376,"WALBytes":631298320}
+    scale_test.go:240: r338 observed after commit response in 2.465125ms
+    scale_test.go:240: r339 observed after commit response in 1.765541ms
+    scale_test.go:240: r340 observed after commit response in 1.54975ms
+    scale_test.go:240: r341 observed after commit response in 1.427375ms
+    scale_test.go:240: r342 observed after commit response in 1.438792ms
+    scale_test.go:240: r343 observed after commit response in 1.414625ms
+    scale_test.go:240: r344 observed after commit response in 2.274084ms
+    scale_test.go:240: r345 observed after commit response in 1.292625ms
+    scale_test.go:240: elapsed=30.001168167s requests=23984 decisions=39244 rps=799.4 p95=6.144584ms p99=7.161584ms errors=0 writes=8 write_latencies=[1.109208ms 1.124583ms 1.158459ms 1.252916ms 1.260542ms 1.322834ms 1.51075ms 2.287917ms]
+    scale_test.go:241: pg_clients=19 pid/rss_KiB/cpu_time
+        20420 266336   3:21.56
+        20424 247056   2:54.53
+        20426 249392   4:03.54
+    scale_test.go:241: scale_sample {"Window":42,"Readers":3,"Requests":23984,"Decisions":39244,"Probes":8,"Elapsed":30001168167,"P95":6144584,"P99":7161584,"Drain":79824542,"RSSKiB":[266336,247056,249392],"Clients":19,"AuditRows":1655767,"AuditBytes":373506048,"WALBytes":644834304}
+    scale_test.go:240: r346 observed after commit response in 1.923041ms
+    scale_test.go:240: r347 observed after commit response in 1.788916ms
+    scale_test.go:240: r348 observed after commit response in 1.254833ms
+    scale_test.go:240: r349 observed after commit response in 1.351667ms
+    scale_test.go:240: r350 observed after commit response in 1.405458ms
+    scale_test.go:240: r351 observed after commit response in 1.221709ms
+    scale_test.go:240: r352 observed after commit response in 1.12025ms
+    scale_test.go:240: r353 observed after commit response in 1.978917ms
+    scale_test.go:240: elapsed=30.000781083s requests=23919 decisions=39144 rps=797.3 p95=6.352542ms p99=7.333792ms errors=0 writes=8 write_latencies=[887.084µs 1.01475ms 1.02575ms 1.035ms 1.073792ms 1.116916ms 1.482916ms 2.255417ms]
+    scale_test.go:241: pg_clients=19 pid/rss_KiB/cpu_time
+        20420 266336   3:25.89
+        20424 247056   2:58.37
+        20426 249392   4:08.77
+    scale_test.go:241: scale_sample {"Window":43,"Readers":3,"Requests":23919,"Decisions":39144,"Probes":8,"Elapsed":30000781083,"P95":6352542,"P99":7333792,"Drain":89236583,"RSSKiB":[266336,247056,249392],"Clients":19,"AuditRows":1694919,"AuditBytes":382328832,"WALBytes":658347568}
+    scale_test.go:240: r354 observed after commit response in 2.570708ms
+    scale_test.go:240: r355 observed after commit response in 3.193292ms
+    scale_test.go:240: r356 observed after commit response in 1.888041ms
+    scale_test.go:240: r357 observed after commit response in 1.507167ms
+    scale_test.go:240: r358 observed after commit response in 1.693875ms
+    scale_test.go:240: r359 observed after commit response in 1.565709ms
+    scale_test.go:240: r360 observed after commit response in 1.49975ms
+    scale_test.go:240: r361 observed after commit response in 1.315834ms
+    scale_test.go:240: elapsed=30.002120125s requests=23984 decisions=39251 rps=799.4 p95=6.267416ms p99=7.30025ms errors=0 writes=8 write_latencies=[1.125083ms 1.195916ms 1.325834ms 1.365625ms 1.693375ms 2.37775ms 2.503959ms 2.858375ms]
+    scale_test.go:241: pg_clients=19 pid/rss_KiB/cpu_time
+        20420 266352   3:30.56
+        20424 247056   3:02.51
+        20426 249408   4:14.57
+    scale_test.go:241: scale_sample {"Window":44,"Readers":3,"Requests":23984,"Decisions":39251,"Probes":8,"Elapsed":30002120125,"P95":6267416,"P99":7300250,"Drain":82508625,"RSSKiB":[266352,247056,249408],"Clients":19,"AuditRows":1734178,"AuditBytes":391168000,"WALBytes":671898808}
+    scale_test.go:240: r362 observed after commit response in 2.608125ms
+    scale_test.go:240: r363 observed after commit response in 1.798708ms
+    scale_test.go:240: r364 observed after commit response in 1.757958ms
+    scale_test.go:240: r365 observed after commit response in 1.49725ms
+    scale_test.go:240: r366 observed after commit response in 1.459834ms
+    scale_test.go:240: r367 observed after commit response in 1.397666ms
+    scale_test.go:240: r368 observed after commit response in 2.151458ms
+    scale_test.go:240: r369 observed after commit response in 1.301583ms
+    scale_test.go:240: elapsed=30.001185291s requests=23984 decisions=39244 rps=799.4 p95=5.490625ms p99=6.422041ms errors=0 writes=8 write_latencies=[1.145917ms 1.163084ms 1.179708ms 1.227334ms 1.361333ms 1.39575ms 1.905833ms 2.221666ms]
+    scale_test.go:241: pg_clients=19 pid/rss_KiB/cpu_time
+        20420 266368   3:34.95
+        20424 247072   3:06.39
+        20426 249424   4:19.83
+    scale_test.go:241: scale_sample {"Window":45,"Readers":3,"Requests":23984,"Decisions":39244,"Probes":8,"Elapsed":30001185291,"P95":5490625,"P99":6422041,"Drain":48298209,"RSSKiB":[266368,247072,249424],"Clients":19,"AuditRows":1773430,"AuditBytes":400007168,"WALBytes":685455680}
+    scale_test.go:240: r370 observed after commit response in 2.346834ms
+    scale_test.go:240: r371 observed after commit response in 1.859334ms
+    scale_test.go:240: r372 observed after commit response in 1.420583ms
+    scale_test.go:240: r373 observed after commit response in 1.345959ms
+    scale_test.go:240: r374 observed after commit response in 1.571125ms
+    scale_test.go:240: r375 observed after commit response in 1.270625ms
+    scale_test.go:240: r376 observed after commit response in 3.382333ms
+    scale_test.go:240: r377 observed after commit response in 1.444375ms
+    scale_test.go:240: elapsed=30.001157542s requests=23984 decisions=39251 rps=799.4 p95=5.391167ms p99=6.333125ms errors=0 writes=8 write_latencies=[1.077875ms 1.167209ms 1.167708ms 1.20975ms 1.550083ms 1.551375ms 2.071333ms 2.248208ms]
+    scale_test.go:241: pg_clients=19 pid/rss_KiB/cpu_time
+        20420 266384   3:39.24
+        20424 247072   3:10.17
+        20426 249424   4:25.17
+    scale_test.go:241: scale_sample {"Window":46,"Readers":3,"Requests":23984,"Decisions":39251,"Probes":8,"Elapsed":30001157542,"P95":5391167,"P99":6333125,"Drain":120743458,"RSSKiB":[266384,247072,249424],"Clients":19,"AuditRows":1812689,"AuditBytes":408780800,"WALBytes":698984192}
+    scale_test.go:240: r378 observed after commit response in 2.229042ms
+    scale_test.go:240: r379 observed after commit response in 1.492333ms
+    scale_test.go:240: r380 observed after commit response in 1.441375ms
+    scale_test.go:240: r381 observed after commit response in 1.922416ms
+    scale_test.go:240: r382 observed after commit response in 1.608417ms
+    scale_test.go:240: r383 observed after commit response in 1.792458ms
+    scale_test.go:240: r384 observed after commit response in 1.573834ms
+    scale_test.go:240: r385 observed after commit response in 1.275041ms
+    scale_test.go:240: elapsed=30.001190125s requests=23984 decisions=39244 rps=799.4 p95=5.95975ms p99=7.1945ms errors=0 writes=8 write_latencies=[1.126042ms 1.237042ms 1.244792ms 1.328375ms 1.405292ms 1.900167ms 2.086209ms 3.0135ms]
+    scale_test.go:241: pg_clients=19 pid/rss_KiB/cpu_time
+        20420 266384   3:44.01
+        20424 247088   3:14.36
+        20426 249424   4:30.99
+    scale_test.go:241: scale_sample {"Window":47,"Readers":3,"Requests":23984,"Decisions":39244,"Probes":8,"Elapsed":30001190125,"P95":5959750,"P99":7194500,"Drain":51735625,"RSSKiB":[266384,247088,249424],"Clients":19,"AuditRows":1851941,"AuditBytes":417701888,"WALBytes":712540864}
+    scale_test.go:240: r386 observed after commit response in 2.829167ms
+    scale_test.go:240: r387 observed after commit response in 1.739334ms
+    scale_test.go:240: r388 observed after commit response in 1.812958ms
+    scale_test.go:240: r389 observed after commit response in 1.78025ms
+    scale_test.go:240: r390 observed after commit response in 1.481209ms
+    scale_test.go:240: r391 observed after commit response in 3.196833ms
+    scale_test.go:240: r392 observed after commit response in 1.3975ms
+    scale_test.go:240: r393 observed after commit response in 1.454125ms
+    scale_test.go:240: elapsed=30.001144584s requests=23984 decisions=39244 rps=799.4 p95=5.706541ms p99=6.59475ms errors=0 writes=8 write_latencies=[1.15125ms 1.188083ms 1.244916ms 1.455458ms 1.562375ms 1.5715ms 1.589916ms 2.755583ms]
+    scale_test.go:241: pg_clients=19 pid/rss_KiB/cpu_time
+        20420 266384   3:49.13
+        20424 247088   3:18.87
+        20426 249456   4:37.26
+    scale_test.go:241: scale_sample {"Window":48,"Readers":3,"Requests":23984,"Decisions":39244,"Probes":8,"Elapsed":30001144584,"P95":5706541,"P99":6594750,"Drain":89266416,"RSSKiB":[266384,247088,249456],"Clients":19,"AuditRows":1891193,"AuditBytes":426590208,"WALBytes":726122976}
+    scale_test.go:240: r394 observed after commit response in 2.505875ms
+    scale_test.go:240: r395 observed after commit response in 1.765083ms
+    scale_test.go:240: r396 observed after commit response in 1.868541ms
+    scale_test.go:240: r397 observed after commit response in 1.590583ms
+    scale_test.go:240: r398 observed after commit response in 1.39225ms
+    scale_test.go:240: r399 observed after commit response in 2.887166ms
+    scale_test.go:240: r400 observed after commit response in 1.416042ms
+    scale_test.go:240: r401 observed after commit response in 1.387125ms
+    scale_test.go:240: elapsed=30.001151042s requests=23955 decisions=39201 rps=798.5 p95=5.736125ms p99=6.693833ms errors=0 writes=8 write_latencies=[1.087708ms 1.145167ms 1.231959ms 1.419333ms 1.475417ms 1.56075ms 1.61725ms 2.937666ms]
+    scale_test.go:241: pg_clients=19 pid/rss_KiB/cpu_time
+        20420 266384   3:54.22
+        20424 247088   3:23.30
+        20426 249456   4:43.56
+    scale_test.go:241: scale_sample {"Window":49,"Readers":3,"Requests":23955,"Decisions":39201,"Probes":8,"Elapsed":30001151042,"P95":5736125,"P99":6693833,"Drain":85579000,"RSSKiB":[266384,247088,249456],"Clients":19,"AuditRows":1930402,"AuditBytes":435347456,"WALBytes":745993136}
+    scale_test.go:240: r402 observed after commit response in 2.544917ms
+    scale_test.go:240: r403 observed after commit response in 1.967959ms
+    scale_test.go:240: r404 observed after commit response in 2.068959ms
+    scale_test.go:240: r405 observed after commit response in 1.513792ms
+    scale_test.go:240: r406 observed after commit response in 1.465458ms
+    scale_test.go:240: r407 observed after commit response in 2.006958ms
+    scale_test.go:240: r408 observed after commit response in 1.316875ms
+    scale_test.go:240: r409 observed after commit response in 1.299917ms
+    scale_test.go:240: elapsed=30.001156375s requests=23984 decisions=39244 rps=799.4 p95=4.917375ms p99=6.187042ms errors=0 writes=8 write_latencies=[1.126709ms 1.155917ms 1.265791ms 1.282875ms 1.535083ms 1.598ms 1.628166ms 2.575291ms]
+    scale_test.go:241: pg_clients=19 pid/rss_KiB/cpu_time
+        20420 266432   3:59.27
+        20424 247088   3:27.59
+        20426 249456   4:49.76
+    scale_test.go:241: scale_sample {"Window":50,"Readers":3,"Requests":23984,"Decisions":39244,"Probes":8,"Elapsed":30001156375,"P95":4917375,"P99":6187042,"Drain":85758667,"RSSKiB":[266432,247088,249456],"Clients":19,"AuditRows":1969654,"AuditBytes":444178432,"WALBytes":759764552}
+    scale_test.go:240: r410 observed after commit response in 2.3055ms
+    scale_test.go:240: r411 observed after commit response in 1.841417ms
+    scale_test.go:240: r412 observed after commit response in 1.359ms
+    scale_test.go:240: r413 observed after commit response in 1.547ms
+    scale_test.go:240: r414 observed after commit response in 1.429666ms
+    scale_test.go:240: r415 observed after commit response in 1.176458ms
+    scale_test.go:240: r416 observed after commit response in 1.72475ms
+    scale_test.go:240: r417 observed after commit response in 1.4835ms
+    scale_test.go:240: elapsed=30.000901584s requests=23984 decisions=39244 rps=799.4 p95=6.200584ms p99=7.400417ms errors=0 writes=8 write_latencies=[998.667µs 1.070791ms 1.093375ms 1.11575ms 1.295041ms 1.430625ms 1.6745ms 2.387292ms]
+    scale_test.go:241: pg_clients=19 pid/rss_KiB/cpu_time
+        20420 266496   4:03.97
+        20424 247088   3:31.59
+        20426 249472   4:55.64
+    scale_test.go:241: scale_sample {"Window":51,"Readers":3,"Requests":23984,"Decisions":39244,"Probes":8,"Elapsed":30000901584,"P95":6200584,"P99":7400417,"Drain":92903000,"RSSKiB":[266496,247088,249472],"Clients":19,"AuditRows":2008906,"AuditBytes":453033984,"WALBytes":773388392}
+    scale_test.go:240: r418 observed after commit response in 2.545041ms
+    scale_test.go:240: r419 observed after commit response in 1.972958ms
+    scale_test.go:240: r420 observed after commit response in 1.721084ms
+    scale_test.go:240: r421 observed after commit response in 1.505167ms
+    scale_test.go:240: r422 observed after commit response in 1.5495ms
+    scale_test.go:240: r423 observed after commit response in 1.643083ms
+    scale_test.go:240: r424 observed after commit response in 1.314458ms
+    scale_test.go:240: r425 observed after commit response in 1.3385ms
+    scale_test.go:240: elapsed=30.000562166s requests=23984 decisions=39251 rps=799.5 p95=5.215ms p99=6.525625ms errors=0 writes=8 write_latencies=[1.084083ms 1.167959ms 1.199584ms 1.43575ms 1.492416ms 1.608417ms 1.928875ms 2.612125ms]
+    scale_test.go:241: pg_clients=19 pid/rss_KiB/cpu_time
+        20420 266496   4:08.48
+        20424 247088   3:35.64
+        20426 249472   5:01.12
+    scale_test.go:241: scale_sample {"Window":52,"Readers":3,"Requests":23984,"Decisions":39251,"Probes":8,"Elapsed":30000562166,"P95":5215000,"P99":6525625,"Drain":89295875,"RSSKiB":[266496,247088,249472],"Clients":19,"AuditRows":2048165,"AuditBytes":461881344,"WALBytes":786938680}
+    scale_test.go:240: r426 observed after commit response in 2.310042ms
+    scale_test.go:240: r427 observed after commit response in 1.370459ms
+    scale_test.go:240: r428 observed after commit response in 1.766292ms
+    scale_test.go:240: r429 observed after commit response in 1.478125ms
+    scale_test.go:240: r430 observed after commit response in 1.334375ms
+    scale_test.go:240: r431 observed after commit response in 1.214875ms
+    scale_test.go:240: r432 observed after commit response in 1.930375ms
+    scale_test.go:240: r433 observed after commit response in 2.403791ms
+    scale_test.go:240: elapsed=30.001199s requests=23984 decisions=39244 rps=799.4 p95=5.776792ms p99=6.771584ms errors=0 writes=8 write_latencies=[949µs 1.109875ms 1.149417ms 1.173417ms 1.252375ms 1.298ms 1.58875ms 2.298166ms]
+    scale_test.go:241: pg_clients=19 pid/rss_KiB/cpu_time
+        20420 266496   4:12.85
+        20424 247088   3:39.51
+        20426 249488   5:06.51
+    scale_test.go:241: scale_sample {"Window":53,"Readers":3,"Requests":23984,"Decisions":39244,"Probes":8,"Elapsed":30001199000,"P95":5776792,"P99":6771584,"Drain":47973583,"RSSKiB":[266496,247088,249488],"Clients":19,"AuditRows":2087417,"AuditBytes":470769664,"WALBytes":800566320}
+    scale_test.go:240: r434 observed after commit response in 2.04475ms
+    scale_test.go:240: r435 observed after commit response in 2.052709ms
+    scale_test.go:240: r436 observed after commit response in 1.930125ms
+    scale_test.go:240: r437 observed after commit response in 1.561625ms
+    scale_test.go:240: r438 observed after commit response in 1.698042ms
+    scale_test.go:240: r439 observed after commit response in 2.348792ms
+    scale_test.go:240: r440 observed after commit response in 1.607334ms
+    scale_test.go:240: r441 observed after commit response in 1.242708ms
+    scale_test.go:240: elapsed=30.001201291s requests=23936 decisions=39168 rps=797.8 p95=5.793834ms p99=6.847542ms errors=0 writes=8 write_latencies=[1.110209ms 1.267791ms 1.400959ms 1.4125ms 1.590875ms 1.625791ms 1.879625ms 3.046792ms]
+    scale_test.go:241: pg_clients=19 pid/rss_KiB/cpu_time
+        20420 266496   4:17.34
+        20424 247088   3:43.31
+        20426 249488   5:11.90
+    scale_test.go:241: scale_sample {"Window":54,"Readers":3,"Requests":23936,"Decisions":39168,"Probes":8,"Elapsed":30001201291,"P95":5793834,"P99":6847542,"Drain":84427042,"RSSKiB":[266496,247088,249488],"Clients":19,"AuditRows":2126593,"AuditBytes":479584256,"WALBytes":814098920}
+    scale_test.go:240: r442 observed after commit response in 2.249959ms
+    scale_test.go:240: r443 observed after commit response in 1.724875ms
+    scale_test.go:240: r444 observed after commit response in 1.573458ms
+    scale_test.go:240: r445 observed after commit response in 1.602666ms
+    scale_test.go:240: r446 observed after commit response in 1.566458ms
+    scale_test.go:240: r447 observed after commit response in 1.319625ms
+    scale_test.go:240: r448 observed after commit response in 1.455584ms
+    scale_test.go:240: r449 observed after commit response in 1.359917ms
+    scale_test.go:240: elapsed=30.00051425s requests=23984 decisions=39251 rps=799.5 p95=6.000584ms p99=7.213833ms errors=0 writes=8 write_latencies=[1.238125ms 1.289209ms 1.349459ms 1.388291ms 1.444917ms 1.469333ms 1.861375ms 2.544291ms]
+    scale_test.go:241: pg_clients=19 pid/rss_KiB/cpu_time
+        20420 266496   4:22.18
+        20424 247120   3:47.35
+        20426 249488   5:17.80
+    scale_test.go:241: scale_sample {"Window":55,"Readers":3,"Requests":23984,"Decisions":39251,"Probes":8,"Elapsed":30000514250,"P95":6000584,"P99":7213833,"Drain":91245042,"RSSKiB":[266496,247120,249488],"Clients":19,"AuditRows":2165852,"AuditBytes":488439808,"WALBytes":827651272}
+    scale_test.go:240: r450 observed after commit response in 2.503041ms
+    scale_test.go:240: r451 observed after commit response in 1.951875ms
+    scale_test.go:240: r452 observed after commit response in 1.851209ms
+    scale_test.go:240: r453 observed after commit response in 1.709291ms
+    scale_test.go:240: r454 observed after commit response in 1.616083ms
+    scale_test.go:240: r455 observed after commit response in 2.532ms
+    scale_test.go:240: r456 observed after commit response in 1.64875ms
+    scale_test.go:240: r457 observed after commit response in 1.369ms
+    scale_test.go:240: elapsed=30.001132959s requests=23941 decisions=39173 rps=798.0 p95=4.63425ms p99=5.586459ms errors=0 writes=8 write_latencies=[994.958µs 1.028917ms 1.28475ms 1.329541ms 1.644375ms 1.72375ms 1.738417ms 2.889834ms]
+    scale_test.go:241: pg_clients=19 pid/rss_KiB/cpu_time
+        20420 266512   4:27.41
+        20424 247472   3:51.99
+        20426 249504   5:24.21
+    scale_test.go:241: scale_sample {"Window":56,"Readers":3,"Requests":23941,"Decisions":39173,"Probes":8,"Elapsed":30001132959,"P95":4634250,"P99":5586459,"Drain":91427125,"RSSKiB":[266512,247472,249504],"Clients":19,"AuditRows":2205033,"AuditBytes":497295360,"WALBytes":841189848}
+    scale_test.go:240: r458 observed after commit response in 1.969333ms
+    scale_test.go:240: r459 observed after commit response in 1.664042ms
+    scale_test.go:240: r460 observed after commit response in 1.542542ms
+    scale_test.go:240: r461 observed after commit response in 1.271541ms
+    scale_test.go:240: r462 observed after commit response in 1.211125ms
+    scale_test.go:240: r463 observed after commit response in 1.361167ms
+    scale_test.go:240: r464 observed after commit response in 1.223208ms
+    scale_test.go:240: r465 observed after commit response in 1.251709ms
+    scale_test.go:240: elapsed=30.000540375s requests=23968 decisions=39221 rps=798.9 p95=4.978958ms p99=6.2815ms errors=0 writes=8 write_latencies=[1.037167ms 1.074416ms 1.205875ms 1.231417ms 1.255417ms 1.418541ms 1.649542ms 2.225791ms]
+    scale_test.go:241: pg_clients=19 pid/rss_KiB/cpu_time
+        20420 266512   4:32.61
+        20424 247488   3:56.45
+        20426 249504   5:30.61
+    scale_test.go:241: scale_sample {"Window":57,"Readers":3,"Requests":23968,"Decisions":39221,"Probes":8,"Elapsed":30000540375,"P95":4978958,"P99":6281500,"Drain":85834666,"RSSKiB":[266512,247488,249504],"Clients":19,"AuditRows":2244262,"AuditBytes":506159104,"WALBytes":854756992}
+    scale_test.go:240: r466 observed after commit response in 2.530875ms
+    scale_test.go:240: r467 observed after commit response in 1.53175ms
+    scale_test.go:240: r468 observed after commit response in 1.861875ms
+    scale_test.go:240: r469 observed after commit response in 1.68925ms
+    scale_test.go:240: r470 observed after commit response in 1.255333ms
+    scale_test.go:240: r471 observed after commit response in 1.438125ms
+    scale_test.go:240: r472 observed after commit response in 1.668708ms
+    scale_test.go:240: r473 observed after commit response in 1.291625ms
+    scale_test.go:240: elapsed=30.001140667s requests=23984 decisions=39244 rps=799.4 p95=5.891375ms p99=6.789625ms errors=0 writes=8 write_latencies=[993.25µs 1.114167ms 1.122542ms 1.386375ms 1.450917ms 1.486209ms 2.883916ms 2.922792ms]
+    scale_test.go:241: pg_clients=19 pid/rss_KiB/cpu_time
+        20420 266512   4:37.77
+        20424 247504   4:00.89
+        20426 249504   5:37.02
+    scale_test.go:241: scale_sample {"Window":58,"Readers":3,"Requests":23984,"Decisions":39244,"Probes":8,"Elapsed":30001140667,"P95":5891375,"P99":6789625,"Drain":91644875,"RSSKiB":[266512,247504,249504],"Clients":19,"AuditRows":2283514,"AuditBytes":515047424,"WALBytes":868321824}
+    scale_test.go:240: r474 observed after commit response in 2.810958ms
+    scale_test.go:240: r475 observed after commit response in 1.6005ms
+    scale_test.go:240: r476 observed after commit response in 1.923ms
+    scale_test.go:240: r477 observed after commit response in 1.588666ms
+    scale_test.go:240: r478 observed after commit response in 1.332834ms
+    scale_test.go:240: r479 observed after commit response in 1.813625ms
+    scale_test.go:240: r480 observed after commit response in 1.5105ms
+    scale_test.go:240: r481 observed after commit response in 1.458958ms
+    scale_test.go:240: elapsed=30.001228042s requests=23984 decisions=39244 rps=799.4 p95=4.821875ms p99=5.876625ms errors=0 writes=8 write_latencies=[1.017917ms 1.159541ms 1.217333ms 1.30475ms 1.431708ms 1.51425ms 2.673625ms 3.182333ms]
+    scale_test.go:241: pg_clients=19 pid/rss_KiB/cpu_time
+        20420 266512   4:42.92
+        20424 247504   4:05.42
+        20426 249552   5:43.39
+    scale_test.go:241: scale_sample {"Window":59,"Readers":3,"Requests":23984,"Decisions":39244,"Probes":8,"Elapsed":30001228042,"P95":4821875,"P99":5876625,"Drain":91614250,"RSSKiB":[266512,247504,249552],"Clients":19,"AuditRows":2322766,"AuditBytes":523935744,"WALBytes":881891072}
+    scale_test.go:240: r482 observed after commit response in 2.876583ms
+    scale_test.go:240: r483 observed after commit response in 1.743917ms
+    scale_test.go:240: r484 observed after commit response in 1.796917ms
+    scale_test.go:240: r485 observed after commit response in 1.392958ms
+    scale_test.go:240: r486 observed after commit response in 1.693667ms
+    scale_test.go:240: r487 observed after commit response in 2.638333ms
+    scale_test.go:240: r488 observed after commit response in 1.602834ms
+    scale_test.go:240: r489 observed after commit response in 1.504875ms
+    scale_test.go:240: elapsed=30.001161792s requests=23968 decisions=39221 rps=798.9 p95=5.675375ms p99=6.725542ms errors=0 writes=8 write_latencies=[1.211042ms 1.242416ms 1.280792ms 1.297375ms 1.390958ms 1.539167ms 1.731125ms 2.863833ms]
+    scale_test.go:241: pg_clients=19 pid/rss_KiB/cpu_time
+        20420 266528   4:48.09
+        20424 247504   4:09.82
+        20426 249552   5:49.78
+    scale_test.go:241: scale_sample {"Window":60,"Readers":3,"Requests":23968,"Decisions":39221,"Probes":8,"Elapsed":30001161792,"P95":5675375,"P99":6725542,"Drain":49431250,"RSSKiB":[266528,247504,249552],"Clients":19,"AuditRows":2361995,"AuditBytes":532807680,"WALBytes":895666640}
+    scale_test.go:249: confirmed 1771125 rows at /api/v1/admin/audit-logs?tenant_id=scale0&limit=2&offset=1771124
+    scale_test.go:249: confirmed 84347 rows at /api/v1/admin/audit-logs?tenant_id=scale1&limit=2&offset=84346
+    scale_test.go:249: confirmed 84363 rows at /api/v1/admin/audit-logs?tenant_id=scale2&limit=2&offset=84362
+    scale_test.go:249: confirmed 84338 rows at /api/v1/admin/audit-logs?tenant_id=scale3&limit=2&offset=84337
+    scale_test.go:249: confirmed 84316 rows at /api/v1/admin/audit-logs?tenant_id=scale4&limit=2&offset=84315
+    scale_test.go:249: confirmed 84353 rows at /api/v1/admin/audit-logs?tenant_id=scale5&limit=2&offset=84352
+    scale_test.go:249: confirmed 84322 rows at /api/v1/admin/audit-logs?tenant_id=scale6&limit=2&offset=84321
+    scale_test.go:249: confirmed 84343 rows at /api/v1/admin/audit-logs?tenant_id=scale7&limit=2&offset=84342
+    scale_test.go:251: confirmed 488 rows at /api/v1/admin/audit-logs/operations?tenant_id=default&limit=2&offset=487
+    scale_test.go:252: 32-edge allow, 10000 wildcard rules, retained=110238 evictions=5
+    scale_test.go:252: 32-edge allow, 10000 wildcard rules, retained=110438 evictions=4
+    scale_test.go:252: 32-edge allow, 10000 wildcard rules, retained=110642 evictions=1
+    scale_test.go:252: confirmed 4 rows at /api/v1/admin/audit-logs?tenant_id=deep&limit=2&offset=3
+    scale_test.go:253: upgrade query confirmed 22 newly reachable roles
+--- PASS: TestScaleCluster (1811.75s)
+PASS
+ok  	github.com/apus-run/authzly/scripts/cluster	1812.166s

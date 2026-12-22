@@ -1,0 +1,14 @@
+DROP TABLE IF EXISTS authz_audit_logs;
+DROP TABLE IF EXISTS authz_attributes;
+DROP TABLE IF EXISTS authz_abac_policies;
+DROP TABLE IF EXISTS authz_abac_schemas;
+DROP TABLE IF EXISTS authz_subject_overrides;
+DROP TABLE IF EXISTS authz_subject_roles;
+DROP TABLE IF EXISTS authz_role_policies;
+DROP TRIGGER IF EXISTS trg_authz_role_inclusion_guard ON authz_role_inclusions;
+DROP FUNCTION IF EXISTS authz_role_inclusion_guard();
+DROP TABLE IF EXISTS authz_role_inclusions;
+DROP TABLE IF EXISTS authz_roles;
+DROP TABLE IF EXISTS authz_policy_state;
+DROP TABLE IF EXISTS authz_apps;
+DROP TABLE IF EXISTS authz_tenants;

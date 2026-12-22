@@ -1,0 +1,50 @@
+# Copy to an operator-controlled file. Fill in the DSN and tenant suites before starting.
+# No shell variable expansion. Supply AUTHZLY_HMAC_KEYS_K1 through the secret manager.
+server:
+  environment: production
+  addr: ":8080"
+  trusted_proxies: []
+  read_header_timeout: 10
+  read_timeout: 30
+  write_timeout: 30
+  idle_timeout: 120
+  max_header_bytes: 1048576
+  grpc:
+    addr: ""  # For a non-loopback gRPC listener also configure tls_cert_file and tls_key_file.
+auth:
+  enabled: true
+  control_permissions: unified
+  hmac:
+    active_key_id: k1
+    keys: {}
+storage:
+  driver: postgres
+db:
+  # Example format with externally supplied credentials and CA
+  # postgresql://authzly@db.internal:5432/authzly?sslmode=verify-full&sslrootcert=/etc/authzly/ca.crt
+  dsn: ""
+  debug: false
+  max_open_conns: 16
+consistency:
+  mode: strict
+  legacy_role_depth: false
+  max_cached_tenants: 1024
+  max_cached_entries: 500000
+  max_concurrent_reloads: 4
+publication:
+  required: true
+  suites:
+    - tenant: default
+      file: /etc/authzly/default/tests.json
+audit:
+  enabled: true
+  mode: required
+  buffer_size: 4096
+  batch_size: 100
+  flush_interval_ms: 500
+migrate:
+  dir: ./migrations
+logger:
+  mode: prod
+  log_level: info
+  encoding: json

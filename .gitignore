@@ -1,0 +1,30 @@
+# Binaries
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+/bin/
+/authzly
+
+# Test & coverage
+*.test
+*.out
+coverage.html
+
+# Go workspace & temp
+go.work
+go.work.sum
+tmp/
+logs/
+*.log
+
+# Local secrets & env
+.env
+.env.local
+configs/*.local.yaml
+
+# IDE & OS
+.vscode/
+.idea/
+.DS_Store

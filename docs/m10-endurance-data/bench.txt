@@ -1,0 +1,42 @@
+goos: darwin
+goarch: arm64
+pkg: github.com/apus-run/authzly/scripts/capacity
+cpu: Apple M4 Pro
+BenchmarkReadReport 	      92	   3198418 ns/op	 209.54 MB/s	 1755868 B/op	    8649 allocs/op
+BenchmarkReadReport 	      99	   3138248 ns/op	 213.56 MB/s	 1755564 B/op	    8647 allocs/op
+BenchmarkReadReport 	      97	   3150455 ns/op	 212.73 MB/s	 1755563 B/op	    8647 allocs/op
+BenchmarkReadReport 	      98	   3134571 ns/op	 213.81 MB/s	 1755563 B/op	    8647 allocs/op
+BenchmarkReadReport 	      97	   3171888 ns/op	 211.29 MB/s	 1755563 B/op	    8647 allocs/op
+BenchmarkReadReport 	      98	   3165716 ns/op	 211.70 MB/s	 1755563 B/op	    8647 allocs/op
+BenchmarkReadReport 	      97	   3165556 ns/op	 211.71 MB/s	 1755563 B/op	    8647 allocs/op
+BenchmarkReadReport 	      94	   3166547 ns/op	 211.65 MB/s	 1755564 B/op	    8647 allocs/op
+BenchmarkReadReport 	      98	   3113239 ns/op	 215.27 MB/s	 1755563 B/op	    8647 allocs/op
+BenchmarkReadReport 	      99	   3142049 ns/op	 213.30 MB/s	 1755564 B/op	    8647 allocs/op
+PASS
+ok  	github.com/apus-run/authzly/scripts/capacity	3.388s
+goos: darwin
+goarch: arm64
+pkg: github.com/apus-run/authzly/internal/repo/cache
+cpu: Apple M4 Pro
+BenchmarkSnapshotCheck/strict         	  268921	      1134 ns/op	    1184 B/op	      15 allocs/op
+BenchmarkSnapshotCheck/strict         	  270510	      1144 ns/op	    1184 B/op	      15 allocs/op
+BenchmarkSnapshotCheck/strict         	  268155	      1148 ns/op	    1184 B/op	      15 allocs/op
+BenchmarkSnapshotCheck/strict         	  267398	      1147 ns/op	    1184 B/op	      15 allocs/op
+BenchmarkSnapshotCheck/strict         	  273494	      1150 ns/op	    1184 B/op	      15 allocs/op
+BenchmarkSnapshotCheck/strict         	  272358	      1143 ns/op	    1184 B/op	      15 allocs/op
+BenchmarkSnapshotCheck/strict         	  278200	      1143 ns/op	    1184 B/op	      15 allocs/op
+BenchmarkSnapshotCheck/strict         	  269955	      1142 ns/op	    1184 B/op	      15 allocs/op
+BenchmarkSnapshotCheck/strict         	  283538	      1148 ns/op	    1184 B/op	      15 allocs/op
+BenchmarkSnapshotCheck/strict         	  276642	      1147 ns/op	    1184 B/op	      15 allocs/op
+BenchmarkSnapshotCheck/event_driven   	  270132	      1105 ns/op	    1184 B/op	      15 allocs/op
+BenchmarkSnapshotCheck/event_driven   	  283122	      1111 ns/op	    1184 B/op	      15 allocs/op
+BenchmarkSnapshotCheck/event_driven   	  285795	      1104 ns/op	    1184 B/op	      15 allocs/op
+BenchmarkSnapshotCheck/event_driven   	  290367	      1098 ns/op	    1184 B/op	      15 allocs/op
+BenchmarkSnapshotCheck/event_driven   	  286893	      1105 ns/op	    1184 B/op	      15 allocs/op
+BenchmarkSnapshotCheck/event_driven   	  280389	      1106 ns/op	    1184 B/op	      15 allocs/op
+BenchmarkSnapshotCheck/event_driven   	  282943	      1105 ns/op	    1184 B/op	      15 allocs/op
+BenchmarkSnapshotCheck/event_driven   	  267226	      1118 ns/op	    1184 B/op	      15 allocs/op
+BenchmarkSnapshotCheck/event_driven   	  276379	      1098 ns/op	    1184 B/op	      15 allocs/op
+BenchmarkSnapshotCheck/event_driven   	  282813	      1116 ns/op	    1184 B/op	      15 allocs/op
+PASS
+ok  	github.com/apus-run/authzly/internal/repo/cache	6.745s

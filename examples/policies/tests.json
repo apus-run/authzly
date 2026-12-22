@@ -1,0 +1,30 @@
+{
+  "bindings": [{"subject": {"kind": "user", "id": "alice"}, "role": "reader"}],
+  "cases": [
+    {
+      "name": "reader owns the document",
+      "subject": {"kind": "user", "id": "alice"},
+      "resource": {"kind": "doc", "id": "42"},
+      "action": "read",
+      "managed_resource": {"owner": "alice"},
+      "allow": true,
+      "matched_policy_id": "read-own"
+    },
+    {
+      "name": "reader does not own the document",
+      "subject": {"kind": "user", "id": "alice"},
+      "resource": {"kind": "doc", "id": "42"},
+      "action": "read",
+      "managed_resource": {"owner": "bob"},
+      "allow": false
+    },
+    {
+      "name": "owner lacks the reader role",
+      "subject": {"kind": "user", "id": "bob"},
+      "resource": {"kind": "doc", "id": "42"},
+      "action": "read",
+      "managed_resource": {"owner": "bob"},
+      "allow": false
+    }
+  ]
+}

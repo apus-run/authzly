@@ -1,0 +1,55 @@
+goos: darwin
+goarch: arm64
+pkg: github.com/apus-run/authzly/core
+cpu: Apple M4 Pro
+BenchmarkTenantBatch    	   13748	     22287 ns/op	   28352 B/op	     427 allocs/op
+BenchmarkTenantBatch    	   13208	     23084 ns/op	   28352 B/op	     427 allocs/op
+BenchmarkTenantBatch    	   10000	     25431 ns/op	   28352 B/op	     427 allocs/op
+BenchmarkTenantBatch    	   12324	     23579 ns/op	   28352 B/op	     427 allocs/op
+BenchmarkTenantBatch    	   11614	     23887 ns/op	   28352 B/op	     427 allocs/op
+BenchmarkTenantBatch    	   12980	     23891 ns/op	   28352 B/op	     427 allocs/op
+BenchmarkTenantBatch    	   12903	     22993 ns/op	   28352 B/op	     427 allocs/op
+BenchmarkTenantBatch    	   12067	     24241 ns/op	   28352 B/op	     427 allocs/op
+BenchmarkTenantBatch    	   13074	     22888 ns/op	   28352 B/op	     427 allocs/op
+BenchmarkTenantBatch    	   12463	     23180 ns/op	   28352 B/op	     427 allocs/op
+BenchmarkInheritedCheck/1         	  152934	      1935 ns/op	    2088 B/op	      36 allocs/op
+BenchmarkInheritedCheck/1         	  157905	      1929 ns/op	    2088 B/op	      36 allocs/op
+BenchmarkInheritedCheck/1         	  152149	      1917 ns/op	    2088 B/op	      36 allocs/op
+BenchmarkInheritedCheck/1         	  156465	      2023 ns/op	    2088 B/op	      36 allocs/op
+BenchmarkInheritedCheck/1         	  152418	      1978 ns/op	    2088 B/op	      36 allocs/op
+BenchmarkInheritedCheck/1         	  157963	      1952 ns/op	    2088 B/op	      36 allocs/op
+BenchmarkInheritedCheck/1         	  157137	      1924 ns/op	    2088 B/op	      36 allocs/op
+BenchmarkInheritedCheck/1         	  156883	      1989 ns/op	    2088 B/op	      36 allocs/op
+BenchmarkInheritedCheck/1         	  153475	      1955 ns/op	    2088 B/op	      36 allocs/op
+BenchmarkInheritedCheck/1         	  154827	      1946 ns/op	    2088 B/op	      36 allocs/op
+BenchmarkInheritedCheck/8         	   92863	      3323 ns/op	    3216 B/op	      56 allocs/op
+BenchmarkInheritedCheck/8         	   90734	      3335 ns/op	    3216 B/op	      56 allocs/op
+BenchmarkInheritedCheck/8         	   88479	      3321 ns/op	    3216 B/op	      56 allocs/op
+BenchmarkInheritedCheck/8         	   91051	      3314 ns/op	    3216 B/op	      56 allocs/op
+BenchmarkInheritedCheck/8         	   91131	      3280 ns/op	    3216 B/op	      56 allocs/op
+BenchmarkInheritedCheck/8         	   91845	      3286 ns/op	    3216 B/op	      56 allocs/op
+BenchmarkInheritedCheck/8         	   90476	      3289 ns/op	    3216 B/op	      56 allocs/op
+BenchmarkInheritedCheck/8         	   91478	      3622 ns/op	    3216 B/op	      56 allocs/op
+BenchmarkInheritedCheck/8         	   79586	      4695 ns/op	    3216 B/op	      56 allocs/op
+BenchmarkInheritedCheck/8         	   83672	      3704 ns/op	    3216 B/op	      56 allocs/op
+BenchmarkInheritedCheck/10        	   75133	      4019 ns/op	    3280 B/op	      60 allocs/op
+BenchmarkInheritedCheck/10        	   79951	      5057 ns/op	    3280 B/op	      60 allocs/op
+BenchmarkInheritedCheck/10        	   76195	      3886 ns/op	    3280 B/op	      60 allocs/op
+BenchmarkInheritedCheck/10        	   83498	      3701 ns/op	    3280 B/op	      60 allocs/op
+BenchmarkInheritedCheck/10        	   78860	      3898 ns/op	    3280 B/op	      60 allocs/op
+BenchmarkInheritedCheck/10        	   79881	      3838 ns/op	    3280 B/op	      60 allocs/op
+BenchmarkInheritedCheck/10        	   81535	      3723 ns/op	    3280 B/op	      60 allocs/op
+BenchmarkInheritedCheck/10        	   77989	      3721 ns/op	    3280 B/op	      60 allocs/op
+BenchmarkInheritedCheck/10        	   77857	      3818 ns/op	    3280 B/op	      60 allocs/op
+BenchmarkInheritedCheck/10        	   83595	      3695 ns/op	    3280 B/op	      60 allocs/op
+BenchmarkInheritedCheck/32        	   30594	      9684 ns/op	    8402 B/op	     110 allocs/op
+BenchmarkInheritedCheck/32        	   31617	      9777 ns/op	    8402 B/op	     110 allocs/op
+BenchmarkInheritedCheck/32        	   29822	      9960 ns/op	    8402 B/op	     110 allocs/op
+BenchmarkInheritedCheck/32        	   28826	     10066 ns/op	    8402 B/op	     110 allocs/op
+BenchmarkInheritedCheck/32        	   29635	     10051 ns/op	    8402 B/op	     110 allocs/op
+BenchmarkInheritedCheck/32        	   30067	     11467 ns/op	    8402 B/op	     110 allocs/op
+BenchmarkInheritedCheck/32        	   26480	     10828 ns/op	    8402 B/op	     110 allocs/op
+BenchmarkInheritedCheck/32        	   30248	      9923 ns/op	    8402 B/op	     110 allocs/op
+BenchmarkInheritedCheck/32        	   29582	     14301 ns/op	    8402 B/op	     110 allocs/op
+BenchmarkInheritedCheck/32        	   26691	     10411 ns/op	    8402 B/op	     110 allocs/op
+PASS

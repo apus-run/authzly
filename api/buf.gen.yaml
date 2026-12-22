@@ -1,0 +1,16 @@
+version: v2
+clean: true
+managed:
+  enabled: true
+  override:
+    - file_option: go_package_prefix
+      value: github.com/apus-run/authzly/api/gen/proto
+plugins:
+  - local: [go, tool, protoc-gen-go]
+    out: gen/proto
+    opt: paths=source_relative
+    strategy: all
+  - local: [go, tool, protoc-gen-go-grpc]
+    out: gen/proto
+    opt: paths=source_relative
+    strategy: all

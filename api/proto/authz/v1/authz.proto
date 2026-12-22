@@ -1,0 +1,105 @@
+syntax = "proto3";
+
+package authz.v1;
+
+import "google/protobuf/struct.proto";
+
+// AuthzService evaluates RBAC and ABAC (CEL) authorization decisions.
+service AuthzService {
+  // Check evaluates a single authorization request.
+  rpc Check(CheckRequest) returns (CheckResponse);
+
+  // BatchCheck evaluates multiple authorization requests in order.
+  rpc BatchCheck(BatchCheckRequest) returns (BatchCheckResponse);
+
+  // Simulate compiles and evaluates a candidate CEL expression against input attributes.
+  rpc Simulate(SimulateRequest) returns (SimulateResponse);
+
+  // ListSubjectPermissions expands inherited roles and effective RBAC permissions for a subject.
+  rpc ListSubjectPermissions(ListSubjectPermissionsRequest) returns (ListSubjectPermissionsResponse);
+}
+
+enum DecisionEffect {
+  DECISION_EFFECT_UNSPECIFIED = 0;
+  DECISION_EFFECT_ALLOW = 1;
+  DECISION_EFFECT_DENY = 2;
+}
+
+message CheckRequest {
+  string tenant_id = 1;
+  string subject = 2;
+  string resource = 3;
+  string action = 4;
+  google.protobuf.Struct subject_attrs = 5;
+  google.protobuf.Struct resource_attrs = 6;
+  google.protobuf.Struct context_attrs = 7;
+  bool explain = 8;
+  // Provide both kinds for typed authorization. Subject and resource then hold instance IDs.
+  string subject_kind = 9;
+  string resource_kind = 10;
+}
+
+message CheckResponse {
+  bool allowed = 1;
+  DecisionEffect effect = 2;
+  string reason = 3;
+  string matched_policy_id = 4;
+  int32 evaluated_rules = 5;
+  repeated string trace = 6;
+  // Acknowledges evaluation of subject_kind and resource_kind during rolling upgrades.
+  bool typed = 7;
+  // Actual tenant snapshot, zero if unknown.
+  int64 revision = 8;
+  repeated DecisionSource sources = 9;
+}
+
+// Optional, bounded evidence from the original evaluation. Never grants access.
+message DecisionSource {
+  string layer = 1;
+  string kind = 2;
+  string outcome = 3;
+  string effect = 4;
+  string policy_id = 5;
+  string principal = 6;
+  repeated string role_path = 7;
+  string resource = 8;
+  string action = 9;
+}
+
+message BatchCheckRequest {
+  repeated CheckRequest items = 1;
+}
+
+message BatchCheckResponse {
+  repeated CheckResponse results = 1;
+}
+
+message SimulateRequest {
+  string expression = 1;
+  CheckRequest input = 2;
+}
+
+message SimulateResponse {
+  bool matched = 1;
+  string error = 2;
+  bool typed = 3;
+}
+
+message SubjectPermission {
+  string resource = 1;
+  string action = 2;
+  string effect = 3;
+  string source = 4;
+}
+
+message ListSubjectPermissionsRequest {
+  string tenant_id = 1;
+  string subject = 2;
+}
+
+message ListSubjectPermissionsResponse {
+  string tenant_id = 1;
+  string subject = 2;
+  repeated string roles = 3;
+  repeated SubjectPermission permissions = 4;
+}

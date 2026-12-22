@@ -1,0 +1,8 @@
+    scale_test.go:251: scale_sample {"Window":73,"Readers":3,"Requests":1904,"Decisions":3115,"Probes":8,"Elapsed":30002096375,"P95":6354125,"P99":9379625,"Drain":1772875,"RSSKiB":[278272,246608,247904],"Clients":16,"AuditRows":235912,"AuditBytes":53338112,"WALBytes":130837752}
+                Error:          "4095" is not greater than or equal to "4096"
+                Messages:       temporary disk free MiB
+    scale_test.go:234: credential table probe: apps=1 err=<nil>
+--- FAIL: TestScaleCluster (2195.57s)
+FAIL
+FAIL	github.com/apus-run/authzly/scripts/cluster	2195.986s
+FAIL

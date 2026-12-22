@@ -1,0 +1,10 @@
+8ba5450fb6bab58ab84a0153b488395047640452f0ce72ea5d8006388fe6bede  api/gen/openapi/openapi_api.gen.go
+6e53ebdf67a41d1d2fba1848b0d50d79d6ff5f88d1d37a3d26228db30bf254f9  api/gen/openapi/openapi_client.gen.go
+7552ab3d77e25cd0015d653d839ef8ace48b31553651efda4cd6ecb4b6fd10bb  api/gen/openapi/openapi_types.gen.go
+67907b03b423ddbd8029c4b088adcaf5b5f9becb2dfd7b4685f21060ef4ac627  api/gen/proto/authz/v1/authz.pb.go
+2a5129975491c595e9b2c1a87aeb6f15c8db6e22a54c84f5195e07ff5dda6e91  api/gen/proto/authz/v1/authz_grpc.pb.go
+3dce9542ee1aa1fdaa4ada1dfcc710ef2335912284b1f18e0b23e271514613f2  api/gen/proto/authz/v1/control.pb.go
+fa8c138a3227756334136cd3f01f704f95238645156fe2af90af6b770a389231  api/gen/proto/authz/v1/control_grpc.pb.go
+3fd2c337739d087c70e0684ae489279041e242ee418e84e24a14a4b0e195f51c  api/openapi/openapi.yaml
+16f8fa2cabe5915a3c1a0ba451fa5a2683514d47887cf7d0e1248769054c896e  api/proto/authz/v1/authz.proto
+f9bddaf4336d98e6b8df332c67650e041d8ee774596c77f94130aeb79fa85ce9  api/proto/authz/v1/control.proto

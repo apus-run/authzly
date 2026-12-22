@@ -1,0 +1,40 @@
+authzly-dr-50a26e12ee9fdefdcf76 authzly@sha256:9e835d25836aa70e2d515f01b497e66b1a593d278e76f0edf5d17860d000afd6 arm64 authzly v1.0.0-rc.1 (2ef29c4e1b40a1e8985e10bf6d5ac375a2028b16)
+Docker volume btrfs Redis server v=7.4.12 sha=00000000:0 malloc=jemalloc-5.3.0 bits=64 build=41e69bfad3e13021
+Docker volume btrfs Redis server v=7.4.12 sha=00000000:0 malloc=jemalloc-5.3.0 bits=64 build=41e69bfad3e13021
+PostgreSQL 16.16 (Debian 16.16-1.pgdg13+1) synchronous standby and Redis replica ready
+100 remote confirmed checks, p50 2.966 ms, p95 6.947 ms
+Redis disconnected, first peer check saw revocation
+PostgreSQL outage rejected both probes, recovery 0.423s, identical rows decisions|success|failure 104|2|2
+Post-promotion r5 revocation 0.004s, confirmed operation counts OK
+Synchronous replica rebuilt, verified in 2.715s, r7 revocation 0.006s, identical rows 111|6|2
+PASS dr
+authzly-dr-53eab90231da3310e696 authzly@sha256:9e835d25836aa70e2d515f01b497e66b1a593d278e76f0edf5d17860d000afd6 arm64 authzly v1.0.0-rc.1 (2ef29c4e1b40a1e8985e10bf6d5ac375a2028b16)
+Docker volume btrfs Redis server v=7.4.12 sha=00000000:0 malloc=jemalloc-5.3.0 bits=64 build=41e69bfad3e13021
+Docker volume btrfs Redis server v=7.4.12 sha=00000000:0 malloc=jemalloc-5.3.0 bits=64 build=41e69bfad3e13021
+PostgreSQL 16.16 (Debian 16.16-1.pgdg13+1) synchronous standby and Redis replica ready
+100 remote confirmed checks, p50 3.878 ms, p95 14.573 ms
+Redis disconnected, first peer check saw revocation
+PostgreSQL outage rejected both probes, recovery 0.422s, identical rows decisions|success|failure 104|2|2
+Post-promotion r5 revocation 0.004s, confirmed operation counts OK
+Synchronous replica rebuilt, verified in 3.680s, r7 revocation 0.006s, identical rows 111|6|2
+PASS dr
+authzly-dr-117909ae7313e292f09f authzly@sha256:9e835d25836aa70e2d515f01b497e66b1a593d278e76f0edf5d17860d000afd6 arm64 authzly v1.0.0-rc.1 (2ef29c4e1b40a1e8985e10bf6d5ac375a2028b16)
+Docker volume btrfs Redis server v=7.4.12 sha=00000000:0 malloc=jemalloc-5.3.0 bits=64 build=41e69bfad3e13021
+Docker volume btrfs Redis server v=7.4.12 sha=00000000:0 malloc=jemalloc-5.3.0 bits=64 build=41e69bfad3e13021
+PostgreSQL 16.16 (Debian 16.16-1.pgdg13+1) synchronous standby and Redis replica ready
+100 remote confirmed checks, p50 3.257 ms, p95 4.619 ms
+Redis disconnected, first peer check saw revocation
+PostgreSQL outage rejected both probes, recovery 0.522s, identical rows decisions|success|failure 104|2|2
+Post-promotion r5 revocation 0.014s, confirmed operation counts OK
+Synchronous replica rebuilt, verified in 5.032s, r7 revocation 0.016s, identical rows 111|6|2
+PASS dr
+authzly-dr-43b43c01816218e7dd0f authzly@sha256:9e835d25836aa70e2d515f01b497e66b1a593d278e76f0edf5d17860d000afd6 arm64 authzly v1.0.0-rc.1 (2ef29c4e1b40a1e8985e10bf6d5ac375a2028b16)
+Docker volume btrfs Redis server v=7.4.12 sha=00000000:0 malloc=jemalloc-5.3.0 bits=64 build=41e69bfad3e13021
+Docker volume btrfs Redis server v=7.4.12 sha=00000000:0 malloc=jemalloc-5.3.0 bits=64 build=41e69bfad3e13021
+PostgreSQL 16.16 (Debian 16.16-1.pgdg13+1) synchronous standby and Redis replica ready
+100 remote confirmed checks, p50 4.535 ms, p95 6.316 ms
+Redis disconnected, first peer check saw revocation
+PostgreSQL outage rejected both probes, recovery 0.422s, identical rows decisions|success|failure 104|2|2
+Post-promotion r5 revocation 0.005s, confirmed operation counts OK
+Synchronous replica rebuilt, verified in 4.030s, r7 revocation 0.007s, identical rows 111|6|2
+PASS dr

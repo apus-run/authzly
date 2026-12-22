@@ -1,4 +1,4 @@
-# Authzly RC 发布、升级与回滚
+# Authzly 发布、升级与回滚
 
 ## 版本与冻结范围
 
@@ -23,7 +23,7 @@ sh scripts/image.sh smoke
 
 - `make build` 只编译本机服务。`make release` 在 `bin/release` 生成 Linux amd64 和 arm64 压缩包及校验和。解压到空目录，在目录根执行命令。用 `bin/authzly --version` 核对版本和提交，再用 `shasum -a 256 -c api/contract.sha256` 复核协议。直接运行 `go run` 默认报告 dev。带 dirty 或 unknown 的包只用于本地验证。
 - `make docker-build` 用这两个包生成 `bin/authzly.oci.tar`。Dockerfile 的上下文是 `bin/release`，最终镜像只含四个静态程序和 SQL。支持非 root、只读根文件系统。没有 shell 或内置 CA，按需挂载企业 CA 或系统证书包。构建不推送镜像。
-- PR、main 和手动验证均无发布权限。向 apus-run/authzly 推送与 VERSION 相同的 RC 标签，验证通过后才使用同一批压缩包推送 `ghcr.io/apus-run/authzly:<标签>` 并创建 GitHub 预发布草稿。只给发布任务写权限。不更新 latest，不自动部署。仓库管理员应保护 RC 标签，禁止重用版本号。若镜像已推送而草稿创建失败，先核对现有摘要和制品，再补建草稿。
+- PR、main 和手动验证均无发布权限。向 apus-run/authzly 推送与 VERSION 相同的正式版或 RC 标签，验证通过后才使用同一批压缩包推送 `ghcr.io/apus-run/authzly:<标签>` 并创建 GitHub 发布草稿。只有 RC 会标为预发布。只给发布任务写权限。不更新 Docker 的 latest，不自动部署。仓库管理员应保护发行标签，禁止重用版本号。若镜像已推送而草稿创建失败，先核对现有摘要和制品，再补建草稿。
 - 发布人复核校验和、镜像索引中的两个平台、变更记录和灰度结论，记录提交与镜像 digest。生产节点按 digest 部署。校验和只用于核对内容，发布来源还需通过受信任的仓库和流水线核实。
 
 ## 部署前
@@ -58,7 +58,7 @@ docker run --read-only --cap-drop ALL --security-opt no-new-privileges \
 
 - 新节点先不接业务流量。探测 `/healthz` 与 `/readyz`，在隔离租户验证无凭据被拒、合法允许、显式拒绝、跨租户拒绝、批量结果、撤权可见、策略版本及审计。未通过不放量。
 - 先只引入一个节点，再按实际流量逐步放量。升级过程中保留可回切节点。强制审计的吞吐和故障特性须用目标库复测。测试集群的异步审计吞吐不能直接用于容量承诺。
-- 两档测试负载按完整 30 秒窗口判定，常规档至少 48 请求/秒且 P99 ≤ 500 ms，高负载档至少 650 请求/秒且 P99 ≤ 250 ms。低业务流量不能判为吞吐不足。用客户端或网关测端到端耗时。`make slo-test` 在新建的本机临时集群验证，默认每档 2 分钟。新版 24 小时持续验收和跨物理机演练仍待完成。
+- 两档测试负载按完整 30 秒窗口判定，常规档至少 48 请求/秒且 P99 ≤ 500 ms，高负载档至少 650 请求/秒且 P99 ≤ 250 ms。低业务流量不能判为吞吐不足。用客户端或网关测端到端耗时。`make slo-test` 在新建的本机临时集群验证，默认每档 2 分钟。候选镜像使用 [M11.1 灰度、长测和容灾流程](https://github.com/apus-run/authzly/blob/v1.0.0/docs/m11-validation.md)，逐项记录镜像摘要、存储和实际故障域。
 
 ## 监控与处置
 

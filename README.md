@@ -4,9 +4,9 @@ Authorization, simplified.
 
 Authzly 帮助多租户应用回答「谁能在什么条件下，对哪一个资源执行什么动作」。上游确认身份，Authzly 检查角色、策略和属性，默认拒绝。开启 Explain 可查看决策依据。
 
-## v1.0.0-rc.1 预发布版本
+## v1.0.0 正式版
 
-授权功能和 API 进入冻结期。Go 构建基线为 1.27.5，升级前请阅读[更新日志](CHANGELOG.md)和[发布、监控及回滚手册](docs/release.md)。生产环境从[生产配置模板](configs/production.example.yaml)开始，单独提供数据库连接、密钥与场景文件。模板默认采用严格一致性和强制审计。
+[下载 Linux amd64 和 arm64 发行包](https://github.com/apus-run/authzly/releases/tag/v1.0.0)或拉取 `ghcr.io/apus-run/authzly:v1.0.0`。Go 构建基线为 1.27.5，升级前请阅读[更新日志](CHANGELOG.md)和[发布、监控及回滚手册](docs/release.md)。生产环境从[生产配置模板](configs/production.example.yaml)开始，单独提供数据库连接、密钥与场景文件。模板默认采用严格一致性和强制审计。
 
 ```sh
 make build && bin/authzly --version
@@ -16,7 +16,7 @@ make docker-build
 sh scripts/image.sh smoke
 ```
 
-`make release` 生成两种 Linux 架构的压缩包和 SHA256SUMS。`make docker-build` 另外生成本地多架构 OCI 包，不推送镜像。[CI](.github/workflows/release.yml) 在匹配的 RC 标签上准备 GitHub 预发布草稿。候选版本的全天稳定性和跨物理机验证仍待完成。
+`make release` 生成两种 Linux 架构的压缩包和 SHA256SUMS。`make docker-build` 另外生成本地多架构 OCI 包，不推送镜像。[CI](.github/workflows/release.yml) 在标签与 VERSION 一致时生成相应的正式版或预发布草稿。[M11.1 镜像验收](docs/m11-validation.md)记录灰度、全天稳定性和容灾演练的范围、结果与正式版前待办。
 
 ## 快速开始
 

@@ -4,7 +4,6 @@ import http.client
 import ipaddress
 import json
 import os
-from pathlib import Path
 import secrets
 import shlex
 import socket
@@ -20,7 +19,6 @@ HMAC = base64.b64encode(secrets.token_bytes(32)).decode()
 RUN = "authzly-dr-" + secrets.token_hex(10)
 POLICY = "/api/v1/admin/policy-set"
 CHECK = "/api/v1/authz/check"
-BIN = Path(sys.argv[1])
 
 
 def require(ok, message):
@@ -65,10 +63,7 @@ class Host:
     def stage(self):
         self.run(f"mkdir -m700 /tmp/{RUN}")
         self.cwd = f"cd /tmp/{RUN}; "
-        self.run("tar xf -", subprocess.check_output(
-            ["tar", *(["--no-xattrs"] if sys.platform == "darwin" else []),
-             "-cf", "-", "migrations", "-C", str(BIN), "server", "migrate", "bootstrap-admin"],
-            env={**os.environ, "COPYFILE_DISABLE": "1"}))
+        self.install()
         self.put("password", (PASSWORD + "\n").encode())
         self.put("tests.json", json.dumps({"cases": [
             {"name": "protected reader", "subject": {"kind": "user", "id": "alice"},
@@ -77,6 +72,12 @@ class Host:
              "resource": {"kind": "doc", "id": "42"}, "action": "read", "allow": False}
         ]}).encode())
         self.forward()
+
+    def install(self):
+        self.run("tar xf -", subprocess.check_output(
+            ["tar", *(["--no-xattrs"] if sys.platform == "darwin" else []),
+             "-cf", "-", "migrations", "-C", sys.argv[1], "server", "migrate", "bootstrap-admin"],
+            env={**os.environ, "COPYFILE_DISABLE": "1"}))
 
     def forward(self):
         raise NotImplementedError

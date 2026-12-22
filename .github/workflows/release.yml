@@ -3,7 +3,7 @@ on:
   pull_request:
   push:
     branches: [main]
-    tags: ['v*-rc.*']
+    tags: ['v*.*.*']
   workflow_dispatch:
 
 permissions:
@@ -34,7 +34,7 @@ jobs:
         run: |
           go mod tidy -diff
           go mod verify
-          make api-check
+          make api-check rc-test
           go run golang.org/x/vuln/cmd/govulncheck@v1.11.0 ./...
       - name: Static and race checks
         run: make lint test
@@ -73,7 +73,7 @@ jobs:
           name: linux-release
           path: bin/release
       - uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
-      - name: Publish only the matching RC and prepare a draft
+      - name: Publish the matching image and prepare a release draft
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -91,6 +91,10 @@ jobs:
           test "$(docker run --rm --network none --read-only "$ref" --version)" = "authzly $GITHUB_REF_NAME ($GITHUB_SHA)"
           cp CHANGELOG.md "$RUNNER_TEMP/notes.md"
           printf '\n### Docker · linux/amd64, linux/arm64\n\n```sh\ndocker pull %s\n```\n\n镜像摘要 `%s`\n' "$image" "$ref" >> "$RUNNER_TEMP/notes.md"
-          gh release create "$GITHUB_REF_NAME" --verify-tag --draft --prerelease \
+          flags=()
+          if [[ "$GITHUB_REF_NAME" == *-rc.* ]]; then
+            flags+=(--prerelease)
+          fi
+          gh release create "$GITHUB_REF_NAME" --verify-tag --draft "${flags[@]}" \
             --title "Authzly $GITHUB_REF_NAME" --notes-file "$RUNNER_TEMP/notes.md" \
             bin/release/SHA256SUMS bin/release/*.tar.gz

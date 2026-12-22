@@ -6,7 +6,7 @@ CONF         ?= configs/config.yaml
 LINT_VERSION ?= v2.16.0
 LINT_BIN      := $(BIN_DIR)/tools/golangci-lint/$(LINT_VERSION)/golangci-lint
 
-.PHONY: all build release docker-build contract-check monitoring-check run fmt lint test cluster-test scale-test soak-test slo-test docker-dr-test dr-test console-test test-coverage wire mocks dao templ buf buf-lint openapi api-check migrate-up migrate-down migrate-version migrate-create tidy check docker-up docker-down clean
+.PHONY: all build release docker-build contract-check monitoring-check run fmt lint test cluster-test scale-test soak-test slo-test rc-canary rc-soak rc-dr rc-test docker-dr-test dr-test console-test test-coverage wire mocks dao templ buf buf-lint openapi api-check migrate-up migrate-down migrate-version migrate-create tidy check docker-up docker-down clean
 
 all: build test
 
@@ -90,6 +90,15 @@ SLO_DURATION ?= 2m
 slo-test:
 	@mkdir -p "$(SOAK_DIR)"
 	@TMPDIR="$$(cd "$(SOAK_DIR)" && pwd -P)" AUTHZLY_SLO_DURATION="$(SLO_DURATION)" $(MAKE) cluster-test CLUSTER_TEST_FLAGS="-timeout=50h -run ^TestProductionSLO"
+
+# Disposable image-only checks. No builds, database URLs or external traffic.
+RC_SOURCE ?= oci
+RC_STORAGE ?= tmpfs
+rc-canary rc-soak rc-dr:
+	@python3 -Bu scripts/cluster/rc.py $(@:rc-%=%) --source "$(RC_SOURCE)" --storage "$(RC_STORAGE)"
+
+rc-test:
+	@python3 -B -m unittest discover -s scripts/cluster -p 'test_rc*.py'
 
 # Opt-in only. Two disposable Linux hosts, with credentials supplied by SSH.
 DR_ARCH ?= $(shell go env GOARCH)
